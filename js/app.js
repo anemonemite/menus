@@ -410,7 +410,8 @@ const TPL={'30':'≤ 30 min','45':'≤ 45 min','60':'+ de 45 min'};
 // rangée de puces : statut, temps, livres, catégories, cuisines
 function renderPills(){
   const uniq=k=>[...new Set(B.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
-  const fam={st:['a_valider','valide'],tp:['30','45','60'],liv:uniq('livre'),cat:uniq('categorie'),cu:uniq('cuisine')};
+  // ordre des puces : livres, temps, catégories, cuisines, puis statut à la fin
+  const fam={liv:uniq('livre'),tp:['30','45','60'],cat:uniq('categorie'),cu:uniq('cuisine'),st:['a_valider','valide']};
   for(const k in BF)if(BF[k]&&!fam[k].includes(BF[k]))BF[k]='';   // valeur disparue de la base : on l'oublie
   const lab={st:v=>v==='valide'?'✓ Validées':'● À valider',tp:v=>TPL[v],liv:v=>'📖 '+v,cat:v=>(CATICO[v]||'')+' '+cap(v),cu:v=>CZ[v]||v};
   const box=$('#bpills'),x=box.scrollLeft;
@@ -433,7 +434,7 @@ function renderBase(){
     `${B.length} recette${B.length>1?'s':''} · ${nv} validée${nv>1?'s':''} · ${B.length-nv} à valider${list.length!==B.length?` · ${list.length} affichée${list.length>1?'s':''}`:''}`;
   // barre de progression de la validation
   $('#bprog').hidden=!B.length;$('#bprog i').style.width=B.length?(100*nv/B.length)+'%':'0';
-  $('#b-base').textContent=B.length||'';
+  // (pas de compteur sur l'onglet « Mes recettes » : le nombre est sous le titre, et l'onglet doit tenir sur un petit iPhone)
   $('#bseed').hidden=!(baseLoaded&&!B.length);
   // une section par catégorie, dans l'ordre de store.CATEGORIES (les catégories inconnues à la fin)
   const ord=c=>{const i=store.CATEGORIES.indexOf(c);return i<0?99:i};

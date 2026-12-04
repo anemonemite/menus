@@ -18,7 +18,7 @@ Petite web app (PWA) pour choisir ses recettes de la semaine en swipant, obtenir
 | `js/liste.js` | Liste de courses commune : lecture, file d'attente hors ligne, mises à jour en direct |
 | `js/courses.js` | Fusion des ingrédients pour la liste de courses (`merged`, `canon`, tables `PW`, `ALIAS`, `VOL`) |
 | `js/fichier.js` | Image PNG d'une fiche (`drawFiche`) et enregistrement / partage iOS |
-| `js/app.js` | Logique de l'appli : cartes à swiper, filtres, courses, fiches, Ma base, formulaire, réglages |
+| `js/app.js` | Logique de l'appli : cartes à swiper, filtres, courses, fiches, Mes recettes, formulaire, réglages |
 | `js/vendor/supabase.js` | Bibliothèque supabase-js copiée ici, pour marcher hors ligne |
 | `sw.js` | Service worker (cache pour le hors ligne) |
 | `manifest.webmanifest`, `icons/` | Nom « Menus » et icône de l'appli installée |
@@ -85,7 +85,7 @@ Ensuite la tâche tourne seule tous les 3 jours. Si elle échoue (projet en paus
 
 1. Ouvre <https://anemonemite.github.io/menus/>, appuie sur **Créer un compte**, indique ton e-mail et un mot de passe (8 caractères minimum).
 2. Clique sur le lien reçu par e-mail (regarde dans les spams), puis connecte-toi.
-3. Onglet **★ Ma base**, bouton **Importer (JSON)**, choisis ton fichier `recettes-AAAA-MM-JJ.json`. L'appli affiche ce qu'elle va faire (« 61 nouvelles, 0 déjà présentes ») : confirme avec **Importer**. Tes recettes gardent leur statut « validée ».
+3. Roue dentée (Réglages), bloc **Sauvegarde des recettes**, bouton **Importer (JSON)**, choisis ton fichier `recettes-AAAA-MM-JJ.json`. L'appli affiche ce qu'elle va faire (« 61 nouvelles, 0 déjà présentes ») : confirme avec **Importer**. Tes recettes gardent leur statut « validée ».
 
 Pour un ami : il crée son compte de la même façon. Sa base est vide, l'appli lui propose **Charger les recettes de départ** : il reçoit une copie des recettes de `data/recettes-depart.json`, au statut « à valider ». Ce qu'il modifie ou supprime ne touche pas tes recettes.
 
@@ -130,7 +130,7 @@ Dans l'onglet **Courses**, le champ **Ajouter un article** accepte tout ce qui n
 
 ## Photos des recettes
 
-Dans **Ma base**, ouvre une recette puis **📷 Ajouter une photo**, ou passe par le formulaire (**Modifier**, champ **Photo**). Sur iPhone, on peut prendre la photo ou la choisir dans la galerie. Le téléphone la recadre en carré et la réduit à 320 px (environ 20 Ko) avant l'envoi. Elle est rangée dans le Stockage Supabase (dossier `photos`), et la base ne garde que son adresse. 200 photos font environ 4 Mo, très loin du 1 Go gratuit. Une photo déjà vue reste dans le cache du téléphone et s'affiche hors ligne.
+Dans l'onglet **★ Mes recettes**, ouvre une recette puis **📷 Ajouter une photo**, ou passe par le formulaire (**Modifier**, champ **Photo**). Sur iPhone, on peut prendre la photo ou la choisir dans la galerie. Le téléphone la recadre en carré et la réduit à 320 px (environ 20 Ko) avant l'envoi. Elle est rangée dans le Stockage Supabase (dossier `photos`), et la base ne garde que son adresse. 200 photos font environ 4 Mo, très loin du 1 Go gratuit. Une photo déjà vue reste dans le cache du téléphone et s'affiche hors ligne.
 
 ## Plus tard (idées)
 
