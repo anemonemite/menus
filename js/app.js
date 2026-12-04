@@ -1,0 +1,563 @@
+// =====================================================================
+// Menus de la semaine : logique de l'appli
+// Reprend le comportement de menus-reference.html ; les recettes viennent de Supabase (js/store.js),
+// l'état de la semaine (sélection, liste, fiches, filtres) reste sur le téléphone (localStorage).
+// =====================================================================
+import { initAuth, showAuth, hideAuth, signOut, cachedUser, forgetUser } from "./auth.js";
+import { RAYONS, UNITES, merged, fmtQ, listText, scaleQ } from "./courses.js";
+import { fichePng, saveFile, slugify } from "./fichier.js";
+import * as store from "./store.js";
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const cap=v=>v?v.charAt(0).toUpperCase()+v.slice(1):'';
+
+// libellés
+const DL={facile:'Facile',moyen:'Moyen',debr:'Je me débrouille'};
+const CZ={francaise:'Française',mediterraneenne:'Méditerranéenne',italienne:'Italienne',espagnole:'Espagnole',orientale:'Orientale',asiatique:'Asiatique',indienne:'Indienne',mexicaine:'Mexicaine',antillaise:'Antillaise',autre:'Autre'};
+
+// ---------- état ----------
+let U=null;            // compte connecté {id, email}
+let B=[];              // ma base de recettes
+let baseLoaded=false;  // la base a été lue sur le serveur (et pas seulement dans la copie locale)
+let S;                 // état de la semaine, enregistré sur le téléphone
+let Q=[],passed=[],hist2=[];  // pile de cartes, recettes passées, historique pour ↶
+let uid=Date.now();
+let pingState=null;    // dernier résultat du ping : ok / pause / hors-ligne
+
+const defaultS=()=>({p:4,onlyOk:false,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],props:[],fiches:[],checked:{}});
+const KEY=()=>'menus-semaine:'+U.id;       // une sauvegarde par compte
+const HKEY=()=>'menus-historique:'+U.id;
+function loadS(){
+  S=defaultS();
+  try{const o=JSON.parse(localStorage.getItem(KEY())||'null');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
+  for(const k of ['fd','cuisines','props','fiches'])if(!Array.isArray(S[k]))S[k]=defaultS()[k];
+  if(!S.checked||typeof S.checked!=='object')S.checked={};
+  S.p=Math.min(12,Math.max(1,Number(S.p)||4));
+}
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}};
+
+// Historique des titres proposés (variété : on évite les 15 derniers)
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HKEY())||'[]')}catch(e){return[]}};
+const remember=list=>{try{const h=[...list.map(r=>r.titre).filter(Boolean),...hist()];localStorage.setItem(HKEY(),JSON.stringify([...new Set(h)].slice(0,80)))}catch(e){}};
+function saison(){return ['hiver','hiver','printemps','printemps','printemps','ete','ete','ete','automne','automne','automne','hiver'][new Date().getMonth()]}
+
+// ---------- onglets ----------
+const PANELS=['propositions','courses','fiches','base'];
+function show(name,noHash){
+  if(!PANELS.includes(name))name='propositions';
+  $$('.panel').forEach(p=>p.hidden=p.dataset.panel!==name);
+  $$('[data-tab]').forEach(a=>a.dataset.tab===name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(!noHash&&location.hash!=='#'+name){try{history.replaceState(null,'','#'+name)}catch(e){location.hash=name}}
+  const cur=document.querySelector(`[data-tab="${name}"]`);if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(window.scrollY>200)window.scrollTo({top:0});
+}
+$$('[data-tab]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.tab)}));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(PANELS.includes(h))show(h,true)});
+const bmsg=t=>$$('.st-build').forEach(x=>x.textContent=t);
+
+// ---------- bandeau (hors ligne / base en pause) ----------
+const PAUSE_MSG='La base est en pause : relance-la depuis le tableau de bord Supabase (bouton Restore).';
+function banner(){
+  const b=$('#banner');
+  const t=!navigator.onLine?'Hors ligne : ta sélection, ta liste et tes fiches restent consultables.'
+    :pingState==='pause'?PAUSE_MSG:'';
+  b.textContent=t;b.hidden=!t;
+}
+addEventListener('online',()=>{banner();if(U)refresh()});
+addEventListener('offline',banner);
+
+// ---------- panneaux (Filtres, Réglages, Formulaire) ----------
+let sheetFocus=null;
+function openSheet(id,focusSel){sheetFocus=document.activeElement;$(id).hidden=false;document.body.style.overflow='hidden';const f=$(focusSel);if(f)f.focus()}
+function closeSheet(id){if($(id).hidden)return;$(id).hidden=true;if($$('.sheetbg:not([hidden])').length===0)document.body.style.overflow='';if(sheetFocus&&sheetFocus.focus)sheetFocus.focus()}
+const anySheet=()=>$$('.sheetbg:not([hidden])').length>0||!$('#ov').hidden;
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!$('#ov').hidden){closeOv();return}
+  if(!$('#esheet').hidden){closeSheet('#esheet');return}
+  if(!$('#ssheet').hidden){closeSheet('#ssheet');return}
+  closeF();
+});
+
+// =====================================================================
+// Filtres
+// =====================================================================
+function stepper(){
+  $('#pers').textContent=S.p;
+  $$('.stepper [data-d]').forEach(b=>{const d=+b.dataset.d;b.disabled=d>0?S.p>=12:S.p<=1});
+}
+$$('.stepper [data-d]').forEach(b=>b.addEventListener('click',()=>{S.p=Math.min(12,Math.max(1,S.p+(+b.dataset.d)));stepper();save();render()}));
+// lit le panneau -> S
+function readF(){
+  S.onlyOk=$('#onlyOk').checked;
+  S.fd=$$('#fdiff input:checked').map(i=>i.value);
+  const t=document.querySelector('#ftime input:checked');S.tmax=t?+t.value:0;
+  S.light=$('#onlyLight').checked;S.noBeef=$('#noBeef').checked;S.seasonal=$('#seasonal').checked;
+  S.cuisines=$$('#cuis input:checked').map(i=>i.value);
+}
+// S -> panneau
+function writeF(){
+  $('#onlyOk').checked=!!S.onlyOk;
+  $$('#fdiff input').forEach(i=>i.checked=S.fd.includes(i.value));
+  $$('#ftime input').forEach(i=>i.checked=+i.value===(S.tmax||0));
+  $('#onlyLight').checked=!!S.light;$('#noBeef').checked=!!S.noBeef;$('#seasonal').checked=!!S.seasonal;
+  $$('#cuis input').forEach(i=>i.checked=S.cuisines.includes(i.value));
+}
+let fDirty=false;
+$('#cfg').addEventListener('change',()=>{readF();save();fDirty=true;$('#fsum').textContent=fsum()});
+// résumé en une ligne sous le bouton « Filtres »
+function fsum(){
+  const cz=S.cuisines.length,parts=[`${S.p} pers.`];if(S.onlyOk)parts.push('validées');
+  if(S.fd.length&&S.fd.length<3)parts.push(S.fd.map(k=>DL[k].toLowerCase()).join('/'));
+  if(S.tmax)parts.push(`≤ ${S.tmax} min`);if(S.light)parts.push('léger');
+  if(S.noBeef)parts.push('sans bœuf');if(S.seasonal)parts.push('de saison');if(cz)parts.push(`${cz} cuisine${cz>1?'s':''}`);
+  return parts.join(' · ');
+}
+function openF(){fDirty=false;openSheet('#fsheet','#fclose')}
+// fermer le panneau applique aussi les filtres modifiés
+function closeF(){if($('#fsheet').hidden)return;closeSheet('#fsheet');$('#fsum').textContent=fsum();if(fDirty)restartDeck()}
+$('#fopen').addEventListener('click',openF);
+$('#fclose').addEventListener('click',closeF);
+$('#fsheet').addEventListener('click',e=>{if(e.target.id==='fsheet')closeF()});
+$('#cfg').addEventListener('submit',e=>{e.preventDefault();fDirty=true;closeF();show('propositions')});
+function restartDeck(){fDirty=false;Q=[];passed=[];hist2=[];$('#st2').textContent='';render();fillQ()}
+
+// « Tout réinitialiser » (double appui) : filtres et sélection
+let resetArm=null;
+$('#reset').addEventListener('click',()=>{
+  const b=$('#reset');
+  if(!resetArm){b.textContent='Confirmer : tout effacer ?';resetArm=setTimeout(()=>{resetArm=null;b.textContent='Tout réinitialiser'},4000);return}
+  clearTimeout(resetArm);resetArm=null;b.textContent='Tout réinitialiser';
+  S=defaultS();save();writeF();stepper();bmsg('');renderOut();fDirty=true;closeF();show('propositions');
+});
+
+// =====================================================================
+// 1. Choisir : pioche et cartes
+// =====================================================================
+// recettes qui passent les filtres
+function basePool(){
+  const fd=S.fd.length?S.fd:['facile','moyen','debr'],sea=saison();
+  return B.filter(r=>fd.includes(r.difficulte)&&(!S.tmax||Number(r.temps_min)<=S.tmax)&&(!S.light||r.leger)&&(!S.onlyOk||r.statut==='valide')
+    &&(!S.noBeef||!r.boeuf)&&(!S.seasonal||(r.saisons||[]).includes(sea))&&(!S.cuisines.length||S.cuisines.includes(r.cuisine)));
+}
+// tire une recette au hasard, en évitant celles déjà présentes, les variantes d'un même plat (groupe) et les 15 dernières vues
+function pickFromBase(current){
+  const ids=new Set(current.map(x=>x.baseId)),titles=new Set(current.map(x=>x.titre));
+  const groups=new Set(current.map(x=>(B.find(b=>b.id===x.baseId)||{}).groupe).filter(Boolean));
+  let c=basePool().filter(r=>!ids.has(r.id)&&!titles.has(r.titre));if(!c.length)return null;
+  const g=c.filter(r=>!r.groupe||!groups.has(r.groupe));if(g.length)c=g;
+  const recent=new Set(hist().slice(0,15));const f=c.filter(r=>!recent.has(r.titre));if(f.length)c=f;
+  const r=c[Math.floor(Math.random()*c.length)];
+  return {id:'r'+(uid++),baseId:r.id,titre:r.titre,temps_min:r.temps_min};
+}
+function cardHTML(r,cls){
+  const d=B.find(x=>x.id===r.baseId)||{};
+  const ings=(d.ingredients||[]).filter(g=>!g.placard).map(g=>g.nom);
+  const tags=[`<span>${esc(d.temps_min)} min</span>`,`<span>${esc(DL[d.difficulte]||d.difficulte)}</span>`];
+  if(d.categorie)tags.push(`<span>${esc(cap(d.categorie))}</span>`);
+  if(d.leger)tags.push('<span class="k">Léger</span>');
+  return `<article class="card ${cls}" data-id="${esc(r.id)}">
+    <div class="cband"><h3>${esc(d.titre||r.titre)}</h3></div>
+    <div class="cbody"><div class="chipsm">${tags.join('')}</div>${d.description?`<p>${esc(d.description)}</p>`:''}
+    ${ings.length?`<div><h4 style="margin:0 0 4px;font-size:13px;color:var(--tom)">Ingrédients</h4><p class="ingr">${ings.map(esc).join(' · ')}</p></div>`:''}
+    <p class="ingr">Préparation ${esc(d.preparation_min)} min · cuisson ${esc(d.cuisson_min)} min · ${esc((d.etapes||[]).length)} étapes</p>
+    ${d.astuce?`<div class="tip" style="margin:0">${esc(d.astuce)}</div>`:''}</div>
+    <div class="stamp y">GARDÉE</div><div class="stamp n">PASSÉE</div></article>`;
+}
+function renderDeck(){
+  const d=$('#deck');
+  if(!Q.length){
+    let msg;
+    if(!B.length&&!baseLoaded)msg='<p style="margin:0">Chargement de ta base…</p>';
+    else if(!B.length)msg='<div><p style="margin:0">Ta base de recettes est vide.</p><button class="btn lem" type="button" data-seed>Charger les recettes de départ</button></div>';
+    else msg='<p style="margin:0">Aucune recette ne correspond à tes filtres.</p>';
+    d.innerHTML=`<div class="dempty">${msg}</div>`;
+  }else d.innerHTML=(Q[1]?cardHTML(Q[1],'under'):'')+cardHTML(Q[0],'front');
+  $('#bNo').disabled=$('#bYes').disabled=!Q.length;$('#bUndo').disabled=!hist2.length;
+  bindDrag();
+}
+function render(){
+  const k=S.props.length;
+  $('#count').textContent=k?`${k} gardée${k>1?'s':''}`:'Garde ou passe';
+  $('#b-prop').textContent=k||'';
+  $('#keptw').hidden=!k;$('#restart').hidden=!k&&!S.fiches.length;
+  $('#kept').innerHTML=S.props.map(r=>`<div class="kp" data-id="${esc(r.id)}"><b>${esc(r.titre)}</b><span>${esc(r.temps_min)} min</span><button type="button" aria-label="Retirer ${esc(r.titre)}">✕</button></div>`).join('');
+  $('#build').disabled=!k;$('#build').textContent=k?`Courses (${k}) →`:'Courses';
+  $('#fsum').textContent=fsum();renderDeck();save();
+}
+// remplit la pile (2 cartes : celle du dessus et celle d'en dessous)
+function fillQ(){
+  while(Q.length<2){
+    let p=pickFromBase([...S.props,...Q,...passed]);
+    if(!p&&passed.length&&!Q.length){passed=[];$('#st2').textContent='Tu as vu toutes les recettes : je te repropose celles passées.';p=pickFromBase([...S.props,...Q])}
+    if(!p)break;remember([p]);Q.push(p);
+  }
+  if(!Q.length&&B.length)$('#st2').textContent='Plus aucune recette de ta base avec ces filtres. Assouplis-les.';
+  render();
+}
+function decide(keep){
+  const r=Q.shift();if(!r)return;
+  hist2.push({keep,r});
+  if(keep){S.props.push(r);Q=[]}else passed.push(r);   // après « garder », on repioche (groupes à éviter)
+  $('#st2').textContent='';
+  render();fillQ();
+}
+function swipeOut(keep){
+  const c=document.querySelector('.card.front');if(!c){decide(keep);return}
+  c.classList.add('anim');c.style.transform=`translateX(${keep?'':'-'}140%) rotate(${keep?18:-18}deg)`;c.style.opacity='0';
+  c.querySelector(keep?'.stamp.y':'.stamp.n').style.opacity=1;
+  setTimeout(()=>decide(keep),matchMedia('(prefers-reduced-motion:reduce)').matches?0:280);
+}
+// glisser la carte au doigt ou à la souris
+function bindDrag(){
+  const c=document.querySelector('.card.front');if(!c)return;
+  let x0=null,y0=0,dx=0,id=null,horiz=false;
+  const sy=c.querySelector('.stamp.y'),sn=c.querySelector('.stamp.n');
+  c.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;dx=0;horiz=false;id=e.pointerId;c.classList.remove('anim')});
+  c.addEventListener('pointermove',e=>{
+    if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;
+    if(!horiz&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(e.clientY-y0)){horiz=true;try{c.setPointerCapture(id)}catch(_){}}
+    if(!horiz)return;
+    c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;
+    sy.style.opacity=Math.max(0,Math.min(1,dx/90));sn.style.opacity=Math.max(0,Math.min(1,-dx/90));
+  });
+  const end=()=>{if(x0===null)return;x0=null;
+    if(horiz&&Math.abs(dx)>90)swipeOut(dx>0);
+    else{c.classList.add('anim');c.style.transform='';sy.style.opacity=0;sn.style.opacity=0}};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+}
+$('#bYes').addEventListener('click',()=>swipeOut(true));
+$('#bNo').addEventListener('click',()=>swipeOut(false));
+$('#bUndo').addEventListener('click',()=>{
+  const last=hist2.pop();if(!last)return;
+  if(last.keep)S.props=S.props.filter(x=>x.id!==last.r.id);else passed=passed.filter(x=>x.id!==last.r.id);
+  Q.unshift(last.r);Q=Q.slice(0,2);render();
+});
+$('#kept').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const id=b.closest('.kp').dataset.id;
+  S.props=S.props.filter(x=>x.id!==id);hist2=hist2.filter(h=>h.r.id!==id);Q=[];render();fillQ();
+});
+// flèches du clavier sur ordinateur
+addEventListener('keydown',e=>{
+  if(!U||$('[data-panel=propositions]').hidden||anySheet()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight'&&!$('#bYes').disabled){e.preventDefault();swipeOut(true)}
+  if(e.key==='ArrowLeft'&&!$('#bNo').disabled){e.preventDefault();swipeOut(false)}
+});
+// « ↺ Recommencer » (double appui) : vide la sélection, la liste et les fiches ; garde les filtres
+let rsArm=null;
+$('#restart').addEventListener('click',()=>{
+  const b=$('#restart');
+  if(!rsArm){b.textContent='Sûr ?';rsArm=setTimeout(()=>{rsArm=null;b.textContent='↺ Recommencer'},4000);return}
+  clearTimeout(rsArm);rsArm=null;b.textContent='↺ Recommencer';
+  S.props=[];S.fiches=[];S.checked={};bmsg('');renderOut();show('propositions');restartDeck();
+});
+
+// =====================================================================
+// 2. Courses et 3. Fiches
+// =====================================================================
+// fiche d'une recette, quantités recalculées pour S.p personnes
+function ficheFromBase(baseId,id){
+  const d=B.find(x=>x.id===baseId);if(!d)return null;const k=S.p/(Number(d.portions)||4);
+  return {id,baseId,titre:d.titre,description:d.description,portions:S.p,preparation_min:d.preparation_min,cuisson_min:d.cuisson_min,
+    ingredients:(d.ingredients||[]).map(g=>({...g,quantite:scaleQ(g.quantite,g.unite,k)})),etapes:d.etapes||[],astuce:d.astuce||''};
+}
+$('#build').addEventListener('click',()=>{
+  if(!S.props.length)return;
+  S.fiches=S.props.map((r,k)=>ficheFromBase(r.baseId,'f'+k)).filter(Boolean);S.checked={};
+  bmsg(S.fiches.length===S.props.length?'':`${S.fiches.length} fiche(s) sur ${S.props.length} prêtes : une recette a peut-être été supprimée de ta base.`);
+  save();renderOut();show('courses');
+});
+function renderOut(){
+  const items=merged(S.fiches);
+  const shop=items.filter(i=>!i.placard),pl=items.filter(i=>i.placard);
+  const grp=RAYONS.map(r=>[r,shop.filter(i=>i.rayon===r).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'))]).filter(x=>x[1].length);
+  const line=i=>{const k=i.nom+'|'+i.u;return `<label class="it" title="${esc([...i.src].join(', '))}"><input type="checkbox" data-k="${esc(k)}" ${S.checked[k]?'checked':''}><span>${esc(i.nom)}</span><em>${esc(i.disp||fmtQ(i.q,i.u))}</em></label>`};
+  const vide='<div class="empty" style="margin-top:12px">Garde des recettes dans « Choisir » puis appuie sur « Courses ».</div>';
+  $('#list').innerHTML=S.fiches.length?(grp.map(([r,l])=>`<div class="aisle">${esc(r)}</div>${l.map(line).join('')}`).join('')+
+    (pl.length?`<div class="aisle">À vérifier dans le placard</div>${pl.map(line).join('')}`:'')+
+    `<p class="small" style="margin-top:12px">Quantités pour ${S.fiches[0].portions} personne${S.fiches[0].portions>1?'s':''}, additionnées entre recettes. Coche au fil des rayons.</p>`):vide;
+  $('#copyList').hidden=!S.fiches.length;
+  $('#toc').innerHTML=S.fiches.map(f=>`<a href="#${esc(f.id)}" data-toc="${esc(f.id)}">${esc(f.titre)}</a>`).join('');
+  $('#b-cour').textContent=shop.length||'';$('#b-fich').textContent=S.fiches.length||'';
+  $('#fiches').innerHTML=S.fiches.length?S.fiches.map(f=>ficheHTML(f,f.id,'data-png')).join(''):'<div class="empty">Les fiches apparaîtront ici.</div>';
+  $('#restart').hidden=!S.props.length&&!S.fiches.length;
+}
+// HTML d'une fiche (onglet Fiches, et « Voir » dans Ma base)
+function ficheHTML(f,id,pngAttr,inBase){
+  const body=`${inBase&&f.description?`<p style="margin:0 0 8px">${esc(f.description)}</p>`:''}
+    <div class="meta" style="margin-top:8px"><span><b>${esc(f.portions||4)}</b> pers.</span><span>Préparation <b>${esc(f.preparation_min)}</b> min</span><span>Cuisson <b>${esc(f.cuisson_min)}</b> min</span></div>
+    <div class="cols">
+      <div><h4>Ingrédients</h4><ul>${(f.ingredients||[]).map(g=>`<li>${esc(fmtQ(Number(g.quantite)||0,g.unite))} ${esc(g.nom)}</li>`).join('')}</ul></div>
+      <div><h4>Étapes</h4><ol>${(f.etapes||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+    </div>
+    ${f.astuce?`<div class="tip"><b>Astuce :</b> ${esc(f.astuce)}</div>`:''}
+    <div class="row" style="margin-top:14px"><button class="btn ghost" ${pngAttr}="${esc(id)}" type="button" style="min-height:44px;padding:8px 14px;font-size:14px">Télécharger en image (PNG)</button><span class="small" data-out="${esc(id)}"></span></div>`;
+  return inBase?`<div class="fiche">${body}</div>`:`<article class="fiche" id="${esc(id)}"><h3 style="font-size:26px">${esc(f.titre)}</h3>${body}</article>`;
+}
+$('#toc').addEventListener('click',e=>{const a=e.target.closest('[data-toc]');if(!a)return;e.preventDefault();
+  const el=document.getElementById(a.dataset.toc);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#list').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){S.checked[k]=e.target.checked;save()}});
+$('#copyList').addEventListener('click',async()=>{
+  const out=$('#cpl');
+  try{await navigator.clipboard.writeText(listText(S.fiches,S.fiches[0]?S.fiches[0].portions:S.p));out.textContent='Copié ✓'}
+  catch(e){out.textContent='Copie refusée par le navigateur.'}
+  setTimeout(()=>out.textContent='',2500);
+});
+
+// ---------- image PNG d'une fiche ----------
+async function pngFor(f,b,out){
+  b.disabled=true;out.textContent='Création de l\'image…';
+  try{
+    const blob=await fichePng(f);if(!blob)throw new Error("L'image n'a pas pu être créée.");
+    const r=await saveFile(blob,slugify(f.titre)+'.png');
+    out.textContent=r==='annule'?'':r==='partage'?'':'Image téléchargée ✓';
+  }catch(err){
+    // dernier recours : afficher l'image pour un appui long « Enregistrer »
+    try{showOv(await fichePng(f),f.titre);out.textContent=''}catch(_){out.textContent='Erreur pendant la création de l\'image.'}
+  }
+  b.disabled=false;setTimeout(()=>{if(out.textContent.endsWith('✓'))out.textContent=''},3000);
+}
+function showOv(blob,title){const o=$('#ov'),img=o.querySelector('img');img.src=URL.createObjectURL(blob);img.alt=title;o.hidden=false;o.querySelector('button').focus()}
+function closeOv(){const o=$('#ov');o.hidden=true;URL.revokeObjectURL(o.querySelector('img').src)}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('button'))closeOv()});
+$('#fiches').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-png]');if(!b)return;const f=S.fiches.find(x=>x.id===b.dataset.png);if(!f)return;
+  await pngFor(f,b,document.querySelector(`[data-out="${CSS.escape(f.id)}"]`));
+});
+
+// =====================================================================
+// ★ Ma base
+// =====================================================================
+let bOpen=null,bDel=null,bDelT=null;
+function fillSelect(sel,vals,lab){const cur=sel.value;sel.innerHTML=sel.options[0].outerHTML+vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab(v):v)}</option>`).join('');sel.value=vals.includes(cur)?cur:''}
+function renderBase(){
+  fillSelect($('#bcat'),[...new Set(B.map(r=>r.categorie).filter(Boolean))].sort(),cap);
+  fillSelect($('#bcuis'),[...new Set(B.map(r=>r.cuisine).filter(Boolean))].sort(),v=>CZ[v]||v);
+  const q=norm($('#bq').value),cat=$('#bcat').value,cu=$('#bcuis').value,tp=$('#btps').value,st=$('#bstat').value;
+  const list=B.filter(r=>(!cat||r.categorie===cat)&&(!cu||r.cuisine===cu)&&(!st||r.statut===st)&&
+    (!tp||(tp==='60'?Number(r.temps_min)>45:Number(r.temps_min)<=Number(tp)))&&
+    (!q||norm(r.titre+' '+(r.ingredients||[]).map(g=>g.nom).join(' ')).includes(q)))
+    .sort((a,b)=>(a.groupe||'').localeCompare(b.groupe||'','fr')||a.titre.localeCompare(b.titre,'fr'));
+  const nv=B.filter(r=>r.statut==='valide').length;
+  $('#bcount').textContent=!B.length?(baseLoaded?'La base est vide.':'Chargement…'):
+    `${B.length} recette${B.length>1?'s':''} · ${nv} validée${nv>1?'s':''} · ${B.length-nv} à valider${list.length!==B.length?` · ${list.length} affichée${list.length>1?'s':''}`:''}`;
+  $('#b-base').textContent=B.length||'';
+  $('#bseed').hidden=!(baseLoaded&&!B.length);
+  $('#blist').innerHTML=list.length?list.map(r=>{const ok=r.statut==='valide',open=bOpen===r.id;return `
+  <article class="brow${ok?' ok':''}" data-bid="${esc(r.id)}">
+    <div class="btop"><h3>${esc(r.titre)}</h3>
+      <div class="bacts"><button type="button" data-b="see" aria-expanded="${open}">${open?'Fermer':'Voir'}</button>
+      <button type="button" data-b="edit">Modifier</button>
+      <button type="button" data-b="ok" aria-pressed="${ok}">${ok?'✓ Validée':'Valider'}</button>
+      <button type="button" data-b="del" class="danger" aria-label="Supprimer ${esc(r.titre)}">${bDel===r.id?'Confirmer ?':'✕'}</button></div></div>
+    <div><span class="tag ${ok?'v':'w'}">${ok?'Validée':'À valider'}</span>${r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:''}<span class="tag">${esc(r.temps_min)} min</span><span class="tag">${esc(DL[r.difficulte]||r.difficulte)}</span><span class="tag">${esc(CZ[r.cuisine]||r.cuisine)}</span><span class="tag">${esc(cap(r.categorie))}</span>${r.leger?'<span class="tag">Léger</span>':''}${r.vegetarien?'<span class="tag">Végétarien</span>':''}</div>
+    ${open?ficheHTML(r,r.id,'data-bpng',true):''}
+  </article>`}).join(''):(B.length?'<div class="empty">Aucune recette ne correspond à ces filtres.</div>':'');
+}
+['#bq','#bcat','#bcuis','#btps','#bstat'].forEach(s=>$(s).addEventListener('input',renderBase));
+// après une modification de la base : tout redessiner, et repiocher si une carte affichée n'existe plus
+function baseChanged(){
+  renderBase();
+  if(Q.some(q=>!B.find(b=>b.id===q.baseId))){Q=[];fillQ()}else render();
+}
+$('#blist').addEventListener('click',async e=>{
+  const pb=e.target.closest('[data-bpng]');
+  if(pb){const r=B.find(x=>x.id===pb.dataset.bpng);if(!r)return;await pngFor(r,pb,document.querySelector(`#blist [data-out="${CSS.escape(r.id)}"]`));return}
+  const b=e.target.closest('button[data-b]');if(!b)return;const id=b.closest('.brow').dataset.bid,r=B.find(x=>x.id===id);if(!r)return;
+  const act=b.dataset.b,st=$('#bst');
+  if(act==='see'){bOpen=bOpen===id?null:id;renderBase();return}
+  if(act==='edit'){openEditor(r);return}
+  try{
+    if(act==='ok'){b.disabled=true;await store.setStatut(U.id,B,id,r.statut==='valide'?'a_valider':'valide')}
+    if(act==='del'){
+      if(bDel!==id){bDel=id;clearTimeout(bDelT);bDelT=setTimeout(()=>{bDel=null;renderBase()},4000);renderBase();return}
+      bDel=null;clearTimeout(bDelT);await store.removeRecette(U.id,B,id);
+    }
+    st.textContent='';st.className='status';baseChanged();
+  }catch(err){b.disabled=false;st.textContent=store.errText(err);st.className='status err'}
+});
+
+// ---------- Exporter (JSON) ----------
+$('#bexport').addEventListener('click',async()=>{
+  const out=$('#bexst');if(!B.length){out.textContent='La base est vide.';return}
+  const blob=new Blob([store.exportJSON(B)],{type:'application/json'});
+  try{const r=await saveFile(blob,`recettes-${new Date().toISOString().slice(0,10)}.json`);
+    out.textContent=r==='annule'?'Export annulé.':`${B.length} recettes exportées ✓`}
+  catch(e){out.textContent='Export impossible ici.'}
+});
+
+// ---------- Importer (JSON), avec confirmation ----------
+let pending=null;   // recettes lues dans le fichier, en attente de confirmation
+$('#bimport').addEventListener('click',()=>{$('#bfile').value='';$('#bfile').click()});
+$('#bfile').addEventListener('change',async()=>{
+  const file=$('#bfile').files[0];if(!file)return;
+  const box=$('#bconfirm');
+  try{
+    const list=store.parseExport(await file.text());
+    const have=new Set(B.map(r=>r.id)),slugs=list.map(r=>store.clean(r).id);
+    const nouv=new Set(slugs.filter(s=>!have.has(s))).size;
+    pending=list;
+    box.innerHTML=`<p style="margin:0"><b>${esc(file.name)}</b> : ${list.length} recette${list.length>1?'s':''}, dont <b>${nouv}</b> nouvelle${nouv>1?'s':''} et ${list.length-nouv} déjà présente${list.length-nouv>1?'s':''} (ignorée${list.length-nouv>1?'s':''}).</p>
+      <div class="row">${nouv?`<button class="btn lem" type="button" data-imp="go">Importer ${nouv} recette${nouv>1?'s':''}</button>`:''}<button class="btn ghost" type="button" data-imp="no">${nouv?'Annuler':'Fermer'}</button></div>`;
+  }catch(err){pending=null;box.innerHTML=`<p style="margin:0" class="status err">${esc(err.message)}</p><div class="row"><button class="btn ghost" type="button" data-imp="no">Fermer</button></div>`}
+  box.hidden=false;box.scrollIntoView({block:'nearest'});
+});
+$('#bconfirm').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-imp]');if(!b)return;const box=$('#bconfirm');
+  if(b.dataset.imp==='no'){pending=null;box.hidden=true;return}
+  b.disabled=true;b.textContent='Import en cours…';
+  try{
+    const r=await store.importRecettes(U.id,B,pending);
+    box.hidden=true;pending=null;
+    $('#bexst').textContent=`${r.importees} importée${r.importees>1?'s':''}, ${r.presentes} déjà présente${r.presentes>1?'s':''}.`;
+    baseLoaded=true;baseChanged();if(!Q.length)fillQ();
+  }catch(err){b.disabled=false;b.textContent='Réessayer';$('#bexst').textContent=store.errText(err)}
+});
+
+// ---------- Recettes de départ (base vide) ----------
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-seed]');if(!b)return;
+  b.disabled=true;const old=b.textContent;b.textContent='Chargement…';
+  try{
+    const r=await store.importRecettes(U.id,B,await store.recettesDepart(),'a_valider');
+    $('#bexst').textContent=`${r.importees} recettes de départ ajoutées, à valider.`;
+    baseLoaded=true;baseChanged();restartDeck();
+  }catch(err){b.disabled=false;b.textContent=old;$('#bexst').textContent=store.errText(err);$('#st2').textContent=store.errText(err)}
+});
+
+// =====================================================================
+// Formulaire : ajouter / modifier une recette
+// =====================================================================
+let edId=null;   // slug de la recette modifiée, null = nouvelle recette
+const ed=$('#ed');
+ed.categorie.innerHTML=store.CATEGORIES.map(v=>`<option value="${v}">${cap(v)}</option>`).join('');
+ed.cuisine.innerHTML=store.CUISINES.map(v=>`<option value="${v}">${CZ[v]}</option>`).join('');
+function ingRow(g){
+  g=g||{nom:'',quantite:'',unite:'pièce',rayon:'Fruits et légumes',placard:false};
+  const units=UNITES.includes(g.unite)?UNITES:[...UNITES,g.unite];
+  const div=document.createElement('div');div.className='ei';
+  div.innerHTML=`<input class="n" data-i="nom" placeholder="Ingrédient (ex. carotte)" aria-label="Ingrédient" value="${esc(g.nom)}">
+    <input data-i="quantite" type="number" inputmode="decimal" step="any" min="0" placeholder="Quantité" aria-label="Quantité" value="${esc(g.quantite)}">
+    <select data-i="unite" aria-label="Unité">${units.map(u=>`<option${u===g.unite?' selected':''}>${esc(u)}</option>`).join('')}</select>
+    <div class="rx"><select data-i="rayon" aria-label="Rayon">${RAYONS.map(r=>`<option${r===g.rayon?' selected':''}>${esc(r)}</option>`).join('')}</select>
+    <label class="pl"><input type="checkbox" data-i="placard"${g.placard?' checked':''}>Placard</label>
+    <button class="del" type="button" data-del aria-label="Retirer cet ingrédient">✕</button></div>`;
+  return div;
+}
+function stepRow(t){
+  const li=document.createElement('li');
+  li.innerHTML=`<div><textarea rows="2" aria-label="Étape" placeholder="Décris l'étape…">${esc(t||'')}</textarea><button class="del" type="button" data-del aria-label="Retirer cette étape">✕</button></div>`;
+  return li;
+}
+$('#eaddi').addEventListener('click',()=>{const r=ingRow();$('#eings').appendChild(r);r.querySelector('input').focus()});
+$('#eadds').addEventListener('click',()=>{const r=stepRow();$('#esteps').appendChild(r);r.querySelector('textarea').focus()});
+ed.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d)d.closest('.ei,li').remove()});
+function openEditor(r){
+  edId=r?r.id:null;
+  $('#etitle').textContent=r?'Modifier la recette':'Nouvelle recette';
+  r=r||{titre:'',description:'',categorie:'plat',cuisine:'francaise',difficulte:'facile',portions:4,preparation_min:10,cuisson_min:20,
+    leger:false,vegetarien:false,boeuf:false,saisons:[],ingredients:[],etapes:[],astuce:'',groupe:'',source:'Ajout perso'};
+  for(const k of ['titre','description','categorie','cuisine','difficulte','portions','preparation_min','cuisson_min','astuce','groupe','source'])ed[k].value=r[k]??'';
+  for(const k of ['leger','vegetarien','boeuf'])ed[k].checked=!!r[k];
+  $$('#ed [name=saison]').forEach(i=>i.checked=(r.saisons||[]).includes(i.value));
+  $('#eings').replaceChildren(...(r.ingredients.length?r.ingredients:[null]).map(ingRow));
+  $('#esteps').replaceChildren(...(r.etapes.length?r.etapes:['']).map(stepRow));
+  $('#est').textContent='';$('#est').className='status';
+  openSheet('#esheet','#ed [name=titre]');
+}
+$('#badd').addEventListener('click',()=>openEditor(null));
+$('#eclose').addEventListener('click',()=>closeSheet('#esheet'));
+$('#ecancel').addEventListener('click',()=>closeSheet('#esheet'));
+ed.addEventListener('submit',async e=>{
+  e.preventDefault();const st=$('#est');
+  const titre=ed.titre.value.trim();
+  if(!titre){st.textContent='Indique un titre.';st.className='status err';ed.titre.focus();return}
+  const old=edId?B.find(x=>x.id===edId):null;
+  const r={
+    id:edId||undefined,titre,description:ed.description.value,categorie:ed.categorie.value,cuisine:ed.cuisine.value,difficulte:ed.difficulte.value,
+    portions:ed.portions.value,preparation_min:ed.preparation_min.value,cuisson_min:ed.cuisson_min.value,temps_min:null,
+    leger:ed.leger.checked,vegetarien:ed.vegetarien.checked,boeuf:ed.boeuf.checked,
+    saisons:$$('#ed [name=saison]:checked').map(i=>i.value),
+    ingredients:$$('#eings .ei').map(d=>({nom:d.querySelector('[data-i=nom]').value,quantite:d.querySelector('[data-i=quantite]').value,
+      unite:d.querySelector('[data-i=unite]').value,rayon:d.querySelector('[data-i=rayon]').value,placard:d.querySelector('[data-i=placard]').checked})),
+    etapes:$$('#esteps textarea').map(t=>t.value),
+    astuce:ed.astuce.value,groupe:ed.groupe.value,source:ed.source.value,
+    statut:old?old.statut:'valide'   // une recette ajoutée à la main est la tienne : validée d'office
+  };
+  $('#esave').disabled=true;st.textContent='Enregistrement…';st.className='status';
+  try{
+    const saved=await store.saveRecette(U.id,B,r,!edId);
+    closeSheet('#esheet');bOpen=saved.id;baseLoaded=true;
+    $('#bst').textContent=edId?'Recette modifiée ✓':'Recette ajoutée ✓';$('#bst').className='status';
+    baseChanged();if(!Q.length)fillQ();
+    const el=document.querySelector(`[data-bid="${CSS.escape(saved.id)}"]`);if(el)el.scrollIntoView({block:'center'});
+  }catch(err){st.textContent=store.errText(err);st.className='status err'}
+  $('#esave').disabled=false;
+});
+
+// =====================================================================
+// Réglages
+// =====================================================================
+function renderPing(){
+  const d=store.lastPing(),out=$('#spst');
+  const when=d?d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'jamais';
+  out.className='status'+(pingState==='pause'?' err':'');
+  out.textContent=pingState==='pause'?PAUSE_MSG:pingState==='hors-ligne'?`Pas de réseau. Dernier contact : ${when}.`:`Dernier contact avec la base : ${when}.`;
+  banner();
+}
+$('#sopen').addEventListener('click',()=>{$('#semail').textContent=U?U.email:'';renderPing();
+  const t=localStorage.getItem('menus-theme')||'auto';$$('#stheme input').forEach(i=>i.checked=i.value===t);openSheet('#ssheet','#sclose')});
+$('#sclose').addEventListener('click',()=>closeSheet('#ssheet'));
+$('#ssheet').addEventListener('click',e=>{if(e.target.id==='ssheet')closeSheet('#ssheet')});
+$('#sping').addEventListener('click',async()=>{
+  const b=$('#sping');b.disabled=true;$('#spst').textContent='Contact en cours…';
+  pingState=await store.ping();renderPing();b.disabled=false;
+});
+$('#stheme').addEventListener('change',e=>{
+  const v=e.target.value;try{localStorage.setItem('menus-theme',v)}catch(_){}
+  if(v==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=v;
+});
+$('#slogout').addEventListener('click',async()=>{
+  closeSheet('#ssheet');
+  try{await signOut()}catch(e){}
+  signedOut();
+});
+
+// =====================================================================
+// Démarrage
+// =====================================================================
+function renderAll(){writeF();stepper();renderOut();renderBase();render()}
+
+// lit la base sur le serveur (et réveille le projet Supabase au passage)
+async function refresh(){
+  store.ping().then(r=>{pingState=r;renderPing()});
+  try{
+    B=await store.loadBase(U.id);baseLoaded=true;
+    // une carte affichée dont la recette n'existe plus : on repioche
+    if(Q.some(q=>!B.find(b=>b.id===q.baseId)))Q=[];
+  }catch(e){if(!B.length)$('#bcount').textContent=navigator.onLine?'La base n\'a pas pu être chargée.':'Hors ligne : base pas encore disponible sur cet appareil.'}
+  renderBase();if(Q.length<2)fillQ();else render();
+}
+
+function start(user){
+  if(U&&U.id===user.id){refresh();return}   // déjà ouvert pour ce compte
+  U={id:user.id,email:user.email};
+  loadS();B=store.cachedBase(U.id)||[];baseLoaded=false;Q=[];passed=[];hist2=[];bOpen=null;
+  hideAuth();renderAll();banner();
+  show((location.hash||'').slice(1)||'propositions',true);
+  if(B.length)fillQ();
+  refresh();
+}
+function signedOut(){
+  U=null;B=[];Q=[];passed=[];hist2=[];forgetUser();
+  $$('.sheetbg').forEach(s=>s.hidden=true);document.body.style.overflow='';
+  showAuth('login');
+}
+
+initAuth({onSignedIn:start,onSignedOut:()=>{if(!navigator.onLine&&U)return;signedOut()}});
+// sans réseau, on ouvre directement l'appli avec le dernier compte connecté (copie locale)
+const cu=cachedUser();
+if(cu&&!navigator.onLine)start(cu);

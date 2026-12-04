@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menus de la semaine</title>
+<meta name="description" content="Choisir ses recettes de la semaine, faire la liste de courses et garder les fiches">
+<meta name="theme-color" content="#C2613C">
+<!-- écran d'accueil iPhone -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Menus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- thème choisi dans les Réglages (auto / clair / sombre), appliqué avant l'affichage -->
+<script>try{var t=localStorage.getItem('menus-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== Connexion / inscription ===================== -->
+<div class="auth" id="authView" hidden>
+  <div class="auth-in">
+    <div class="brand"><img class="logo" src="icons/icon-192.png" alt=""><div><p class="small" style="color:#fff;opacity:.85;margin:0">Menus de la semaine</p><h1 id="authTitle">Connexion</h1></div></div>
+    <form id="authForm" class="auth-card" novalidate>
+      <label class="f" id="fEmail">Adresse e-mail<input id="aEmail" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>
+      <label class="f" id="fPass">Mot de passe<input id="aPass" type="password" autocomplete="current-password"></label>
+      <label class="f" id="fPass2">Confirme le mot de passe<input id="aPass2" type="password" autocomplete="new-password"></label>
+      <p class="msg" id="authMsg" role="status" hidden></p>
+      <button class="btn lem" type="submit" id="authSubmit">Se connecter</button>
+      <div class="auth-links" id="authLinks"></div>
+    </form>
+    <p class="small" style="color:#fff;opacity:.85">Chaque compte a sa propre base de recettes, invisible pour les autres.</p>
+  </div>
+</div>
+
+<!-- ===================== Application ===================== -->
+<div id="app" hidden>
+<header class="band top">
+<div class="wrap brandrow">
+<div class="brand"><svg class="logo" viewBox="0 0 600 600" aria-hidden="true">
+<defs><g id="cap">
+<circle cx="190" cy="292" r="82"/><circle cx="305" cy="228" r="100"/><circle cx="420" cy="292" r="82"/>
+<rect x="190" y="262" width="230" height="118"/>
+<path d="M198 366 L412 366 L408 470 Q305 486 202 470 Z"/>
+</g></defs>
+<rect width="600" height="600" rx="132" fill="#C2613C"/>
+<use href="#cap" fill="#FFF8F1" stroke="#FFF8F1" stroke-width="36" stroke-linejoin="round"/>
+<use href="#cap" fill="#C2613C"/>
+<g fill="#FFF8F1">
+<path d="M200 200 Q268 206 284 300 Q246 236 200 200 Z"/>
+<path d="M410 200 Q342 206 326 300 Q364 236 410 200 Z"/>
+<path d="M184 380 Q300 348 418 360 Q300 368 188 404 Z"/>
+<path d="M208 470 Q305 432 402 464 Q305 454 208 470 Z"/>
+</g>
+</svg><h1>Les recettes de la semaine</h1></div>
+<button class="sx gear" id="sopen" type="button" aria-label="Réglages" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</div>
+<p class="banner" id="banner" role="status" hidden></p>
+</header>
+<nav class="tabs" aria-label="Étapes"><div class="wrap tabrow">
+<a href="#propositions" data-tab="propositions"><i>1</i>Choisir<b id="b-prop"></b></a>
+<a href="#courses" data-tab="courses"><i>2</i>Courses<b id="b-cour"></b></a>
+<a href="#fiches" data-tab="fiches"><i>3</i>Fiches<b id="b-fich"></b></a>
+<a href="#base" data-tab="base"><i>★</i>Ma base<b id="b-base"></b></a>
+</div></nav>
+<main>
+
+<!-- ---------- 1. Choisir ---------- -->
+<section class="band panel" data-panel="propositions" hidden style="padding-top:18px">
+<div class="wrap swipe">
+<div class="head" style="margin-bottom:10px;align-items:center;flex-wrap:nowrap;gap:8px">
+<p class="small" id="count" style="margin:0;flex:1 1 auto"></p>
+<button class="btn ghost" id="restart" type="button" style="min-height:44px;padding:6px 10px;font-size:13px;white-space:nowrap;flex:none" hidden>↺ Recommencer</button>
+<button class="btn bas" id="build" type="button" disabled style="min-height:44px;padding:8px 14px;font-size:14px;white-space:nowrap;flex:none">Courses</button>
+</div>
+<button class="fbtn" id="fopen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span><b>Filtres</b><small id="fsum"></small></span></button>
+<div class="deck" id="deck"></div>
+<div class="sbtns">
+<button class="sb no" id="bNo" type="button" aria-label="Passer cette recette"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button class="sb undo" id="bUndo" type="button" aria-label="Annuler le dernier choix" disabled><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"/></svg></button>
+<button class="sb yes" id="bYes" type="button" aria-label="Garder cette recette"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+</div>
+<p class="status" id="st2" role="status" style="text-align:center"></p>
+<div class="keptw" id="keptw" hidden>
+<div class="head" style="margin:10px 0 8px"><h3 style="font-size:19px">Gardées</h3></div>
+<div id="kept" class="kept"></div>
+</div>
+</div>
+</section>
+
+<!-- ---------- 2. Courses ---------- -->
+<section class="band panel" data-panel="courses" hidden>
+<div class="wrap">
+<div class="list" aria-labelledby="lt">
+<div class="head" style="margin-bottom:6px"><h2 id="lt">Liste de courses</h2><div class="row"><button class="btn bas" id="copyList" type="button">Copier la liste</button><span class="small" id="cpl" role="status"></span></div></div>
+<p class="status st-build" role="status"></p>
+<div id="list"></div>
+</div>
+</div>
+</section>
+
+<!-- ---------- 3. Fiches ---------- -->
+<section class="band panel" data-panel="fiches" hidden>
+<div class="wrap">
+<h2 style="margin-bottom:14px">Fiches recettes</h2>
+<p class="status st-build" role="status"></p>
+<nav class="toc" id="toc" aria-label="Fiches"></nav>
+<div id="fiches"></div>
+</div>
+</section>
+
+<!-- ---------- ★ Ma base ---------- -->
+<section class="band panel" data-panel="base" hidden>
+<div class="wrap">
+<div class="head"><div><h2>Ma base de recettes</h2><p class="small" id="bcount" style="margin:6px 0 0">Chargement…</p></div>
+<div class="row bbtns">
+<button class="btn bas" id="badd" type="button">+ Ajouter une recette</button>
+<button class="btn ghost" id="bimport" type="button">Importer (JSON)</button>
+<button class="btn ghost" id="bexport" type="button">Exporter (JSON)</button>
+<input type="file" id="bfile" accept=".json,application/json" hidden>
+</div></div>
+<p class="status" id="bexst" role="status"></p>
+<div class="confirm" id="bconfirm" hidden></div>
+<div class="seed" id="bseed" hidden>
+<p style="margin:0 0 10px"><b>Ta base est vide.</b> Tu peux partir des recettes livrées avec l'appli : elles seront ajoutées « à valider », et tu pourras ensuite les modifier ou les supprimer.</p>
+<button class="btn lem" type="button" data-seed>Charger les recettes de départ</button>
+</div>
+<div class="bfil">
+<input id="bq" type="search" placeholder="Rechercher un plat, un ingrédient…" aria-label="Rechercher">
+<select id="bcat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
+<select id="bcuis" aria-label="Cuisine"><option value="">Toutes cuisines</option></select>
+<select id="btps" aria-label="Temps"><option value="">Tous temps</option><option value="30">30 min max</option><option value="45">45 min max</option><option value="60">Plus de 45 min</option></select>
+<select id="bstat" aria-label="Statut"><option value="">Tous statuts</option><option value="a_valider">À valider</option><option value="valide">Validées</option></select>
+</div>
+<p class="status" id="bst" role="status"></p>
+<div id="blist" class="blist"></div>
+</div>
+</section>
+</main>
+</div>
+
+<!-- ===================== Panneau Filtres ===================== -->
+<div class="sheetbg" id="fsheet" hidden role="dialog" aria-modal="true" aria-labelledby="ftitle">
+<div class="sheet top">
+<div class="shead"><h2 id="ftitle" style="font-size:26px">Filtres</h2><button class="sx" id="fclose" type="button" aria-label="Fermer">✕</button></div>
+<form class="cfg" id="cfg">
+<div class="f wide"><span>Recettes</span>
+<div class="chips"><label class="chip"><input type="checkbox" id="onlyOk">Seulement mes recettes validées</label></div></div>
+<div class="f">Personnes
+<div class="stepper"><button type="button" data-d="-1" aria-label="Moins de personnes">−</button><output id="pers">4</output><button type="button" data-d="1" aria-label="Plus de personnes">+</button></div></div>
+<div class="f wide"><span>Difficulté</span>
+<div class="chips" id="fdiff">
+<label class="chip"><input type="checkbox" value="facile">Facile</label>
+<label class="chip"><input type="checkbox" value="moyen">Moyen</label>
+<label class="chip"><input type="checkbox" value="debr">Je me débrouille</label>
+</div></div>
+<div class="f wide"><span>Temps total maximum</span>
+<div class="chips" id="ftime">
+<label class="chip"><input type="radio" name="tmax" value="0">Peu importe</label>
+<label class="chip"><input type="radio" name="tmax" value="15">15 min</label>
+<label class="chip"><input type="radio" name="tmax" value="30">30 min</label>
+<label class="chip"><input type="radio" name="tmax" value="45">45 min</label>
+</div></div>
+<div class="f wide"><span>Contraintes</span>
+<div class="chips">
+<label class="chip"><input type="checkbox" id="onlyLight">Repas légers</label>
+<label class="chip"><input type="checkbox" id="noBeef">Sans bœuf</label>
+<label class="chip"><input type="checkbox" id="seasonal">De saison</label>
+</div></div>
+<div class="f wide"><span>Cuisines <span class="hint" style="margin:0;font-weight:500">· aucune cochée = toutes</span></span>
+<div class="chips" id="cuis">
+<label class="chip"><input type="checkbox" value="francaise">Française</label>
+<label class="chip"><input type="checkbox" value="mediterraneenne">Méditerranéenne</label>
+<label class="chip"><input type="checkbox" value="italienne">Italienne</label>
+<label class="chip"><input type="checkbox" value="espagnole">Espagnole</label>
+<label class="chip"><input type="checkbox" value="orientale">Orientale</label>
+<label class="chip"><input type="checkbox" value="asiatique">Asiatique</label>
+<label class="chip"><input type="checkbox" value="indienne">Indienne</label>
+<label class="chip"><input type="checkbox" value="mexicaine">Mexicaine</label>
+<label class="chip"><input type="checkbox" value="antillaise">Antillaise</label>
+</div></div>
+<div class="wide row"><button class="btn lem" id="go" type="submit">Appliquer</button><button class="btn ghost" id="reset" type="button">Tout réinitialiser</button></div>
+</form>
+</div></div>
+
+<!-- ===================== Réglages ===================== -->
+<div class="sheetbg" id="ssheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle">
+<div class="sheet plain">
+<div class="shead"><h2 id="stitle" style="font-size:26px">Réglages</h2><button class="sx dark" id="sclose" type="button" aria-label="Fermer">✕</button></div>
+<div class="sblock"><h4>Compte</h4><p style="margin:0 0 10px" id="semail"></p><button class="btn ghost" id="slogout" type="button">Se déconnecter</button></div>
+<div class="sblock"><h4>Base de données</h4>
+<p class="small" style="margin:0 0 10px">Le projet Supabase gratuit se met en pause après 7 jours sans activité. Une tâche automatique la garde active ; ce bouton est une sécurité en plus.</p>
+<div class="row"><button class="btn bas" id="sping" type="button">Garder la base active</button></div>
+<p class="status" id="spst" role="status" style="margin:10px 0 0"></p></div>
+<div class="sblock"><h4>Apparence</h4>
+<div class="chips" id="stheme">
+<label class="chip"><input type="radio" name="theme" value="auto">Automatique</label>
+<label class="chip"><input type="radio" name="theme" value="light">Clair</label>
+<label class="chip"><input type="radio" name="theme" value="dark">Sombre</label>
+</div></div>
+</div></div>
+
+<!-- ===================== Formulaire recette (ajout / modification) ===================== -->
+<div class="sheetbg" id="esheet" hidden role="dialog" aria-modal="true" aria-labelledby="etitle">
+<div class="sheet plain tall">
+<div class="shead"><h2 id="etitle" style="font-size:26px">Nouvelle recette</h2><button class="sx dark" id="eclose" type="button" aria-label="Fermer">✕</button></div>
+<form id="ed" class="ed" novalidate>
+<label class="f wide">Titre<input name="titre" required maxlength="140"></label>
+<label class="f wide">Description<textarea name="description" rows="2"></textarea></label>
+<label class="f">Catégorie<select name="categorie"></select></label>
+<label class="f">Cuisine<select name="cuisine"></select></label>
+<label class="f">Difficulté<select name="difficulte"><option value="facile">Facile</option><option value="moyen">Moyen</option><option value="debr">Je me débrouille</option></select></label>
+<label class="f">Portions<input name="portions" type="number" inputmode="numeric" min="1" max="24" value="4"></label>
+<label class="f">Préparation (min)<input name="preparation_min" type="number" inputmode="numeric" min="0" value="10"></label>
+<label class="f">Cuisson (min)<input name="cuisson_min" type="number" inputmode="numeric" min="0" value="20"></label>
+<div class="f wide"><span>Classement</span><div class="chips">
+<label class="chip"><input type="checkbox" name="leger">Léger</label>
+<label class="chip"><input type="checkbox" name="vegetarien">Végétarien</label>
+<label class="chip"><input type="checkbox" name="boeuf">Contient du bœuf</label>
+</div></div>
+<div class="f wide"><span>Saisons</span><div class="chips">
+<label class="chip"><input type="checkbox" name="saison" value="printemps">Printemps</label>
+<label class="chip"><input type="checkbox" name="saison" value="ete">Été</label>
+<label class="chip"><input type="checkbox" name="saison" value="automne">Automne</label>
+<label class="chip"><input type="checkbox" name="saison" value="hiver">Hiver</label>
+</div></div>
+<div class="f wide"><span>Ingrédients <span class="hint" style="margin:0;font-weight:500">· quantités pour le nombre de portions</span></span>
+<div id="eings" class="eings"></div>
+<button class="btn ghost addl" type="button" id="eaddi">+ Ingrédient</button></div>
+<div class="f wide"><span>Étapes</span>
+<ol id="esteps" class="esteps"></ol>
+<button class="btn ghost addl" type="button" id="eadds">+ Étape</button></div>
+<label class="f wide">Astuce<textarea name="astuce" rows="2"></textarea></label>
+<label class="f">Groupe <span class="hint" style="margin:0;font-weight:500">(facultatif, ex. « Risotto »)</span><input name="groupe" maxlength="60"></label>
+<label class="f">Source<input name="source" maxlength="80"></label>
+<div class="wide row edact"><button class="btn lem" type="submit" id="esave">Enregistrer</button><button class="btn ghost" type="button" id="ecancel">Annuler</button><span class="status" id="est" role="status"></span></div>
+</form>
+</div></div>
+
+<!-- aperçu d'une image quand ni le partage ni le téléchargement ne marchent -->
+<div id="ov" hidden role="dialog" aria-label="Aperçu de la fiche"><img alt=""><p>Appui long sur l'image pour l'enregistrer.</p><button class="btn lem" type="button">Fermer</button></div>
+
+<script src="js/vendor/supabase.js"></script>
+<script type="module" src="js/app.js"></script>
+<script>
+// service worker : ouverture hors ligne
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

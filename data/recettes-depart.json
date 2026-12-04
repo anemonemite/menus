@@ -1,0 +1,6706 @@
+{
+ "app": "menus-de-la-semaine",
+ "version": 1,
+ "exporte_le": "2026-12-04T01:51:49.169Z",
+ "recettes": [
+  {
+   "astuce": "Ajoutez quelques pousses d'épinard ou de radis pour plus de croquant.",
+   "boeuf": false,
+   "categorie": "brunch",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 6,
+   "description": "Pain grillé, cottage cheese, avocat citronné et œuf mollet, graines et piment.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire les œufs 6 min à l'eau bouillante, les refroidir et les écaler.",
+    "Griller le pain.",
+    "Écraser l'avocat avec le jus de citron, sel et poivre.",
+    "Tartiner de cottage cheese puis d'avocat.",
+    "Poser un œuf ouvert, parsemer de graines, de piment et d'un filet d'huile."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "pain au levain",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boulangerie",
+     "unite": "tranche"
+    },
+    {
+     "nom": "avocat",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "cottage cheese",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "graines mélangées",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "piment d'Espelette",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 16,
+   "titre": "Avocado toast, cottage cheese et œuf mollet",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "avocado-toast-cottage-cheese-et-oeuf-mollet"
+  },
+  {
+   "astuce": "La ratatouille se conserve 3 jours au réfrigérateur et se réchauffe très bien ; pour une variante, ajoutez quelques olives noires ou une pincée de piment d'Espelette.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 20,
+   "description": "Une poêlée de courgettes, poivrons et tomates en conserve qui accompagne un blanc de dinde doré.",
+   "difficulte": "facile",
+   "etapes": [
+    "Lavez les courgettes et les poivrons. Coupez les courgettes en demi-rondelles et les poivrons en petits dés, après avoir retiré les graines.",
+    "Épluchez l'oignon et émincez-le finement. Épluchez et hachez la gousse d'ail.",
+    "Faites chauffer 1 c. à café d'huile d'olive dans une grande poêle antiadhésive à feu moyen-vif. Faites revenir l'oignon 2 minutes.",
+    "Ajoutez les poivrons et les courgettes, salez, poivrez et faites cuire 5 minutes en remuant régulièrement.",
+    "Ajoutez l'ail, les tomates concassées et les herbes de Provence. Couvrez et laissez mijoter 10 minutes à feu doux, en ajoutant un filet d'eau si nécessaire.",
+    "Pendant ce temps, salez et poivrez les blancs de dinde. Faites chauffer le reste d'huile dans une seconde poêle (ou un gril) à feu moyen-vif.",
+    "Faites dorer les blancs de dinde 4 à 5 minutes de chaque côté, jusqu'à ce qu'ils soient cuits à cœur (aucune trace rosée).",
+    "Rectifiez l'assaisonnement de la ratatouille, répartissez-la dans deux assiettes et posez le blanc de dinde dessus. Servez aussitôt."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de dinde",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "courgette",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poivron rouge",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poivron jaune",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon jaune",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "tomate concassée en conserve",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "herbes de Provence",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Blanc de dinde grillé, ratatouille d'hiver express",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "blanc-de-dinde-grille-ratatouille-d-hiver-express"
+  },
+  {
+   "astuce": "Tout se prépare à l'avance sauf les œufs.",
+   "boeuf": false,
+   "categorie": "bowl",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 25,
+   "description": "Bowl réconfortant : potimarron et pois chiches rôtis, épinards, œuf mollet et sauce tahini.",
+   "difficulte": "facile",
+   "etapes": [
+    "Préchauffer à 200 °C. Rôtir 25 min le potimarron en cubes et les pois chiches égouttés avec huile, paprika et sel.",
+    "Cuire le quinoa selon le paquet.",
+    "Cuire les œufs 6 min, les refroidir et les écaler.",
+    "Sauce : tahini, jus de citron, sel et eau jusqu'à consistance nappante.",
+    "Composer les bols : quinoa, épinards, potimarron, pois chiches, œuf ouvert, sauce."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "potimarron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pois chiche",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pousse d'épinard",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "quinoa",
+     "placard": false,
+     "quantite": 160,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "tahini",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "paprika fumé",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Bowl potimarron, pois chiches et œuf mollet",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "bowl-potimarron-pois-chiches-et-oeuf-mollet"
+  },
+  {
+   "astuce": "Cuites à la poêle, elles sont encore plus croustillantes.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 20,
+   "description": "Bricks croustillantes farcies d'une fondue de poireaux, champignons et feta.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Faire fondre les poireaux émincés 10 min dans 1 c. à soupe d'huile, ajouter les champignons et le cumin, cuire jusqu'à évaporation de l'eau.",
+    "Hors du feu, ajouter la feta émiettée et l'œuf battu ; poivrer.",
+    "Préchauffer le four à 200 °C. Garnir chaque feuille de brick et la plier en triangle ou en rouleau.",
+    "Badigeonner d'huile et cuire 15 à 20 min jusqu'à ce qu'elles soient dorées.",
+    "Servir avec une salade verte."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "feuille de brick",
+     "placard": false,
+     "quantite": 8,
+     "rayon": "Épicerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "champignon de Paris",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "feta",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "cumin",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "salade verte",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 25,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 45,
+   "titre": "Bricks poireau, champignons et feta",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "bricks-poireau-champignons-et-feta"
+  },
+  {
+   "astuce": "Le cabillaud est cuit quand il s'effeuille facilement à la fourchette.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "Dos de cabillaud nacré sur une fondue de poireaux à la crème, riz basmati.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire le riz selon le paquet.",
+    "Émincer finement les poireaux, les faire fondre 15 min à couvert dans le beurre avec 3 c. à soupe d'eau.",
+    "Ajouter la crème, saler, poivrer, laisser réduire 2 min.",
+    "Poser le cabillaud assaisonné sur la fondue, couvrir et cuire 8 à 10 min à feu doux.",
+    "Servir avec le riz, un filet de citron et la ciboulette."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "dos de cabillaud",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "riz basmati",
+     "placard": false,
+     "quantite": 240,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "crème fraîche légère",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "ciboulette",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Cabillaud et fondue de poireaux, riz",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "cabillaud-et-fondue-de-poireaux-riz"
+  },
+  {
+   "astuce": "Écrasez légèrement une partie des petits pois pour une texture plus gourmande.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "espagnole",
+   "cuisson_min": 20,
+   "description": "Cabillaud rôti sur un lit de petits pois au chorizo et oignon nouveau.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire les grenailles 15 min à l'eau salée.",
+    "Faire revenir le chorizo en petits dés 2 min, ajouter oignon nouveau et ail.",
+    "Ajouter les petits pois et 5 c. à soupe d'eau, cuire 5 min.",
+    "Saisir le cabillaud dans l'huile d'olive 3 à 4 min de chaque côté.",
+    "Servir le poisson sur les petits pois avec les grenailles et un filet de citron."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "dos de cabillaud",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "petits pois surgelés",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Surgelés",
+     "unite": "g"
+    },
+    {
+     "nom": "chorizo",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon nouveau",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme de terre grenaille",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Cabillaud, petits pois et chorizo",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "cabillaud-petits-pois-et-chorizo"
+  },
+  {
+   "astuce": "Ajoutez des merguez grillées pour une version non végétarienne.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "orientale",
+   "cuisson_min": 45,
+   "description": "Couscous parfumé aux légumes d'hiver, pois chiches et épices.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Faire revenir les oignons émincés dans l'huile avec le ras-el-hanout et le concentré.",
+    "Ajouter carottes et navets en gros morceaux, couvrir d'eau (1,5 l) et cuire 20 min.",
+    "Ajouter courge, chou et pois chiches, cuire encore 20 min.",
+    "Préparer la semoule : la couvrir d'eau bouillante salée à hauteur, laisser gonfler 5 min, égrainer avec un filet d'huile et les raisins.",
+    "Servir la semoule avec les légumes, le bouillon et la coriandre."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "semoule moyenne",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "navet",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "courge butternut",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "chou vert",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "pois chiche",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "concentré de tomate",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Conserves et bocaux",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "ras-el-hanout",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "raisin sec",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "coriandre fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 25,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 70,
+   "titre": "Couscous aux légumes d'hiver",
+   "tranche": 60,
+   "vegetarien": true,
+   "id": "couscous-aux-legumes-d-hiver"
+  },
+  {
+   "astuce": "Se congèle parfaitement.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "indienne",
+   "cuisson_min": 25,
+   "description": "Dahl crémeux au lait de coco, patates douces et épices douces.",
+   "difficulte": "facile",
+   "etapes": [
+    "Faire revenir oignon, ail et gingembre (2 cm) hachés 3 min avec les épices.",
+    "Ajouter patates douces en dés, lentilles rincées, tomates, lait de coco et 400 ml d'eau.",
+    "Cuire 20 à 25 min en remuant jusqu'à ce que ce soit fondant.",
+    "Pendant ce temps, cuire le riz.",
+    "Servir avec la coriandre et un filet de citron vert si vous en avez."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "lentille corail",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "patate douce",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "lait de coco",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "ml"
+    },
+    {
+     "nom": "tomate concassée",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gingembre frais",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "curry",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "curcuma",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "riz basmati",
+     "placard": false,
+     "quantite": 240,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "coriandre fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile neutre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Dahl de patates douces et lentilles corail",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "dahl-de-patates-douces-et-lentilles-corail"
+  },
+  {
+   "astuce": "Variez la purée : carotte-panais ou patate douce-pomme de terre.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 30,
+   "description": "Escalopes de dinde, sauce crème aux champignons et purée de pommes de terre et céleri.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Cuire pommes de terre et céleri en morceaux 20 min à l'eau salée.",
+    "Les écraser avec le lait chaud et 20 g de beurre ; assaisonner.",
+    "Dorer les escalopes 3 min de chaque côté dans le reste de beurre, réserver.",
+    "Faire revenir échalote et champignons émincés 6 min, ajouter la crème et laisser réduire 3 min.",
+    "Remettre la dinde 2 min dans la sauce, servir avec la purée et le persil."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "escalope de dinde",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "champignon de Paris",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "crème fraîche",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "pomme de terre",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "céleri-rave",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "lait",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 30,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "persil plat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 20,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 50,
+   "titre": "Escalope de dinde, crème de champignons et purée maison",
+   "tranche": 60,
+   "vegetarien": false,
+   "id": "escalope-de-dinde-creme-de-champignons-et-puree-maison"
+  },
+  {
+   "astuce": "La pomme de terre rend la purée de chou-fleur plus onctueuse ; pour une version encore plus légère, remplacez-la par un peu de fromage frais au moment de mixer.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "Escalopes de poulet dorées, sauce crème à la moutarde et purée de chou-fleur légère.",
+   "difficulte": "facile",
+   "etapes": [
+    "Détailler le chou-fleur en bouquets et couper la pomme de terre en cubes. Les cuire 15 à 20 min à l'eau bouillante salée, jusqu'à ce qu'ils soient bien tendres.",
+    "Égoutter soigneusement, puis mixer ou écraser avec le lait chaud, 10 g de beurre, la muscade, sel et poivre. Garder au chaud.",
+    "Saler et poivrer les escalopes. Les dorer 4 à 5 min de chaque côté dans l'huile et le reste du beurre, à feu moyen-vif. Réserver sur une assiette.",
+    "Dans la même poêle, faire fondre l'échalote émincée 2 min à feu moyen.",
+    "Ajouter la crème et les deux moutardes, gratter les sucs et laisser épaissir 2 à 3 min.",
+    "Remettre les escalopes et leur jus dans la sauce 2 min pour les réchauffer.",
+    "Servir les escalopes nappées de sauce sur la purée de chou-fleur, parsemer de ciboulette ciselée."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "escalope de poulet",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "chou-fleur",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme de terre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "crème fraîche légère",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "moutarde à l'ancienne",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "lait",
+     "placard": false,
+     "quantite": 50,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "ciboulette",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "muscade",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Ajout perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Escalopes de poulet à la crème de moutarde, purée de chou-fleur",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "escalopes-de-poulet-a-la-creme-de-moutarde-puree-de-chou-fleur"
+  },
+  {
+   "astuce": "Un peu de piment d'Espelette avec le miel, c'est délicieux.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 30,
+   "description": "Courge et feta rôties au four, miel, thym et noix, servies avec du boulgour.",
+   "difficulte": "facile",
+   "etapes": [
+    "Préchauffer le four à 200 °C. Couper la courge en cubes, l'enrober d'huile, sel et thym.",
+    "Rôtir 20 min, ajouter la feta en gros morceaux et le miel, poursuivre 10 min.",
+    "Cuire le boulgour selon le paquet.",
+    "Servir courge et feta sur le boulgour avec roquette et noix."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "courge butternut",
+     "placard": false,
+     "quantite": 1000,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "feta",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "miel",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "thym",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "cerneau de noix",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "boulgour",
+     "placard": false,
+     "quantite": 240,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "roquette",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Feta et courge rôties au miel",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "feta-et-courge-roties-au-miel"
+  },
+  {
+   "astuce": "Pour une variante encore plus parfumée, ajoutez un zeste d'orange en fin de cuisson ; les restes se conservent 2 jours au réfrigérateur dans une boîte hermétique.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 10,
+   "description": "Des médaillons de filet mignon dorés à la poêle, servis sur des endives fondantes caramélisées à l'orange et parfumées au romarin, pour un plat léger et ensoleillé.",
+   "difficulte": "facile",
+   "etapes": [
+    "Coupez le filet mignon en médaillons de 2 cm d'épaisseur, salez et poivrez-les. Pressez l'orange pour obtenir environ 100 ml de jus.",
+    "Lavez les endives, retirez la base dure, puis coupez-les en deux dans la longueur (ou en tronçons de 2 cm pour cuire plus vite). Effeuillez le romarin.",
+    "Faites chauffer une poêle antiadhésive avec la moitié de l'huile d'olive à feu vif. Saisissez les médaillons 2 minutes de chaque côté jusqu'à ce qu'ils soient bien dorés, puis réservez-les sur une assiette.",
+    "Dans la même poêle, ajoutez le reste d'huile et les endives. Faites-les colorer 3 minutes à feu moyen-vif en les retournant.",
+    "Saupoudrez de sucre, versez le jus d'orange, ajoutez le romarin, salez légèrement, puis couvrez et laissez braiser 4 minutes à feu moyen jusqu'à ce que les endives soient fondantes.",
+    "Remettez les médaillons dans la poêle avec leur jus de cuisson et laissez 1 minute à feu doux pour les réchauffer et enrober de sauce. Les médaillons doivent être cuits à cœur (plus du tout rosés).",
+    "Dressez les endives dans les assiettes, posez les médaillons dessus, nappez de sauce à l'orange et poivrez selon le goût."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "filet mignon de porc",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "endive",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "orange",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "romarin",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sucre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 5,
+   "saisons": [
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 15,
+   "titre": "Filet mignon de porc express aux endives braisées, orange et romarin",
+   "tranche": 15,
+   "vegetarien": false,
+   "id": "filet-mignon-de-porc-express-aux-endives-braisees-orange-et-"
+  },
+  {
+   "astuce": "Quelques pignons grillés ajoutent du croquant.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 15,
+   "description": "Gnocchi dorés au pesto rosso, carottes sautées au miel et chèvre frais.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper les carottes en fins bâtonnets ou rubans.",
+    "Les sauter 6 min à feu vif dans 1 c. à soupe d'huile, ajouter le miel en fin de cuisson.",
+    "Dorer les gnocchi 6 à 8 min dans une poêle avec le reste d'huile, sans les faire bouillir.",
+    "Hors du feu, enrober de pesto rouge.",
+    "Servir avec les carottes, le chèvre émietté et un peu de roquette."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "gnocchi",
+     "placard": false,
+     "quantite": 800,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "pesto rouge",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "chèvre frais",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "miel",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "roquette",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 25,
+   "titre": "Gnocchi au pesto rouge, carottes sautées et chèvre",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "gnocchi-au-pesto-rouge-carottes-sautees-et-chevre"
+  },
+  {
+   "astuce": "Remplacez une partie du gorgonzola par de la mozzarella si vous le trouvez trop fort.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 15,
+   "description": "Gnocchi poêlés, brocoli croquant et sauce fondante au gorgonzola et noix.",
+   "difficulte": "facile",
+   "etapes": [
+    "Détailler le brocoli en petites fleurettes, les cuire 4 min à l'eau bouillante salée.",
+    "Dorer les gnocchi 6 à 8 min à la poêle dans l'huile.",
+    "Dans une petite casserole, fondre le gorgonzola dans la crème avec l'ail écrasé.",
+    "Ajouter le brocoli aux gnocchi, napper de sauce.",
+    "Parsemer de noix concassées et poivrer."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "gnocchi",
+     "placard": false,
+     "quantite": 800,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "brocoli",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gorgonzola",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "crème fraîche légère",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "cerneau de noix",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 25,
+   "titre": "Gnocchi, brocoli et gorgonzola",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "gnocchi-brocoli-et-gorgonzola"
+  },
+  {
+   "astuce": "Les restes se conservent 1 jour au frais dans une boîte hermétique et se réchauffent à la poêle ; en variante, remplacez les épinards par du chou kale ou ajoutez des noix concassées pour du croquant.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 20,
+   "description": "Des gnocchis dorés à la poêle avec des cubes de halloumi grillés, des jeunes épinards et un zeste de citron.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Portez une casserole d'eau salée à ébullition. Plongez-y les gnocchis et retirez-les dès qu'ils remontent à la surface (environ 2 minutes). Égouttez-les bien et laissez-les sécher quelques minutes sur un torchon ou du papier absorbant.",
+    "Pendant ce temps, coupez le halloumi en cubes d'environ 2 cm et épongez-les avec du papier absorbant. Lavez le citron, prélevez-en le zeste puis pressez-le. Épluchez et émincez finement l'ail.",
+    "Faites chauffer 1 cuillère à soupe d'huile d'olive dans une grande poêle antiadhésive à feu moyen-vif. Faites dorer les cubes de halloumi 4 à 5 minutes en les retournant, jusqu'à ce qu'ils soient bien colorés sur toutes les faces. Réservez-les dans une assiette.",
+    "Dans la même poêle, ajoutez le reste d'huile et le beurre. Déposez les gnocchis en une seule couche et laissez-les dorer 6 à 8 minutes à feu moyen-vif, en les remuant seulement de temps en temps pour qu'ils soient croustillants.",
+    "Baissez le feu, ajoutez l'ail et le piment d'Espelette et faites revenir 30 secondes en remuant, sans laisser brûler l'ail.",
+    "Ajoutez les épinards par poignées et laissez-les tomber 1 à 2 minutes jusqu'à ce qu'ils soient juste flétris.",
+    "Remettez le halloumi dans la poêle, ajoutez le zeste et 2 cuillères à soupe de jus de citron. Mélangez délicatement, goûtez, puis poivrez et salez très légèrement (le halloumi est déjà salé).",
+    "Servez aussitôt dans deux assiettes chaudes, avec un filet de jus de citron supplémentaire si vous aimez le côté acidulé."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "gnocchi",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "halloumi",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "jeune pousse d'épinard",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "beurre",
+     "placard": false,
+     "quantite": 10,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "piment d'Espelette",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Gnocchis poêlés au halloumi, épinards et citron",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "gnocchis-poeles-au-halloumi-epinards-et-citron"
+  },
+  {
+   "astuce": "Pour gagner du temps, utilisez du potiron déjà coupé en cubes ; les restes se conservent 2 jours au frais et se réchauffent à la poêle, ou remplacez le parmesan par de la feta pour une variante.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 18,
+   "description": "Des gnocchis dorés à la poêle avec du potiron fondant, de la sauge et des noisettes concassées.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Épluchez le potiron, retirez les graines et coupez la chair en petits dés d'environ 1 cm pour qu'ils cuisent vite. Épluchez et émincez l'échalote.",
+    "Faites chauffer 1 c. à soupe d'huile d'olive dans une grande poêle à feu moyen-vif. Ajoutez les dés de potiron, salez, poivrez et faites revenir 8 à 10 minutes en remuant de temps en temps, jusqu'à ce qu'ils soient tendres et légèrement dorés.",
+    "Pendant ce temps, faites torréfier les noisettes concassées 2 minutes à sec dans une petite poêle, en surveillant car elles colorent vite. Réservez-les.",
+    "Retirez le potiron de la poêle et réservez-le dans une assiette. Remettez 1 c. à soupe d'huile dans la poêle et ajoutez les gnocchis sans les cuire au préalable.",
+    "Faites-les dorer 6 à 8 minutes à feu moyen-vif en les remuant régulièrement, jusqu'à ce qu'ils soient gonflés et croustillants sur plusieurs faces.",
+    "Baissez le feu, ajoutez le beurre, l'échalote et les feuilles de sauge. Laissez cuire 2 minutes jusqu'à ce que la sauge devienne croustillante et que le beurre soit parfumé.",
+    "Remettez le potiron dans la poêle, mélangez délicatement 1 minute pour réchauffer, puis rectifiez l'assaisonnement.",
+    "Servez aussitôt dans deux assiettes, parsemez de noisettes torréfiées et de parmesan râpé ou en copeaux."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "gnocchi",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "potiron",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "noisette concassée",
+     "placard": false,
+     "quantite": 30,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "sauge",
+     "placard": false,
+     "quantite": 8,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "beurre",
+     "placard": false,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 28,
+   "titre": "Gnocchis poêlés au potiron, sauge et noisettes",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "gnocchis-poeles-au-potiron-sauge-et-noisettes"
+  },
+  {
+   "astuce": "Se conserve 2 jours au réfrigérateur dans une boîte fermée et se réchauffe au four ; en variante, remplacez le jambon par des lardons pour plus de goût ou par des champignons pour une version végétarienne.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "Un gratin gourmand de coquillettes, chou-fleur et jambon, doré au four sous une croûte de comté.",
+   "difficulte": "debr",
+   "etapes": [
+    "Préchauffez le four à 200 °C (chaleur tournante si possible) et beurrez un plat à gratin de taille moyenne.",
+    "Détaillez le chou-fleur en petits bouquets de la taille d'une bouchée, rincez-les et égouttez-les. Coupez le jambon en lanières.",
+    "Portez une grande casserole d'eau salée à ébullition. Plongez-y les bouquets de chou-fleur 5 minutes.",
+    "Ajoutez les coquillettes dans la même eau et laissez cuire 4 minutes de moins que le temps indiqué sur le paquet : elles finiront de cuire au four. Égouttez bien le tout.",
+    "Dans un saladier, mélangez la crème, le lait, la muscade, du poivre et une pincée de sel. Ajoutez la moitié du comté râpé.",
+    "Incorporez les pâtes, le chou-fleur et le jambon à cette sauce, mélangez délicatement et versez dans le plat beurré.",
+    "Parsemez du reste de comté et enfournez 15 à 20 minutes, jusqu'à ce que la surface soit bien dorée et gratinée.",
+    "Laissez reposer 3 minutes avant de servir avec une salade verte."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "coquillettes",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "chou-fleur",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "jambon blanc",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "tranche"
+    },
+    {
+     "nom": "comté râpé",
+     "placard": false,
+     "quantite": 80,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "crème fraîche épaisse",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "lait",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "beurre",
+     "placard": false,
+     "quantite": 10,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "muscade",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 2,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Gratin de pâtes au jambon, chou-fleur et comté",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "gratin-de-pates-au-jambon-chou-fleur-et-comte"
+  },
+  {
+   "astuce": "Ajoutez un peu de feta émiettée si vous n'avez pas de queso fresco.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "mexicaine",
+   "cuisson_min": 20,
+   "description": "Œufs au plat sur tortillas, sauce tomate pimentée, haricots noirs et avocat.",
+   "difficulte": "facile",
+   "etapes": [
+    "Faire revenir la moitié de l'oignon et l'ail émincés, ajouter cumin, piment et tomates ; mijoter 10 min.",
+    "Réchauffer les haricots noirs égouttés avec une pincée de sel.",
+    "Écraser l'avocat avec le jus de citron vert et le reste d'oignon haché finement.",
+    "Cuire les œufs au plat ; réchauffer les tortillas à sec dans une poêle.",
+    "Sur chaque tortilla : haricots, sauce tomate, un œuf, avocat et coriandre."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "tortilla de maïs",
+     "placard": false,
+     "quantite": 8,
+     "rayon": "Boulangerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 8,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "tomate concassée",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "haricot noir",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon rouge",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "avocat",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron vert",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "coriandre fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "piment chipotle ou piment doux",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "cumin",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Huevos rancheros",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "huevos-rancheros"
+  },
+  {
+   "astuce": "Se prépare la veille et se réchauffe très bien : idéal en batch cooking.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 40,
+   "description": "Lasagnes fondantes au poulet, épinards et ricotta, gratinées à la mozzarella.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Préchauffer le four à 190 °C.",
+    "Faire revenir l'oignon et l'ail émincés, ajouter le poulet en petits dés et le dorer 5 min, puis le coulis de tomate ; mijoter 10 min.",
+    "Faire tomber les épinards 3 min à la poêle, les presser puis les mélanger avec la ricotta, la muscade, sel et poivre.",
+    "Dans un plat, alterner sauce au poulet, feuilles de lasagne et mélange épinards-ricotta ; finir par de la sauce.",
+    "Couvrir de mozzarella déchirée et de parmesan.",
+    "Cuire 35 à 40 min jusqu'à ce que le dessus soit doré ; laisser reposer 5 min avant de servir."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "feuille de lasagne",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "épinard frais",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "ricotta",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "coulis de tomate",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Conserves et bocaux",
+     "unite": "ml"
+    },
+    {
+     "nom": "mozzarella",
+     "placard": false,
+     "quantite": 125,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "muscade",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 30,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 70,
+   "titre": "Lasagnes poulet, épinards et ricotta",
+   "tranche": 60,
+   "vegetarien": false,
+   "id": "lasagnes-poulet-epinards-et-ricotta"
+  },
+  {
+   "astuce": "Un trait de jus de citron à la fin réveille la sauce.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 15,
+   "description": "Linguine crémeuses aux lanières de dinde dorées et champignons de Paris.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire les linguine dans une grande casserole d'eau salée selon le paquet ; garder une louche d'eau de cuisson.",
+    "Couper la dinde en lanières, émincer les champignons, l'échalote et l'ail.",
+    "Dorer la dinde 5 min dans l'huile d'olive, saler, poivrer, réserver.",
+    "Dans la même poêle, faire revenir échalote, ail et champignons 6 à 7 min jusqu'à ce qu'ils soient dorés.",
+    "Ajouter la crème, la dinde et un peu d'eau de cuisson ; laisser napper 2 min.",
+    "Mélanger avec les linguine égouttées, parsemer de parmesan et de persil."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "linguine",
+     "placard": false,
+     "quantite": 360,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "escalope de dinde",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "champignon de Paris",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "crème fraîche légère",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "persil plat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Linguine à la dinde et champignons",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "linguine-a-la-dinde-et-champignons"
+  },
+  {
+   "astuce": "Un plat complet à lui seul, encore meilleur le lendemain.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "italienne",
+   "cuisson_min": 35,
+   "description": "Grande soupe italienne aux légumes, haricots blancs et petites pâtes.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper tous les légumes en petits dés, émincer le chou.",
+    "Faire revenir carotte, poireau, céleri et ail 5 min dans l'huile.",
+    "Ajouter tomates, chou et bouillon, cuire 20 min.",
+    "Ajouter haricots égouttés et pâtes, cuire encore 10 min.",
+    "Servir avec du parmesan râpé et un filet d'huile."
+   ],
+   "groupe": "Soupes et veloutés",
+   "ingredients": [
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "céleri branche",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "chou vert",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "haricot blanc",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "tomate concassée",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "petites pâtes",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1500,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 20,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 55,
+   "titre": "Minestrone d'hiver",
+   "tranche": 60,
+   "vegetarien": true,
+   "id": "minestrone-d-hiver"
+  },
+  {
+   "astuce": "Si le pavé de cabillaud est surgelé, décongelez-le au réfrigérateur la veille et épongez-le bien ; les restes se conservent 1 jour au frais et peuvent se réchauffer doucement, ou remplacez le cabillaud par du colin ou du lieu.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 18,
+   "description": "Le cabillaud cuit doucement sur un lit de poireaux fondants, sans matière grasse ajoutée ou presque.",
+   "difficulte": "facile",
+   "etapes": [
+    "Préchauffez le four à 200 °C (chaleur tournante si possible). Découpez deux grandes feuilles de papier cuisson d'environ 35 cm de côté.",
+    "Lavez soigneusement les poireaux, retirez la racine et émincez-les en fines rondelles. Épluchez la carotte et coupez-la en très fins bâtonnets ou râpez-la grossièrement.",
+    "Dans un bol, mélangez les poireaux et la carotte avec 1 c. à café d'huile d'olive, une pincée de sel et de poivre.",
+    "Répartissez les légumes au centre de chaque feuille de papier cuisson en formant un lit régulier et assez fin pour une cuisson rapide.",
+    "Salez et poivrez légèrement les pavés de cabillaud, puis posez-en un sur chaque lit de légumes. Arrosez du jus d'un demi-citron et ajoutez un peu de zeste.",
+    "Coupez le reste du citron en fines rondelles et posez-en quelques-unes sur le poisson avec un peu d'aneth ciselé. Ajoutez un filet d'huile d'olive (le reste de l'huile).",
+    "Refermez chaque papillote en rabattant le papier et en pliant bien les bords pour la rendre hermétique. Posez-les sur une plaque.",
+    "Enfournez 18 minutes : le poisson doit être nacré et se détacher facilement. Ouvrez les papillotes à table avec précaution (vapeur chaude) et servez aussitôt, parsemé d'aneth frais."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "pavé de cabillaud",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "aneth",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 12,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Papillote de cabillaud aux poireaux et citron",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "papillote-de-cabillaud-aux-poireaux-et-citron"
+  },
+  {
+   "astuce": "Une pointe de crème adoucit le piquant pour les enfants.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "espagnole",
+   "cuisson_min": 20,
+   "description": "Pâtes à la sauce tomate au chorizo, poulet et carottes sautées.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire les pâtes al dente.",
+    "Faire revenir le chorizo en rondelles fines 2 min à sec, réserver en gardant l'huile rouge.",
+    "Y dorer le poulet en dés 5 min, ajouter l'oignon et l'ail.",
+    "Sauter à part les carottes en fins bâtonnets 6 min avec l'huile d'olive.",
+    "Ajouter le coulis et le chorizo au poulet, mijoter 5 min, mélanger avec les pâtes et les carottes ; parsemer de persil."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "penne",
+     "placard": false,
+     "quantite": 360,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 350,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "chorizo",
+     "placard": false,
+     "quantite": 80,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "coulis de tomate",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "ml"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "persil plat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Pâtes au poulet, chorizo et carottes sautées",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "pates-au-poulet-chorizo-et-carottes-sautees"
+  },
+  {
+   "astuce": "Les haricots verts cuits se gardent 2 jours au frais, mais pochez les œufs au dernier moment ; en variante, remplacez le citron par quelques copeaux de parmesan ou utilisez des haricots verts surgelés en hiver.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 10,
+   "description": "Des haricots verts croquants, un œuf coulant et un filet de citron pour un dîner rapide et réconfortant.",
+   "difficulte": "facile",
+   "etapes": [
+    "Portez à ébullition une grande casserole d'eau salée. Équeutez les haricots verts, rincez-les, puis pelez et émincez finement l'échalote et l'ail.",
+    "Plongez les haricots verts dans l'eau bouillante et laissez-les cuire 5 à 6 minutes : ils doivent rester croquants. Égouttez-les en gardant la casserole d'eau à portée de main.",
+    "Pendant ce temps, lavez le citron : prélevez un peu de zeste avec une râpe fine, puis pressez-le pour obtenir environ 2 c. à soupe de jus. Ciselez le persil.",
+    "Chauffez l'huile d'olive dans une grande poêle antiadhésive à feu moyen. Faites revenir l'échalote 1 minute, ajoutez l'ail 30 secondes, puis les haricots verts. Faites sauter 2 à 3 minutes, assaisonnez de sel et de poivre.",
+    "Dans une casserole d'eau frémissante (pas bouillante) additionnée de vinaigre, créez un léger tourbillon avec une cuillère. Cassez délicatement les œufs un par un, puis laissez pocher 3 minutes : le blanc doit être pris et le jaune coulant. Pour pocher 4 œufs, utilisez une grande casserole ou procédez en deux fois.",
+    "Retirez les œufs avec une écumoire et déposez-les sur du papier absorbant pour les égoutter.",
+    "Hors du feu, arrosez les haricots verts de jus de citron et parsemez de zeste. Répartissez-les dans 2 assiettes.",
+    "Déposez 2 œufs pochés sur chaque assiette, ajoutez le persil et une pincée de poivre, puis servez aussitôt."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "haricot vert",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "vinaigre blanc",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "persil",
+     "placard": false,
+     "quantite": 0.25,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 5,
+   "saisons": [
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 15,
+   "titre": "Poêlée de haricots verts, œufs pochés et citron",
+   "tranche": 15,
+   "vegetarien": true,
+   "id": "poelee-de-haricots-verts-oeufs-poches-et-citron"
+  },
+  {
+   "astuce": "Se conserve 2 jours au réfrigérateur dans une boîte fermée (réchauffez doucement), et vous pouvez remplacer le poulet par des dés de dinde ou ajouter quelques noix concassées pour le croquant.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 20,
+   "description": "Émincés de poulet dorés, endives caramélisées et pommes, sauce yaourt-moutarde.",
+   "difficulte": "facile",
+   "etapes": [
+    "Émincez le poulet en fines lanières, salez et poivrez. Épluchez et émincez l'échalote.",
+    "Coupez les endives en deux dans la longueur, retirez le cœur amer, puis coupez-les en tronçons de 2 cm. Coupez la pomme en quartiers fins, sans l'éplucher si la peau est tendre.",
+    "Faites chauffer l'huile dans une grande poêle à feu vif. Faites dorer les émincés de poulet 5 à 6 minutes en remuant, puis réservez-les dans une assiette.",
+    "Dans la même poêle, faites fondre le beurre à feu moyen. Ajoutez l'échalote et les endives avec le sucre et une pincée de sel. Faites caraméliser 8 minutes en remuant souvent.",
+    "Ajoutez les quartiers de pomme et poursuivez la cuisson 4 minutes, jusqu'à ce qu'ils soient dorés mais encore fermes.",
+    "Dans un bol, mélangez le yaourt et la moutarde avec un peu de poivre.",
+    "Remettez le poulet dans la poêle, baissez le feu au minimum et mélangez 1 minute pour le réchauffer.",
+    "Coupez le feu, versez la sauce au yaourt et mélangez rapidement hors du feu pour éviter que le yaourt ne tranche. Servez aussitôt."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "endive",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "yaourt nature",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 10,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sucre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Ajout perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Poêlée de poulet, endives et pommes à la moutarde",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "poelee-de-poulet-endives-et-pommes-a-la-moutarde"
+  },
+  {
+   "astuce": "Se conserve 2 jours au frais dans une boîte hermétique, et peut aussi se déguster froid en salade avec un peu de persil ou des olives noires.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 20,
+   "description": "Des pois chiches dorés à la poêle avec de l'ail, du paprika doux et du thym, mêlés à des blettes fondantes et des tomates cerises caramélisées, le tout relevé d'un trait de vinaigre de xérès et de zeste de citron.",
+   "difficulte": "facile",
+   "etapes": [
+    "Rincez les pois chiches à l'eau froide, égouttez-les puis séchez-les soigneusement dans un torchon propre pour qu'ils dorent bien.",
+    "Lavez les blettes. Séparez les feuilles des côtes, coupez les côtes en tronçons de 1 cm et taillez les feuilles en larges lanières. Épluchez et émincez l'ail, coupez les tomates cerises en deux et prélevez le zeste du citron.",
+    "Faites chauffer l'huile d'olive dans une grande poêle antiadhésive à feu moyen-vif. Ajoutez les pois chiches et faites-les dorer 6 à 8 minutes en remuant souvent, avec le paprika, le thym, du sel et du poivre.",
+    "Ajoutez les tomates cerises, côté coupé vers le fond, et laissez-les caramélise 4 minutes sans trop remuer. Ajoutez l'ail et mélangez 30 secondes.",
+    "Incorporez les côtes de blettes et 2 cuillères à soupe d'eau, couvrez et laissez cuire 4 minutes à feu moyen.",
+    "Ajoutez les feuilles de blettes, mélangez et laissez-les fondre 3 à 4 minutes, à couvert puis à découvert, jusqu'à évaporation du liquide.",
+    "Hors du feu, versez le vinaigre de xérès, ajoutez le zeste de citron et un filet de jus de citron, puis rectifiez l'assaisonnement.",
+    "Servez aussitôt, bien chaud, directement dans les assiettes."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "pois chiche cuit égouttés",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "blette",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "tomate cerise",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "paprika doux",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "thym",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "vinaigre de xérès",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Pois chiches rôtis à la provençale, blettes et tomates confites au vinaigre de xérès",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "pois-chiches-rotis-a-la-provencale-blettes-et-tomates-confit"
+  },
+  {
+   "astuce": "Des tomates séchées dans la sauce donnent une version « toscane ».",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 20,
+   "description": "Poulet poêlé, épinards à la crème à l'ail et riz basmati.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire le riz selon le paquet.",
+    "Saisir le poulet assaisonné 5 à 6 min de chaque côté, le laisser reposer puis le trancher.",
+    "Dans la même poêle, faire revenir l'ail, ajouter les épinards et les laisser tomber 3 min.",
+    "Ajouter crème, muscade et parmesan ; laisser épaissir 2 min.",
+    "Servir le poulet sur les épinards avec le riz."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "épinard frais",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "crème fraîche légère",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "riz basmati",
+     "placard": false,
+     "quantite": 240,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 30,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "muscade",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Poulet, épinards à la crème et riz",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "poulet-epinards-a-la-creme-et-riz"
+  },
+  {
+   "astuce": "Le riz de la veille, bien froid, ne colle pas : c'est le secret d'un bon riz sauté.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "asiatique",
+   "cuisson_min": 15,
+   "description": "Riz sauté façon wok au poulet, poivron, carotte et petits pois, sauce soja-gingembre.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper le poulet en dés, la carotte et le poivron en petits morceaux, émincer les oignons nouveaux ; râper ail et gingembre (un morceau de 2 cm).",
+    "Saisir le poulet 5 min à feu vif dans l'huile, réserver.",
+    "Sauter carotte, poivron, ail et gingembre 4 min, ajouter les petits pois.",
+    "Pousser les légumes sur le côté, brouiller les œufs dans la poêle.",
+    "Ajouter le riz froid et le poulet, arroser de sauce soja et sauter 3 min à feu vif.",
+    "Servir parsemé d'oignon nouveau."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "riz basmati cuit la veille",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poivron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "petits pois surgelés",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Surgelés",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon nouveau",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "sauce soja",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "gingembre frais",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile neutre",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Poulet et riz sautés aux légumes",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "poulet-et-riz-sautes-aux-legumes"
+  },
+  {
+   "astuce": "Conservez le bouillon de cuisson au frais 2 jours pour en faire une soupe, et gardez la sauce au yaourt au réfrigérateur 24 heures maximum.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "Des blancs de poulet pochés tout en douceur avec des poireaux fondants et une sauce légère au yaourt et à la moutarde.",
+   "difficulte": "facile",
+   "etapes": [
+    "Préparez le bouillon de légumes avec 600 ml d'eau chaude et versez-le dans une grande casserole ou une sauteuse.",
+    "Épluchez la carotte et coupez-la en rondelles. Épluchez l'oignon et coupez-le en quartiers. Ajoutez-les au bouillon avec la feuille de laurier et portez à frémissement.",
+    "Lavez soigneusement les poireaux, retirez les extrémités abîmées et coupez-les en tronçons de 3 à 4 cm. Plongez-les dans le bouillon et laissez cuire 5 minutes à feu moyen.",
+    "Salez légèrement, poivrez, puis déposez les blancs de poulet dans le bouillon. Il doit les recouvrir presque entièrement. Ajoutez un peu d'eau si nécessaire.",
+    "Couvrez et laissez pocher à feu très doux, sans ébullition, pendant 15 à 18 minutes. Le poulet est cuit lorsqu'il n'est plus rosé à cœur et que le jus est clair.",
+    "Pendant ce temps, mélangez dans un bol le yaourt, la moutarde à l'ancienne, un filet de jus de citron, du persil ciselé et du poivre.",
+    "Retirez le poulet, laissez-le reposer 2 minutes, puis tranchez-le. Égouttez les légumes à l'écumoire.",
+    "Servez le poulet et les légumes dans des assiettes creuses avec une louche de bouillon et la sauce au yaourt à part ou nappée dessus."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon jaune",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "yaourt nature",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "moutarde à l'ancienne",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "persil",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "laurier",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pièce"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Poulet poché au bouillon de légumes, poireaux et moutarde à l'ancienne",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "poulet-poche-au-bouillon-de-legumes-poireaux-et-moutarde-a-l"
+  },
+  {
+   "astuce": "Retirez la peau avant de servir pour une version plus légère.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 35,
+   "description": "Poulet mijoté en cocotte avec poireaux, carottes, thym et un trait de vin blanc.",
+   "difficulte": "facile",
+   "etapes": [
+    "Dorer les hauts de cuisse côté peau 8 min dans une cocotte, réserver.",
+    "Faire revenir oignon, poireaux en tronçons et carottes en biseaux 5 min.",
+    "Déglacer au vin blanc, ajouter bouillon et thym, remettre le poulet.",
+    "Couvrir et mijoter 30 min à feu doux.",
+    "Servir avec du riz, de la purée ou simplement du pain."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "haut de cuisse de poulet",
+     "placard": false,
+     "quantite": 8,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "bouillon de volaille",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "thym",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 50,
+   "titre": "Poulet, poireaux et carottes au thym",
+   "tranche": 60,
+   "vegetarien": false,
+   "id": "poulet-poireaux-et-carottes-au-thym"
+  },
+  {
+   "astuce": "Le tzatziki est meilleur préparé 1 h à l'avance.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 25,
+   "description": "Poulet mariné au citron et origan, purée de carottes au cumin et tzatziki frais.",
+   "difficulte": "facile",
+   "etapes": [
+    "Mariner le poulet avec le jus de citron, 1 gousse d'ail râpée, l'origan et 1 c. à soupe d'huile.",
+    "Cuire les carottes en rondelles 20 min à l'eau salée, puis les mixer avec 1 c. à soupe d'huile et le cumin.",
+    "Tzatziki : râper le concombre, le presser, le mélanger au yaourt avec l'ail restant, l'aneth, sel et poivre.",
+    "Cuire le poulet 6 à 7 min de chaque côté à la poêle ou au grill.",
+    "Servir le poulet tranché sur la purée avec une belle cuillerée de tzatziki."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 800,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "yaourt grec",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "concombre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "aneth ou menthe",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "origan séché",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "cumin",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 20,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 45,
+   "titre": "Poulet, purée de carottes et tzatziki",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "poulet-puree-de-carottes-et-tzatziki"
+  },
+  {
+   "astuce": "Se conserve 2 jours au réfrigérateur dans une boîte fermée et se réchauffe au four pour garder la peau croustillante ; variante possible avec des carottes ou du panais à la place des poireaux.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 30,
+   "description": "Des cuisses de poulet rôties avec des pommes de terre dorées et des poireaux fondants, un plat familial qui parfume toute la cuisine.",
+   "difficulte": "debr",
+   "etapes": [
+    "Préchauffez le four à 220 °C (chaleur tournante si possible) et sortez un grand plat ou une plaque à rebords.",
+    "Coupez les pommes de terre non épluchées (bien brossées) en cubes d'environ 2 cm. Lavez les poireaux, retirez l'extrémité verte dure et coupez-les en tronçons de 3 cm. Écrasez les gousses d'ail sans les éplucher.",
+    "Dans le plat, mélangez les pommes de terre avec 1 c. à soupe d'huile d'olive, la moitié du thym et du romarin, du sel et du poivre. Enfournez 5 minutes pour lancer la cuisson.",
+    "Pendant ce temps, mélangez les cuisses de poulet avec le reste d'huile, le reste des herbes, du sel, du poivre et un filet de jus de citron. Incisez légèrement la peau côté chair pour accélérer la cuisson.",
+    "Sortez le plat, ajoutez les poireaux et l'ail entre les pommes de terre, parsemez de petits morceaux de beurre, puis posez les cuisses de poulet par-dessus, peau vers le haut.",
+    "Enfournez 25 minutes, en remuant les légumes à mi-cuisson, jusqu'à ce que la peau soit bien dorée et que les pommes de terre soient tendres.",
+    "Vérifiez la cuisson du poulet : le jus doit être clair à la piqûre près de l'os, sans trace rosée. Prolongez de 5 minutes si besoin.",
+    "Laissez reposer 2 minutes, arrosez avec le jus de cuisson et servez directement dans le plat."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "cuisse de poulet",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme de terre",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "thym",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "romarin",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "beurre",
+     "placard": false,
+     "quantite": 10,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 2,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 45,
+   "titre": "Poulet rôti aux herbes, pommes de terre et poireaux au four",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "poulet-roti-aux-herbes-pommes-de-terre-et-poireaux-au-four"
+  },
+  {
+   "astuce": "Accompagnez de riz ou de tagliatelles pour les grands appétits.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 20,
+   "description": "Escalopes de poulet dans une sauce crémeuse à la moutarde à l'ancienne, haricots verts.",
+   "difficulte": "facile",
+   "etapes": [
+    "Dorer les blancs de poulet 5 min de chaque côté dans le beurre, réserver.",
+    "Faire fondre l'échalote émincée, déglacer au vin blanc et laisser réduire 2 min.",
+    "Ajouter la crème et les deux moutardes, remettre le poulet et mijoter 8 min.",
+    "Cuire les haricots verts 8 min à l'eau salée.",
+    "Servir le poulet nappé de sauce avec les haricots."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "moutarde à l'ancienne",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "crème fraîche",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "haricot vert surgelé",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Surgelés",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Poulet sauce moutarde",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "poulet-sauce-moutarde"
+  },
+  {
+   "astuce": "Servie tiède avec une salade verte, c'est parfait.",
+   "boeuf": false,
+   "categorie": "quiche",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 35,
+   "description": "Quiche aux épinards et feta, relevée d'un filet de miel et de thym.",
+   "difficulte": "facile",
+   "etapes": [
+    "Préchauffer le four à 190 °C et foncer un moule avec la pâte.",
+    "Faire tomber les épinards 3 min à la poêle, bien les presser.",
+    "Battre œufs, crème, lait, muscade, poivre (peu de sel, la feta est salée).",
+    "Répartir épinards et feta émiettée, verser l'appareil.",
+    "Arroser de miel, parsemer de thym et cuire 35 min."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "pâte brisée",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "épinard frais",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "feta",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "crème fraîche",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "lait",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "miel",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "thym",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "muscade",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 50,
+   "titre": "Quiche aux épinards, feta et miel",
+   "tranche": 60,
+   "vegetarien": true,
+   "id": "quiche-aux-epinards-feta-et-miel"
+  },
+  {
+   "astuce": "Le saumon fumé fonctionne aussi : réduisez alors le sel.",
+   "boeuf": false,
+   "categorie": "quiche",
+   "cuisine": "francaise",
+   "cuisson_min": 35,
+   "description": "Quiche au saumon, bouquets de brocoli et chèvre fondant.",
+   "difficulte": "facile",
+   "etapes": [
+    "Préchauffer le four à 190 °C, foncer le moule avec la pâte.",
+    "Cuire les fleurettes de brocoli 4 min à l'eau salée, égoutter.",
+    "Couper le saumon cru en dés et le chèvre en rondelles.",
+    "Battre œufs, crème, lait, aneth, sel et poivre.",
+    "Répartir brocoli et saumon, verser l'appareil, ajouter le chèvre.",
+    "Cuire 35 min jusqu'à ce que la quiche soit dorée."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "pâte brisée",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "brocoli",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "pavé de saumon",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bûche de chèvre",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "crème fraîche",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "lait",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "aneth",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 50,
+   "titre": "Quiche brocoli, saumon et chèvre",
+   "tranche": 60,
+   "vegetarien": false,
+   "id": "quiche-brocoli-saumon-et-chevre"
+  },
+  {
+   "astuce": "Un vrai plat « une casserole, une poêle », prêt en 25 min.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 15,
+   "description": "Rigatoni au poulet, brocoli, ail et parmesan, avec une pointe de citron.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire les rigatoni ; ajouter les fleurettes de brocoli dans la même eau 4 min avant la fin. Garder une louche d'eau.",
+    "Dorer le poulet en dés 6 min dans 1 c. à soupe d'huile.",
+    "Ajouter le reste d'huile, l'ail émincé et le piment 1 min.",
+    "Mélanger pâtes, brocoli, poulet, eau de cuisson, parmesan et zeste de citron."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "rigatoni",
+     "placard": false,
+     "quantite": 360,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "brocoli",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 50,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "piment en flocons",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 25,
+   "titre": "Rigatoni poulet et brocoli",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "rigatoni-poulet-et-brocoli"
+  },
+  {
+   "astuce": "Gardez quelques champignons dorés pour décorer.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 25,
+   "description": "Le classique crémeux aux champignons de Paris et cèpes séchés.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Réhydrater les cèpes 15 min dans un bol d'eau chaude ; ajouter cette eau filtrée au bouillon.",
+    "Faire dorer les champignons émincés et les cèpes hachés 6 min à feu vif, réserver.",
+    "Chauffer le bouillon et le garder frémissant.",
+    "Faire suer l'échalote émincée dans l'huile, ajouter le riz et le nacrer 2 min jusqu'à ce qu'il devienne translucide.",
+    "Déglacer au vin blanc, puis ajouter le bouillon louche par louche en remuant, chaque louche étant absorbée avant la suivante (18 min environ).",
+    "Ajouter les champignons pour les 5 dernières minutes.",
+    "Hors du feu, incorporer le beurre et le parmesan, couvrir 2 min (c'est la « mantecatura ») puis servir aussitôt. Parsemer de persil."
+   ],
+   "groupe": "Risotto",
+   "ingredients": [
+    {
+     "nom": "riz arborio",
+     "placard": false,
+     "quantite": 320,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1200,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 30,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "champignon de Paris",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "cèpe séché",
+     "placard": false,
+     "quantite": 20,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "persil plat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Risotto aux champignons",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "risotto-aux-champignons"
+  },
+  {
+   "astuce": "Le risotto se conserve 1 jour au frais et se réchauffe avec un filet de bouillon, ou se transforme en croquettes (arancini) le lendemain.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 20,
+   "description": "Un risotto crémeux et réconfortant aux champignons dorés, un classique familial qui plaît toujours.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Portez le bouillon de légumes à frémissement dans une casserole et gardez-le au chaud à feu très doux.",
+    "Épluchez et émincez finement l'échalote et l'ail. Nettoyez les champignons avec un papier absorbant humide et coupez-les en lamelles. Ciselez le persil.",
+    "Dans une grande poêle, faites chauffer l'huile d'olive à feu vif et faites dorer les champignons 5 minutes sans trop les remuer. Salez, poivrez, puis réservez-les dans une assiette.",
+    "Dans la même poêle, faites fondre la moitié du beurre à feu moyen et faites revenir l'échalote 2 minutes, puis l'ail 30 secondes.",
+    "Ajoutez le riz et faites-le nacrer 2 minutes en remuant, puis versez le vin blanc et laissez-le s'évaporer complètement.",
+    "Versez le bouillon louche par louche, en attendant que chaque ajout soit absorbé avant d'ajouter le suivant, et remuez régulièrement. Comptez environ 15 à 18 minutes jusqu'à ce que le riz soit tendre mais encore légèrement ferme.",
+    "Remettez les champignons dans la poêle pour les réchauffer 1 minute, puis retirez du feu.",
+    "Ajoutez le reste du beurre et le parmesan, mélangez énergiquement pour obtenir une texture crémeuse, rectifiez l'assaisonnement et laissez reposer 1 minute.",
+    "Servez aussitôt dans des assiettes creuses, parsemé de persil et d'un peu de parmesan supplémentaire."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "riz arborio",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "champignon de Paris",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 80,
+     "rayon": "Boissons",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan râpé",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": false,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "persil",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Risotto aux champignons et parmesan",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "risotto-aux-champignons-et-parmesan"
+  },
+  {
+   "astuce": "Remplacez la butternut par du potimarron : pas besoin de l'éplucher.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 30,
+   "description": "Risotto doux à la courge butternut rôtie, sauge et noisettes.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Couper la courge en petits dés, la rôtir 25 min à 200 °C avec un filet d'huile, sel et poivre.",
+    "Chauffer le bouillon et le garder frémissant.",
+    "Faire suer l'échalote émincée dans l'huile, ajouter le riz et le nacrer 2 min jusqu'à ce qu'il devienne translucide.",
+    "Déglacer au vin blanc, puis ajouter le bouillon louche par louche en remuant, chaque louche étant absorbée avant la suivante (18 min environ).",
+    "Écraser la moitié de la courge et l'ajouter au riz en fin de cuisson avec les dés restants.",
+    "Hors du feu, incorporer le beurre et le parmesan, couvrir 2 min (c'est la « mantecatura ») puis servir aussitôt.",
+    "Faire grésiller les feuilles de sauge dans un peu de beurre, les déposer sur le risotto avec les noisettes concassées."
+   ],
+   "groupe": "Risotto",
+   "ingredients": [
+    {
+     "nom": "riz arborio",
+     "placard": false,
+     "quantite": 320,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1200,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 30,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "courge butternut",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "sauge fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "noisette",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 45,
+   "titre": "Risotto butternut et sauge",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "risotto-butternut-et-sauge"
+  },
+  {
+   "astuce": "Une poignée de feta émiettée remplace bien une partie du parmesan.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 25,
+   "description": "Risotto printanier, vert et frais, aux petits pois, citron et menthe.",
+   "difficulte": "facile",
+   "etapes": [
+    "Chauffer le bouillon et le garder frémissant.",
+    "Faire suer l'échalote émincée dans l'huile, ajouter le riz et le nacrer 2 min jusqu'à ce qu'il devienne translucide.",
+    "Déglacer au vin blanc, puis ajouter le bouillon louche par louche en remuant, chaque louche étant absorbée avant la suivante (18 min environ).",
+    "Ajouter les petits pois 5 min avant la fin.",
+    "Hors du feu, incorporer le beurre et le parmesan, couvrir 2 min (c'est la « mantecatura ») puis servir aussitôt. Ajouter le zeste et un filet de jus de citron, puis la menthe ciselée."
+   ],
+   "groupe": "Risotto",
+   "ingredients": [
+    {
+     "nom": "riz arborio",
+     "placard": false,
+     "quantite": 320,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1200,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 30,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "petits pois surgelés",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Surgelés",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "menthe fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Risotto petits pois, citron et menthe",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "risotto-petits-pois-citron-et-menthe"
+  },
+  {
+   "astuce": "Le saumon doit rester rosé à cœur : ne l'ajoutez pas trop tôt.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 25,
+   "description": "Risotto aux poireaux fondants et dés de saumon juste nacrés, zeste de citron.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Émincer finement les poireaux et les faire fondre 8 min dans une noix de beurre, réserver.",
+    "Chauffer le bouillon et le garder frémissant.",
+    "Faire suer l'échalote émincée dans l'huile, ajouter le riz et le nacrer 2 min jusqu'à ce qu'il devienne translucide.",
+    "Déglacer au vin blanc, puis ajouter le bouillon louche par louche en remuant, chaque louche étant absorbée avant la suivante (18 min environ).",
+    "Ajouter les poireaux à mi-cuisson.",
+    "5 min avant la fin, ajouter le saumon en dés, il cuit dans la chaleur du riz.",
+    "Hors du feu, incorporer le beurre et la moitié du parmesan, couvrir 2 min (c'est la « mantecatura ») puis servir aussitôt. Finir avec le zeste de citron et l'aneth."
+   ],
+   "groupe": "Risotto",
+   "ingredients": [
+    {
+     "nom": "riz arborio",
+     "placard": false,
+     "quantite": 320,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1200,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "vin blanc sec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 30,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pavé de saumon",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "aneth",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Risotto poireaux et saumon",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "risotto-poireaux-et-saumon"
+  },
+  {
+   "astuce": "Se garde 24 heures au réfrigérateur sans la feta, à ajouter au dernier moment ; variante possible avec du persil ou de la menthe à la place de la coriandre.",
+   "boeuf": false,
+   "categorie": "salade",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 0,
+   "description": "Des carottes croquantes relevées d'orange fraîche, de feta émiettée et de coriandre, prêtes en un clin d'œil.",
+   "difficulte": "facile",
+   "etapes": [
+    "Épluchez les carottes, rincez-les, puis râpez-les finement avec une râpe ou le disque du robot. Mettez-les dans un saladier.",
+    "Pelez à vif une orange : coupez les extrémités, puis retirez l'écorce et la peau blanche en suivant la courbe du fruit.",
+    "Détaillez l'orange pelée en petits quartiers ou en dés en récupérant le jus dans un bol, puis ajoutez-les aux carottes.",
+    "Pressez la seconde orange et le demi-citron dans le bol pour obtenir le jus de l'assaisonnement.",
+    "Ajoutez l'huile d'olive, le sel et le poivre au jus, puis mélangez pour obtenir une vinaigrette légère.",
+    "Lavez et ciselez la coriandre, puis incorporez-la aux carottes.",
+    "Versez la vinaigrette sur la salade et mélangez bien.",
+    "Émiettez la feta sur le dessus juste avant de servir et dégustez frais."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "orange",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "feta",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "coriandre fraîche",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 15,
+   "titre": "Salade de carottes râpées, orange et feta",
+   "tranche": 15,
+   "vegetarien": true,
+   "id": "salade-de-carottes-rapees-orange-et-feta"
+  },
+  {
+   "astuce": "Pour varier, remplacez le poulet par des crevettes décortiquées ou ajoutez quelques noix concassées; la salade se garde mal une fois assaisonnée, préparez donc la vinaigrette à part si vous voulez la conserver 1 jour au frais.",
+   "boeuf": false,
+   "categorie": "salade",
+   "cuisine": "francaise",
+   "cuisson_min": 0,
+   "description": "Une salade d'hiver fraîche et gourmande qui associe la mâche, les clémentines juteuses, l'avocat fondant et du poulet effiloché.",
+   "difficulte": "facile",
+   "etapes": [
+    "Lavez la mâche délicatement à l'eau froide, puis essorez-la bien et déposez-la dans un grand saladier.",
+    "Effilochez le blanc de poulet cuit avec deux fourchettes ou avec les doigts, en retirant la peau et les éventuels morceaux de gras.",
+    "Pelez les clémentines à vif, séparez-les en quartiers et gardez le jus qui s'écoule dans un bol.",
+    "Épluchez l'oignon rouge et émincez-le très finement.",
+    "Coupez l'avocat en deux, retirez le noyau, pelez-le et détaillez la chair en lamelles, puis arrosez-les d'un filet de jus de citron pour éviter qu'elles noircissent.",
+    "Préparez la vinaigrette légère : mélangez le jus de clémentine récupéré, le reste du jus de citron, l'huile d'olive, le vinaigre de cidre, le sel et le poivre.",
+    "Ajoutez dans le saladier le poulet, les clémentines, l'avocat et l'oignon rouge, puis versez la vinaigrette.",
+    "Mélangez délicatement et servez aussitôt dans deux assiettes."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "mâche",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "clémentine",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "avocat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "blanc de poulet cuit",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon rouge",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "vinaigre de cidre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 15,
+   "saisons": [
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 15,
+   "titre": "Salade de mâche, clémentines, avocat et blanc de poulet",
+   "tranche": 15,
+   "vegetarien": false,
+   "id": "salade-de-mache-clementines-avocat-et-blanc-de-poulet"
+  },
+  {
+   "astuce": "Se garde 2 jours au frais : parfait en lunchbox.",
+   "boeuf": false,
+   "categorie": "salade",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 15,
+   "description": "Salade complète : pois chiches, concombre, tomates, olives, feta et quinoa.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire le quinoa selon le paquet, le laisser refroidir.",
+    "Couper concombre et tomates, émincer l'oignon rouge, rincer les pois chiches.",
+    "Fouetter huile, jus de citron, origan, sel et poivre.",
+    "Mélanger le tout avec les olives, la feta en dés et le persil."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "quinoa",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "pois chiche",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "concombre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "tomate cerise",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon rouge",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "olive kalamata",
+     "placard": false,
+     "quantite": 80,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "feta",
+     "placard": false,
+     "quantite": 150,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "persil plat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "origan séché",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 4,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 30,
+   "titre": "Salade méditerranéenne",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "salade-mediterraneenne"
+  },
+  {
+   "astuce": "Pour un vrai repas, ajoutez des lentilles ou du jambon cru.",
+   "boeuf": false,
+   "categorie": "salade",
+   "cuisine": "francaise",
+   "cuisson_min": 5,
+   "description": "Salade d'hiver : poire, roquefort, noix caramélisées et vinaigrette au miel.",
+   "difficulte": "facile",
+   "etapes": [
+    "Caraméliser les noix 3 min à la poêle avec 1 c. à soupe de miel, laisser refroidir.",
+    "Fouetter huile de noix, vinaigre, moutarde et le reste du miel.",
+    "Couper les poires en lamelles.",
+    "Dresser la salade, les poires, le roquefort émietté et les noix.",
+    "Arroser de vinaigrette, servir avec le pain grillé."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "mesclun ou mâche",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "poire",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "roquefort",
+     "placard": false,
+     "quantite": 120,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "cerneau de noix",
+     "placard": false,
+     "quantite": 60,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "miel",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "huile de noix",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "vinaigre de vin",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "pain de campagne",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boulangerie",
+     "unite": "tranche"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 20,
+   "titre": "Salade poire et roquefort",
+   "tranche": 30,
+   "vegetarien": true,
+   "id": "salade-poire-et-roquefort"
+  },
+  {
+   "astuce": "Ajoutez du boulgour ou du pain pita pour un repas plus copieux.",
+   "boeuf": false,
+   "categorie": "salade",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 10,
+   "description": "Salade tiède de poulet, petits pois, concombre, herbes et tzatziki.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire le poulet assaisonné 6 min de chaque côté, le trancher.",
+    "Cuire les petits pois 4 min, les refroidir.",
+    "Tzatziki : yaourt, la moitié du concombre râpé et pressé, ail, menthe, citron, sel.",
+    "Couper le reste du concombre en dés, émincer la romaine.",
+    "Dresser salade, petits pois, concombre et poulet, napper de tzatziki."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "petits pois surgelés",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Surgelés",
+     "unite": "g"
+    },
+    {
+     "nom": "concombre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "yaourt grec",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "menthe fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "salade romaine",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 25,
+   "titre": "Salade poulet, petits pois et tzatziki",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "salade-poulet-petits-pois-et-tzatziki"
+  },
+  {
+   "astuce": "Encore meilleur réchauffé le lendemain.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 40,
+   "description": "Saucisses de Toulouse mijotées avec des lentilles vertes, carottes et lardons.",
+   "difficulte": "facile",
+   "etapes": [
+    "Rincer les lentilles. Couper carottes en rondelles et oignon en dés.",
+    "Dans une cocotte, dorer les saucisses 5 min, réserver ; faire revenir lardons, oignon et carottes.",
+    "Ajouter les lentilles, l'ail, le bouquet garni et couvrir d'eau à hauteur + 2 cm (ne pas saler).",
+    "Remettre les saucisses, couvrir et cuire 30 à 35 min à petit feu.",
+    "Saler en fin de cuisson et incorporer la moutarde."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "saucisse de Toulouse",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "lentille verte du Puy",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "lardon fumé",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "bouquet garni",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 55,
+   "titre": "Saucisses aux lentilles",
+   "tranche": 60,
+   "vegetarien": false,
+   "id": "saucisses-aux-lentilles"
+  },
+  {
+   "astuce": "Une pointe de cumin ou de gingembre dans la purée change tout.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "Pavé de saumon rôti, purée de carottes au beurre et salade verte citronnée.",
+   "difficulte": "facile",
+   "etapes": [
+    "Cuire les carottes en rondelles 20 min à l'eau salée, les mixer avec le beurre.",
+    "Préchauffer le four à 200 °C ; enfourner le saumon assaisonné et arrosé d'un filet d'huile 12 min.",
+    "Vinaigrette : huile, jus de citron, moutarde, sel, poivre.",
+    "Servir le saumon parsemé d'aneth avec la purée et la salade."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "pavé de saumon",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 800,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "salade verte",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "aneth",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Saumon, purée de carottes et salade",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "saumon-puree-de-carottes-et-salade"
+  },
+  {
+   "astuce": "Se conserve 2 jours au réfrigérateur dans une boîte hermétique ; en variante, remplacez le poulet par des crevettes décortiquées et ajoutez un peu de gingembre râpé.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "asiatique",
+   "cuisson_min": 8,
+   "description": "De fines lamelles de poulet sautées vivement avec des légumes croquants et un trait de sauce soja.",
+   "difficulte": "facile",
+   "etapes": [
+    "Détaillez le poulet en fines lamelles de 1 cm d'épaisseur environ, puis poivrez-le légèrement.",
+    "Séparez le brocoli en petits bouquets de taille régulière. Lavez-les et égouttez-les.",
+    "Coupez les poivrons en fines lanières. Épluchez et émincez l'ail.",
+    "Faites chauffer l'huile dans une grande poêle ou un wok à feu vif. Ajoutez le poulet et faites-le sauter 3 minutes en remuant, jusqu'à ce qu'il soit doré. Réservez-le dans une assiette.",
+    "Dans la même poêle, ajoutez le brocoli, les poivrons et l'eau. Faites sauter 3 minutes à feu vif en remuant, pour garder les légumes croquants.",
+    "Ajoutez l'ail et remuez 30 secondes.",
+    "Remettez le poulet dans la poêle, versez la sauce soja et mélangez 1 minute pour bien enrober et finir la cuisson du poulet (il ne doit plus être rosé au centre).",
+    "Servez aussitôt, bien chaud."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "brocoli",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "poivron rouge",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poivron jaune",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "gousse"
+    },
+    {
+     "nom": "sauce soja",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "eau",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Autre",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 7,
+   "saisons": [
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 15,
+   "titre": "Sauté de poulet minute aux poivrons et brocoli",
+   "tranche": 15,
+   "vegetarien": false,
+   "id": "saute-de-poulet-minute-aux-poivrons-et-brocoli"
+  },
+  {
+   "astuce": "Ajoutez une poignée de raisins secs ou de pois chiches pour varier.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "orientale",
+   "cuisson_min": 25,
+   "description": "Semoule cuite dans une sauce tomate épicée, poulet doré, façon one pot.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper le poulet en morceaux, le dorer 8 min dans une sauteuse avec l'huile et le ras-el-hanout.",
+    "Ajouter oignon et ail émincés, puis coulis, concentré et 300 ml d'eau ; mijoter 10 min.",
+    "Retirer du feu, verser la semoule, mélanger, couvrir et laisser gonfler 5 min.",
+    "Égrainer à la fourchette et servir avec la coriandre."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "semoule moyenne",
+     "placard": false,
+     "quantite": 300,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "haut de cuisse de poulet",
+     "placard": false,
+     "quantite": 600,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "coulis de tomate",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "ml"
+    },
+    {
+     "nom": "concentré de tomate",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Conserves et bocaux",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "ras-el-hanout",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "coriandre fraîche",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Semoule à la tomate et poulet",
+   "tranche": 45,
+   "vegetarien": false,
+   "id": "semoule-a-la-tomate-et-poulet"
+  },
+  {
+   "astuce": "Très économique et riche en protéines végétales.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "orientale",
+   "cuisson_min": 25,
+   "description": "Shorbat adas : lentilles corail, cumin et citron, onctueuse et rassasiante.",
+   "difficulte": "facile",
+   "etapes": [
+    "Faire revenir oignon, carotte et ail hachés 5 min dans l'huile avec le cumin.",
+    "Ajouter les lentilles rincées et le bouillon, cuire 20 min.",
+    "Mixer, ajuster la texture avec un peu d'eau.",
+    "Servir avec un bon filet de citron, du persil et un filet d'huile."
+   ],
+   "groupe": "Soupes et veloutés",
+   "ingredients": [
+    {
+     "nom": "lentille corail",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1200,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "cumin",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "persil plat",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 2,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Soupe de lentilles corail à la libanaise",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "soupe-de-lentilles-corail-a-la-libanaise"
+  },
+  {
+   "astuce": "Des croûtons à l'ail en accompagnement, c'est le bonheur.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "La soupe de grand-mère, poireaux et pommes de terre, mixée ou non.",
+   "difficulte": "facile",
+   "etapes": [
+    "Émincer les poireaux et l'oignon, couper les pommes de terre en dés.",
+    "Faire suer poireaux et oignon 5 min dans le beurre.",
+    "Ajouter pommes de terre et bouillon, cuire 20 min.",
+    "Mixer (ou laisser en morceaux), ajouter la crème et assaisonner."
+   ],
+   "groupe": "Soupes et veloutés",
+   "ingredients": [
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 3,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme de terre",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1200,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "crème fraîche",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Crèmerie et œufs",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "beurre",
+     "placard": true,
+     "quantite": 20,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Soupe poireaux pommes de terre",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "soupe-poireaux-pommes-de-terre"
+  },
+  {
+   "astuce": "Quelques graines de courge grillées sur le dessus, c'est top.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "italienne",
+   "cuisson_min": 30,
+   "description": "Spaghetti à la crème de potimarron rôti, champignons poêlés et parmesan.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper le potimarron (sans l'éplucher) en cubes, le rôtir 25 min à 200 °C avec 2 c. à soupe d'huile et l'ail en chemise.",
+    "Mixer la moitié du potimarron avec l'ail pelé et une louche d'eau de cuisson des pâtes pour obtenir une crème.",
+    "Cuire les spaghetti al dente.",
+    "Poêler les champignons émincés 6 min à feu vif.",
+    "Mélanger pâtes, crème de potimarron, cubes restants et champignons ; servir avec parmesan et herbes."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "spaghetti",
+     "placard": false,
+     "quantite": 360,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "potimarron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "champignon de Paris",
+     "placard": false,
+     "quantite": 250,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "gousse d'ail",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 50,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "sauge ou thym",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 3,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 45,
+   "titre": "Spaghetti au potimarron rôti et champignons",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "spaghetti-au-potimarron-roti-et-champignons"
+  },
+  {
+   "astuce": "Passez le prosciutto 2 min au four pour le rendre croustillant.",
+   "boeuf": false,
+   "categorie": "salade",
+   "cuisine": "italienne",
+   "cuisson_min": 6,
+   "description": "Cœurs de sucrine croquants, prosciutto, œuf mollet coulant et copeaux de parmesan.",
+   "difficulte": "facile",
+   "etapes": [
+    "Plonger les œufs dans l'eau bouillante 6 min, puis dans l'eau froide ; les écaler.",
+    "Couper les sucrines en quartiers, les tomates cerises en deux.",
+    "Griller le pain et le couper en mouillettes ou croûtons.",
+    "Fouetter huile, vinaigre balsamique et moutarde.",
+    "Dresser sucrine, tomates et prosciutto, poser l'œuf ouvert en deux, ajouter copeaux de parmesan et vinaigrette."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "sucrine",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "prosciutto",
+     "placard": false,
+     "quantite": 8,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "tranche"
+    },
+    {
+     "nom": "œuf",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Crèmerie et œufs",
+     "unite": "pièce"
+    },
+    {
+     "nom": "parmesan",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "tomate cerise",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "pain de campagne",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boulangerie",
+     "unite": "tranche"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 4,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "vinaigre balsamique",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "moutarde",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 16,
+   "titre": "Sucrine, prosciutto et œuf mollet",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "sucrine-prosciutto-et-oeuf-mollet"
+  },
+  {
+   "astuce": "Se conserve 1 jour au frais dans une boîte hermétique et se réchauffe doucement avec un filet d'eau ; en variante, remplacez le saumon frais par du saumon fumé ajouté hors du feu à la fin.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 18,
+   "description": "Des tagliatelles nappées d'une sauce crémeuse au saumon, aux poireaux fondants et au zeste de citron.",
+   "difficulte": "moyen",
+   "etapes": [
+    "Portez une grande casserole d'eau salée à ébullition pour les pâtes. Pendant ce temps, lavez les poireaux, coupez-les en fines rondelles et émincez l'échalote.",
+    "Retirez la peau des pavés de saumon si besoin, puis coupez-les en cubes d'environ 2 cm. Prélevez le zeste du citron et pressez-le pour obtenir environ 2 cuillères à soupe de jus.",
+    "Faites fondre le beurre avec l'huile dans une grande poêle à feu moyen. Ajoutez l'échalote et les poireaux, salez légèrement et faites-les fondre 8 minutes en remuant, avec un petit trait d'eau si ça accroche.",
+    "Plongez les tagliatelles dans l'eau bouillante et cuisez-les selon le temps indiqué sur le paquet (environ 8 à 10 minutes). Gardez un demi-verre d'eau de cuisson avant d'égoutter.",
+    "Ajoutez les cubes de saumon aux poireaux et faites-les cuire 3 à 4 minutes à feu moyen en les retournant délicatement, jusqu'à ce qu'ils soient juste opaques.",
+    "Baissez le feu, versez la crème, le zeste et le jus de citron. Poivrez, mélangez doucement et laissez chauffer 2 minutes sans bouillir.",
+    "Ajoutez les tagliatelles égouttées dans la poêle et mélangez délicatement. Si la sauce est trop épaisse, détendez-la avec un peu d'eau de cuisson.",
+    "Parsemez d'aneth ciselé et servez aussitôt, avec un peu de zeste de citron supplémentaire si vous le souhaitez."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "tagliatelle",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "pavé de saumon",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "crème fraîche épaisse",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "échalote",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "beurre",
+     "placard": false,
+     "quantite": 10,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "aneth",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": false,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 28,
+   "titre": "Tagliatelles au saumon, poireaux et crème citronnée",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "tagliatelles-au-saumon-poireaux-et-creme-citronnee"
+  },
+  {
+   "astuce": "Quelques pois chiches rôtis au paprika font un topping croquant.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "orientale",
+   "cuisson_min": 25,
+   "description": "Velouté de carottes parfumé au cumin, au gingembre et au jus d'orange.",
+   "difficulte": "facile",
+   "etapes": [
+    "Éplucher et couper les carottes en rondelles, émincer l'oignon, râper 2 cm de gingembre.",
+    "Faire revenir oignon, gingembre et cumin 3 min dans l'huile.",
+    "Ajouter carottes et bouillon, cuire 20 min.",
+    "Mixer avec le jus d'orange, assaisonner.",
+    "Servir avec une cuillerée de yaourt."
+   ],
+   "groupe": "Soupes et veloutés",
+   "ingredients": [
+    {
+     "nom": "carotte",
+     "placard": false,
+     "quantite": 800,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "orange",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "gingembre frais",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 1000,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "cumin",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "yaourt grec",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver",
+    "printemps"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Velouté de carottes, cumin et orange",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "veloute-de-carottes-cumin-et-orange"
+  },
+  {
+   "astuce": "Un peu de fromage bleu émietté dessus pour les gourmands.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "francaise",
+   "cuisson_min": 25,
+   "description": "Velouté soyeux de chou-fleur, noisettes torréfiées et huile de noisette.",
+   "difficulte": "facile",
+   "etapes": [
+    "Détailler le chou-fleur en bouquets, couper oignon et pomme de terre.",
+    "Faire suer l'oignon dans l'huile, ajouter les légumes et le bouillon.",
+    "Cuire 20 min, mixer avec le lait et la muscade.",
+    "Servir avec les noisettes torréfiées concassées."
+   ],
+   "groupe": "Soupes et veloutés",
+   "ingredients": [
+    {
+     "nom": "chou-fleur",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme de terre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 900,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "lait",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "ml"
+    },
+    {
+     "nom": "noisette",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "muscade",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 10,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 35,
+   "titre": "Velouté de chou-fleur et noisettes",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "veloute-de-chou-fleur-et-noisettes"
+  },
+  {
+   "astuce": "Se congèle très bien en portions.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "asiatique",
+   "cuisson_min": 25,
+   "description": "Velouté doux de potimarron, lait de coco et curry, graines de courge grillées.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper le potimarron en cubes sans l'éplucher, émincer l'oignon.",
+    "Faire revenir l'oignon 3 min dans l'huile, ajouter le curry.",
+    "Ajouter potimarron et bouillon, cuire 20 min à couvert.",
+    "Mixer avec le lait de coco, rectifier l'assaisonnement.",
+    "Servir avec les graines de courge grillées à sec."
+   ],
+   "groupe": "Soupes et veloutés",
+   "ingredients": [
+    {
+     "nom": "potimarron",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "lait de coco",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Conserves et bocaux",
+     "unite": "ml"
+    },
+    {
+     "nom": "bouillon de légumes",
+     "placard": false,
+     "quantite": 500,
+     "rayon": "Épicerie",
+     "unite": "ml"
+    },
+    {
+     "nom": "curry doux",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "graine de courge",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Épicerie",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 40,
+   "titre": "Velouté de potimarron au lait de coco",
+   "tranche": 45,
+   "vegetarien": true,
+   "id": "veloute-de-potimarron-au-lait-de-coco"
+  },
+  {
+   "astuce": "Se conserve 2 jours au réfrigérateur dans un récipient fermé ; en variante, remplacez le fromage frais par un peu de fromage de chèvre frais ou ajoutez une pincée de noix de muscade.",
+   "boeuf": false,
+   "categorie": "soupe",
+   "cuisine": "francaise",
+   "cuisson_min": 10,
+   "description": "Un velouté onctueux et léger, prêt en un clin d'œil, parfait pour les soirées d'hiver.",
+   "difficulte": "facile",
+   "etapes": [
+    "Lavez soigneusement les poireaux, retirez la base et la partie vert foncé, puis coupez-les en fines rondelles pour accélérer la cuisson.",
+    "Épluchez la pomme de terre et coupez-la en très petits dés d'environ 1 cm.",
+    "Faites chauffer l'huile d'olive dans une casserole à feu vif, ajoutez les poireaux et faites-les revenir 2 minutes en remuant.",
+    "Ajoutez les dés de pomme de terre, versez l'eau et émiettez le cube de bouillon de légumes.",
+    "Portez à ébullition, puis laissez cuire à couvert 8 minutes à feu moyen-vif, jusqu'à ce que les pommes de terre soient tendres.",
+    "Ajoutez le fromage frais hors du feu, puis mixez jusqu'à obtenir une texture lisse et onctueuse.",
+    "Rectifiez l'assaisonnement avec le poivre et un peu de sel si besoin (le bouillon est déjà salé).",
+    "Servez bien chaud, parsemé de ciboulette ciselée."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "poireau",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "pomme de terre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "bouillon de légumes en cube",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "eau",
+     "placard": true,
+     "quantite": 500,
+     "rayon": "Autre",
+     "unite": "ml"
+    },
+    {
+     "nom": "fromage frais type ail et fines herbes allégé",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épicerie",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "ciboulette",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "c. à soupe"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 5,
+   "saisons": [
+    "automne",
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 15,
+   "titre": "Velouté express de poireaux et pommes de terre au fromage frais",
+   "tranche": 15,
+   "vegetarien": true,
+   "id": "veloute-express-de-poireaux-et-pommes-de-terre-au-fromage-fr"
+  },
+  {
+   "astuce": "Pour emporter le wrap, enveloppez-le dans du papier cuisson et conservez-le au frais jusqu'à 24 h, en ajoutant la tomate au dernier moment pour éviter qu'il ne ramollisse.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "francaise",
+   "cuisson_min": 0,
+   "description": "Une galette souple garnie de thon émietté, de concombre croquant et de fromage blanc citronné, prête en un clin d'œil.",
+   "difficulte": "facile",
+   "etapes": [
+    "Égouttez bien le thon, puis émiettez-le à la fourchette dans un bol.",
+    "Lavez le concombre, coupez-le en fins bâtonnets ou en petits dés. Coupez la tomate en fines rondelles et ciselez la ciboulette.",
+    "Pressez le demi-citron et versez environ 1 cuillère à soupe de jus dans le fromage blanc. Ajoutez la ciboulette, le sel et le poivre, puis mélangez.",
+    "Incorporez le thon émietté à la moitié du fromage blanc citronné et mélangez délicatement.",
+    "Réchauffez les tortillas 10 secondes au micro-ondes ou à sec dans une poêle pour les rendre souples.",
+    "Étalez le reste de fromage blanc sur chaque galette, puis répartissez la salade, la tomate, le concombre et le mélange au thon.",
+    "Repliez les côtés des tortillas, roulez-les bien serrées, puis coupez-les en deux en biais.",
+    "Servez aussitôt, accompagnés d'un reste de salade si vous le souhaitez."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "tortilla de blé",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Boulangerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "thon au naturel",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Conserves et bocaux",
+     "unite": "boîte"
+    },
+    {
+     "nom": "concombre",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "fromage blanc 0%",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "citron",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "salade verte",
+     "placard": false,
+     "quantite": 40,
+     "rayon": "Fruits et légumes",
+     "unite": "g"
+    },
+    {
+     "nom": "tomate",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "ciboulette",
+     "placard": false,
+     "quantite": 0.5,
+     "rayon": "Fruits et légumes",
+     "unite": "botte"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 2,
+   "preparation_min": 10,
+   "saisons": [
+    "hiver"
+   ],
+   "source": "Proposition IA",
+   "statut": "valide",
+   "temps_min": 10,
+   "titre": "Wrap léger au thon, concombre et fromage blanc",
+   "tranche": 15,
+   "vegetarien": false,
+   "id": "wrap-leger-au-thon-concombre-et-fromage-blanc"
+  },
+  {
+   "astuce": "Version végétarienne : remplacez le poulet par des falafels.",
+   "boeuf": false,
+   "categorie": "plat",
+   "cuisine": "mediterraneenne",
+   "cuisson_min": 10,
+   "description": "Wraps au poulet grillé, houmous, crudités, feta et olives.",
+   "difficulte": "facile",
+   "etapes": [
+    "Couper le poulet en lanières, l'assaisonner de paprika, origan, sel et huile, puis le saisir 6 à 8 min.",
+    "Couper concombre et tomates en dés, l'oignon en fines lamelles.",
+    "Tartiner chaque tortilla de houmous.",
+    "Garnir de salade, crudités, poulet, feta émiettée et olives.",
+    "Rouler serré et couper en deux."
+   ],
+   "groupe": null,
+   "ingredients": [
+    {
+     "nom": "grande tortilla de blé",
+     "placard": false,
+     "quantite": 4,
+     "rayon": "Boulangerie",
+     "unite": "pièce"
+    },
+    {
+     "nom": "blanc de poulet",
+     "placard": false,
+     "quantite": 400,
+     "rayon": "Boucherie et poissonnerie",
+     "unite": "g"
+    },
+    {
+     "nom": "houmous",
+     "placard": false,
+     "quantite": 200,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "concombre",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "tomate",
+     "placard": false,
+     "quantite": 2,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "oignon rouge",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "feta",
+     "placard": false,
+     "quantite": 100,
+     "rayon": "Crèmerie et œufs",
+     "unite": "g"
+    },
+    {
+     "nom": "olive noire",
+     "placard": false,
+     "quantite": 50,
+     "rayon": "Conserves et bocaux",
+     "unite": "g"
+    },
+    {
+     "nom": "salade verte",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Fruits et légumes",
+     "unite": "pièce"
+    },
+    {
+     "nom": "paprika",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "origan séché",
+     "placard": false,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à café"
+    },
+    {
+     "nom": "huile d'olive",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "c. à soupe"
+    },
+    {
+     "nom": "sel",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    },
+    {
+     "nom": "poivre",
+     "placard": true,
+     "quantite": 1,
+     "rayon": "Épices et condiments",
+     "unite": "pincée"
+    }
+   ],
+   "leger": true,
+   "portions": 4,
+   "preparation_min": 15,
+   "saisons": [
+    "printemps",
+    "ete",
+    "automne"
+   ],
+   "source": "Liste perso",
+   "statut": "valide",
+   "temps_min": 25,
+   "titre": "Wrap méditerranéen",
+   "tranche": 30,
+   "vegetarien": false,
+   "id": "wrap-mediterraneen"
+  }
+ ]
+}

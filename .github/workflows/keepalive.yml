@@ -1,0 +1,28 @@
+# Garde le projet Supabase gratuit actif (il est mis en pause après 7 jours sans activité).
+# Tous les 3 jours, appelle la fonction ping() : elle ne renvoie que l'heure du serveur.
+# Secrets à créer dans le dépôt (Settings > Secrets and variables > Actions) :
+#   SUPABASE_URL       ex. https://abcd1234.supabase.co
+#   SUPABASE_ANON_KEY  la clé publique « anon » (jamais la clé service_role)
+name: Garder Supabase actif
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"   # vers 6 h 17 UTC, les jours 1, 4, 7… du mois
+  workflow_dispatch:          # bouton « Run workflow » pour tester à la main
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Appeler ping()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          code=$(curl -sS -o reponse.txt -w '%{http_code}' -X POST \
+            "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "Réponse $code : $(cat reponse.txt)"
+          test "$code" = "200" || { echo "::error::Supabase ne répond pas (projet en pause ?)"; exit 1; }

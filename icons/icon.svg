@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs><g id="cap">
+<circle cx="190" cy="292" r="82"/><circle cx="305" cy="228" r="100"/><circle cx="420" cy="292" r="82"/>
+<rect x="190" y="262" width="230" height="118"/>
+<path d="M198 366 L412 366 L408 470 Q305 486 202 470 Z"/>
+</g></defs>
+<rect width="600" height="600" rx="132" fill="#C2613C"/>
+<use href="#cap" fill="#FFF8F1" stroke="#FFF8F1" stroke-width="36" stroke-linejoin="round"/>
+<use href="#cap" fill="#C2613C"/>
+<g fill="#FFF8F1">
+<path d="M200 200 Q268 206 284 300 Q246 236 200 200 Z"/>
+<path d="M410 200 Q342 206 326 300 Q364 236 410 200 Z"/>
+<path d="M184 380 Q300 348 418 360 Q300 368 188 404 Z"/>
+<path d="M208 470 Q305 432 402 464 Q305 454 208 470 Z"/>
+</g>
+</svg>

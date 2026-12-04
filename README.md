@@ -1,1 +1,117 @@
-# menus
+# Menus de la semaine
+
+Petite web app (PWA) pour choisir ses recettes de la semaine en swipant, obtenir la liste de courses rangée par rayon et garder les fiches recettes. Elle s'installe sur l'écran d'accueil de l'iPhone. Chaque compte a sa propre base de recettes.
+
+- **Front** : HTML, CSS et JavaScript sans framework, hébergé sur GitHub Pages.
+- **Backend** : Supabase (base Postgres et comptes), offre gratuite.
+- **Hors ligne** : un service worker garde l'appli en cache. La sélection, la liste de courses, les cases cochées et les fiches sont enregistrées sur le téléphone : elles restent consultables au supermarché sans réseau. Les modifications de la base (ajout, validation, suppression) demandent du réseau.
+
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `index.html` | Structure : écran de connexion, 4 onglets, panneaux Filtres, Réglages et formulaire de recette |
+| `css/style.css` | Design repris de la référence : terracotta, basilic, citron, thèmes clair et sombre, marges iPhone |
+| `js/config.js` | Adresse et clé publique du projet Supabase (**à remplir**) |
+| `js/auth.js` | Connexion, création de compte, mot de passe oublié, déconnexion |
+| `js/store.js` | Lecture et écriture des recettes dans Supabase, copie locale, import, export, ping |
+| `js/courses.js` | Fusion des ingrédients pour la liste de courses (`merged`, `canon`, tables `PW`, `ALIAS`, `VOL`) |
+| `js/fichier.js` | Image PNG d'une fiche (`drawFiche`) et enregistrement / partage iOS |
+| `js/app.js` | Logique de l'appli : cartes à swiper, filtres, courses, fiches, Ma base, formulaire, réglages |
+| `js/vendor/supabase.js` | Bibliothèque supabase-js copiée ici, pour marcher hors ligne |
+| `sw.js` | Service worker (cache pour le hors ligne) |
+| `manifest.webmanifest`, `icons/` | Nom « Menus » et icône de l'appli installée |
+| `data/recettes-depart.json` | Recettes de départ proposées aux comptes dont la base est vide |
+| `supabase/schema.sql` | Tables, sécurité (RLS) et fonction `ping()`, à coller dans Supabase |
+| `.github/workflows/keepalive.yml` | Tâche programmée qui garde le projet Supabase actif |
+| `menus-reference.html`, `menus-webapp.md` | L'artefact d'origine et le brief, gardés comme référence (pas utilisés par l'appli) |
+
+---
+
+## Mise en ligne pas à pas
+
+### 1. Créer le projet Supabase (10 min)
+
+1. Va sur <https://supabase.com/dashboard> et connecte-toi (le même compte que pour le Carnet Forme).
+2. Clique sur **New project** :
+   - **Name** : `menus` ;
+   - **Database password** : clique sur **Generate** et garde-le dans un coin (tu n'en auras normalement pas besoin) ;
+   - **Region** : *West EU (Paris)* ou *Central EU (Frankfurt)* ;
+   - plan **Free**. C'est ton 2e projet actif : l'offre gratuite en autorise deux.
+3. Attends 1 à 2 minutes que le projet soit prêt.
+4. Menu de gauche **SQL Editor**, puis **New query**. Colle tout le contenu de `supabase/schema.sql`, puis clique sur **Run**. Résultat attendu : « Success. No rows returned ».
+5. Menu **Project Settings**, puis **API Keys**. Note deux valeurs :
+   - l'**URL du projet** (en haut de la page **Data API**, de la forme `https://abcd1234.supabase.co`) ;
+   - la clé **publishable** (`sb_publishable_…`) ou, à défaut, la clé **anon** (`eyJ…`).
+   Ne prends **jamais** la clé `secret` / `service_role`.
+6. Menu **Authentication**, puis **URL Configuration** :
+   - **Site URL** : `https://anemonemite.github.io/menus/` ;
+   - **Redirect URLs** : ajoute la même adresse.
+   Les liens des e-mails (confirmation du compte, mot de passe oublié) ramèneront ainsi vers l'appli.
+
+### 2. Brancher l'appli sur Supabase
+
+Ouvre `js/config.js` (sur GitHub : le fichier, puis l'icône crayon) et remplace les deux valeurs :
+
+```js
+export const SUPABASE_URL = "https://abcd1234.supabase.co";
+export const SUPABASE_ANON_KEY = "sb_publishable_…";
+```
+
+Enregistre avec **Commit changes**. (Ou donne-moi les deux valeurs et je le fais.)
+
+### 3. Activer GitHub Pages
+
+1. Sur le dépôt : **Settings**, puis **Pages** dans le menu de gauche.
+2. **Source** : *Deploy from a branch*. **Branch** : `main`, dossier `/ (root)`. Clique sur **Save**.
+3. Après 1 à 2 minutes, l'appli est en ligne sur <https://anemonemite.github.io/menus/>.
+
+Le dépôt doit être **public** : GitHub Pages n'est gratuit que pour les dépôts publics. Aucun secret n'est dans le code : la clé publique est faite pour être visible, la sécurité repose sur les règles RLS de la base.
+
+### 4. Ajouter les secrets pour la tâche « Garder Supabase actif »
+
+1. Sur le dépôt : **Settings**, puis **Secrets and variables**, puis **Actions**.
+2. **New repository secret**, deux fois :
+   - `SUPABASE_URL` : l'URL du projet ;
+   - `SUPABASE_ANON_KEY` : la clé publique (la même que dans `config.js`).
+3. Onglet **Actions** du dépôt, puis **Garder Supabase actif**, puis **Run workflow** pour tester. Une coche verte = tout va bien.
+
+Ensuite la tâche tourne seule tous les 3 jours. Si elle échoue (projet en pause), GitHub t'envoie un e-mail.
+
+À savoir : GitHub met en veille les tâches programmées d'un dépôt sans aucun commit depuis 60 jours. Il prévient par e-mail ; il suffit alors de cliquer sur **Enable workflow** dans l'onglet Actions.
+
+### 5. Créer ton compte et importer tes recettes
+
+1. Ouvre <https://anemonemite.github.io/menus/>, appuie sur **Créer un compte**, indique ton e-mail et un mot de passe (8 caractères minimum).
+2. Clique sur le lien reçu par e-mail (regarde dans les spams), puis connecte-toi.
+3. Onglet **★ Ma base**, bouton **Importer (JSON)**, choisis ton fichier `recettes-AAAA-MM-JJ.json`. L'appli affiche ce qu'elle va faire (« 61 nouvelles, 0 déjà présentes ») : confirme avec **Importer**. Tes recettes gardent leur statut « validée ».
+
+Pour un ami : il crée son compte de la même façon. Sa base est vide, l'appli lui propose **Charger les recettes de départ** : il reçoit une copie des recettes de `data/recettes-depart.json`, au statut « à valider ». Ce qu'il modifie ou supprime ne touche pas tes recettes.
+
+### 6. Installer l'appli sur l'iPhone
+
+1. Ouvre <https://anemonemite.github.io/menus/> dans **Safari** (pas Chrome).
+2. Bouton **Partager** (le carré avec une flèche vers le haut), puis **Sur l'écran d'accueil**.
+3. Le nom proposé est « Menus » : appuie sur **Ajouter**.
+4. Ouvre l'appli depuis l'icône à la toque et connecte-toi : la session reste ouverte.
+
+---
+
+## Garder la base active (3 sécurités)
+
+Un projet Supabase gratuit est mis en pause après 7 jours sans activité.
+
+1. **Tâche GitHub Actions** tous les 3 jours (voir étape 4) : elle appelle la fonction `ping()`, qui ne renvoie que l'heure du serveur et n'expose aucune donnée.
+2. **Chaque ouverture de l'appli** lit la base et appelle `ping()`.
+3. **Réglages** (roue dentée en haut à droite) > **Garder la base active**, avec la date du dernier contact.
+
+Si le projet est quand même en pause, l'appli affiche : « La base est en pause : relance-la depuis le tableau de bord Supabase (bouton Restore) ». Va alors sur <https://supabase.com/dashboard>, ouvre le projet `menus` et clique sur **Restore project**. Les données ne sont pas perdues.
+
+## Mettre à jour l'appli
+
+Après une modification des fichiers, change `VERSION` dans `sw.js` (par exemple `menus-v2`) : l'iPhone récupère la nouvelle version à l'ouverture suivante (parfois il faut fermer et rouvrir l'appli deux fois).
+
+## Plus tard (idées)
+
+- Synchroniser la semaine entre plusieurs appareils : la table `etat` est déjà créée dans `schema.sql`.
+- Propositions de recettes par Claude : une Supabase Edge Function qui appelle l'API Claude, la clé restant dans les secrets Supabase et jamais dans le site.
