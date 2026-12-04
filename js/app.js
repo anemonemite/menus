@@ -296,6 +296,19 @@ $('#build').addEventListener('click',()=>{
   bmsg(S.fiches.length===S.props.length?'':`${S.fiches.length} fiche(s) sur ${S.props.length} prêtes : une recette a peut-être été supprimée de ta base.`);
   save();renderOut();show('courses');
 });
+// depuis Ma base : ajoute une recette aux « Gardées » (ou l'en retire) et met la liste de courses et les fiches à jour
+// tout de suite, sans repasser par « Courses → ». Les cases déjà cochées sont gardées.
+function toggleCourses(baseId){
+  const r=B.find(x=>x.id===baseId);if(!r)return;
+  if(S.props.some(p=>p.baseId===baseId)){
+    const gone=new Set(S.props.filter(p=>p.baseId===baseId).map(p=>p.id));
+    S.props=S.props.filter(p=>!gone.has(p.id));hist2=hist2.filter(h=>!gone.has(h.r.id));
+  }else S.props.push({id:'r'+(uid++),baseId,titre:r.titre,temps_min:r.temps_min});
+  // une fiche par recette gardée : on réutilise celles déjà prêtes, on crée les autres
+  S.fiches=S.props.map(p=>S.fiches.find(f=>f.baseId===p.baseId&&f.portions===S.p)||ficheFromBase(p.baseId,'f'+(uid++))).filter(Boolean);
+  Q=Q.filter(q=>q.baseId!==baseId);   // pas de carte à swiper pour une recette déjà gardée
+  bmsg('');renderOut();renderBase();fillQ();
+}
 function renderOut(){
   const items=merged(S.fiches);
   const shop=items.filter(i=>!i.placard),pl=items.filter(i=>i.placard);
@@ -358,37 +371,69 @@ $('#fiches').addEventListener('click',async e=>{
 // ★ Ma base
 // =====================================================================
 let bOpen=null,bDel=null,bDelT=null;
-function fillSelect(sel,vals,lab){const cur=sel.value;sel.innerHTML=sel.options[0].outerHTML+vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab(v):v)}</option>`).join('');sel.value=vals.includes(cur)?cur:''}
+// filtres de Ma base : une valeur par famille ('' = pas de filtre)
+const BF={st:'',tp:'',liv:'',cat:'',cu:''};
+const CATICO={plat:'🍲',salade:'🥗',soupe:'🥣',quiche:'🥧',bowl:'🥙',brunch:'🍳'};
+const CATPL={plat:'Plats',salade:'Salades',soupe:'Soupes',quiche:'Quiches',bowl:'Bowls',brunch:'Brunchs'};
+const TPL={'30':'≤ 30 min','45':'≤ 45 min','60':'+ de 45 min'};
+// rangée de puces : statut, temps, livres, catégories, cuisines
+function renderPills(){
+  const uniq=k=>[...new Set(B.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  const fam={st:['a_valider','valide'],tp:['30','45','60'],liv:uniq('livre'),cat:uniq('categorie'),cu:uniq('cuisine')};
+  for(const k in BF)if(BF[k]&&!fam[k].includes(BF[k]))BF[k]='';   // valeur disparue de la base : on l'oublie
+  const lab={st:v=>v==='valide'?'✓ Validées':'● À valider',tp:v=>TPL[v],liv:v=>'📖 '+v,cat:v=>(CATICO[v]||'')+' '+cap(v),cu:v=>CZ[v]||v};
+  const box=$('#bpills'),x=box.scrollLeft;
+  box.innerHTML=Object.keys(fam).filter(k=>fam[k].length).map(k=>`<span class="bgrp">${fam[k].map(v=>
+    `<button type="button" class="pill" data-f="${k}" data-v="${esc(v)}" aria-pressed="${BF[k]===v}">${esc(lab[k](v))}</button>`).join('')}</span>`).join('');
+  box.scrollLeft=x;
+}
+$('#bpills').addEventListener('click',e=>{const p=e.target.closest('.pill');if(!p)return;
+  const k=p.dataset.f;BF[k]=BF[k]===p.dataset.v?'':p.dataset.v;renderBase()});
 function renderBase(){
-  livreChips();
-  fillSelect($('#bcat'),[...new Set(B.map(r=>r.categorie).filter(Boolean))].sort(),cap);
-  fillSelect($('#bcuis'),[...new Set(B.map(r=>r.cuisine).filter(Boolean))].sort(),v=>CZ[v]||v);
-  const livres=[...new Set(B.map(r=>r.livre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
-  fillSelect($('#bliv'),livres);$('#bliv').hidden=!livres.length;
-  const lv=$('#bliv').value;
-  const q=norm($('#bq').value),cat=$('#bcat').value,cu=$('#bcuis').value,tp=$('#btps').value,st=$('#bstat').value;
+  livreChips();renderPills();
+  const q=norm($('#bq').value),{st,tp,liv,cat,cu}=BF;
   const list=B.filter(r=>(!cat||r.categorie===cat)&&(!cu||r.cuisine===cu)&&(!st||r.statut===st)&&
     (!tp||(tp==='60'?Number(r.temps_min)>45:Number(r.temps_min)<=Number(tp)))&&
-    (!lv||r.livre===lv)&&
+    (!liv||r.livre===liv)&&
     (!q||norm(r.titre+' '+(r.livre||'')+' '+(r.ingredients||[]).map(g=>g.nom).join(' ')).includes(q)))
     .sort((a,b)=>(a.groupe||'').localeCompare(b.groupe||'','fr')||a.titre.localeCompare(b.titre,'fr'));
   const nv=B.filter(r=>r.statut==='valide').length;
   $('#bcount').textContent=!B.length?(baseLoaded?'La base est vide.':'Chargement…'):
     `${B.length} recette${B.length>1?'s':''} · ${nv} validée${nv>1?'s':''} · ${B.length-nv} à valider${list.length!==B.length?` · ${list.length} affichée${list.length>1?'s':''}`:''}`;
+  // barre de progression de la validation
+  $('#bprog').hidden=!B.length;$('#bprog i').style.width=B.length?(100*nv/B.length)+'%':'0';
   $('#b-base').textContent=B.length||'';
   $('#bseed').hidden=!(baseLoaded&&!B.length);
-  $('#blist').innerHTML=list.length?list.map(r=>{const ok=r.statut==='valide',open=bOpen===r.id;return `
-  <article class="brow${ok?' ok':''}" data-bid="${esc(r.id)}">
-    <div class="btop"><h3>${esc(r.titre)}</h3>
-      <div class="bacts"><button type="button" data-b="see" aria-expanded="${open}">${open?'Fermer':'Voir'}</button>
-      <button type="button" data-b="edit">Modifier</button>
-      <button type="button" data-b="ok" aria-pressed="${ok}">${ok?'✓ Validée':'Valider'}</button>
-      <button type="button" data-b="del" class="danger" aria-label="Supprimer ${esc(r.titre)}">${bDel===r.id?'Confirmer ?':'✕'}</button></div></div>
-    <div><span class="tag ${ok?'v':'w'}">${ok?'Validée':'À valider'}</span>${r.livre?`<span class="tag l">📖 ${esc(livreTxt(r))}</span>`:''}${r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:''}<span class="tag">${esc(r.temps_min)} min</span><span class="tag">${esc(DL[r.difficulte]||r.difficulte)}</span><span class="tag">${esc(CZ[r.cuisine]||r.cuisine)}</span><span class="tag">${esc(cap(r.categorie))}</span>${r.leger?'<span class="tag">Léger</span>':''}${r.vegetarien?'<span class="tag">Végétarien</span>':''}</div>
-    ${open?ficheHTML(r,r.id,'data-bpng',true):''}
-  </article>`}).join(''):(B.length?'<div class="empty">Aucune recette ne correspond à ces filtres.</div>':'');
+  // une section par catégorie, dans l'ordre de store.CATEGORIES (les catégories inconnues à la fin)
+  const ord=c=>{const i=store.CATEGORIES.indexOf(c);return i<0?99:i};
+  const secs=[...new Set(list.map(r=>r.categorie||''))].sort((a,b)=>ord(a)-ord(b)||a.localeCompare(b,'fr'));
+  $('#blist').innerHTML=list.length?secs.map(c=>{const rs=list.filter(r=>(r.categorie||'')===c);
+    return `<section class="bsec"><h3 class="bsech"><span aria-hidden="true">${CATICO[c]||'🍽️'}</span> ${esc(CATPL[c]||cap(c)||'Autres')} <small>${rs.length}</small></h3>
+    ${rs.map(rowHTML).join('')}</section>`}).join(''):(B.length?'<div class="empty">Aucune recette ne correspond à ces filtres.</div>':'');
 }
-['#bq','#bcat','#bcuis','#btps','#bstat','#bliv'].forEach(s=>$(s).addEventListener('input',renderBase));
+// une ligne de recette (et sa fiche si elle est ouverte)
+function rowHTML(r){const ok=r.statut==='valide',open=bOpen===r.id,inc=S.props.some(p=>p.baseId===r.id);
+    const meta=[`${esc(r.temps_min)} min`,esc(DL[r.difficulte]||r.difficulte),esc(CZ[r.cuisine]||r.cuisine)].join(' · ');
+    const tags=(r.livre?`<span class="tag l">📖 ${esc(livreTxt(r))}</span>`:'')+(r.leger?'<span class="tag v">Léger</span>':'')+
+      (r.vegetarien?'<span class="tag v">Végétarien</span>':'')+(r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:'');
+    return `
+  <article class="brow${open?' open':''}${inc?' inc':''}" data-bid="${esc(r.id)}">
+    <div class="bhead">
+    <button type="button" class="bline" data-b="see" aria-expanded="${open}">
+      <span class="bico" aria-hidden="true">${CATICO[r.categorie]||'🍽️'}<span class="bdot ${ok?'ok':'wait'}">${ok?'✓':''}</span></span>
+      <span class="bmain"><span class="btit">${esc(r.titre)}</span><span class="bmeta"><span class="sr">${ok?'Validée. ':'À valider. '}</span>${meta}</span>${tags?`<span class="btags">${tags}</span>`:''}</span>
+    </button>
+    <button type="button" class="bcart" data-b="cart" aria-pressed="${inc}" aria-label="${inc?'Retirer des courses':'Ajouter aux courses'} : ${esc(r.titre)}">${inc?'✓':'＋'}<span aria-hidden="true">🛒</span></button>
+    </div>
+    ${open?`${ficheHTML(r,r.id,'data-bpng',true)}
+    <div class="bacts">
+      <button type="button" data-b="cart" aria-pressed="${inc}">${inc?'✓ Dans les courses':'🛒 Ajouter aux courses'}</button>
+      <button type="button" data-b="ok" aria-pressed="${ok}">${ok?'✓ Validée':'Valider'}</button>
+      <button type="button" data-b="edit">Modifier</button>
+      <button type="button" data-b="del" class="danger">${bDel===r.id?'Confirmer la suppression ?':'Supprimer'}</button></div>`:''}
+  </article>`;
+}
+$('#bq').addEventListener('input',renderBase);
 // après une modification de la base : tout redessiner, et repiocher si une carte affichée n'existe plus
 function baseChanged(){
   renderBase();
@@ -400,6 +445,7 @@ $('#blist').addEventListener('click',async e=>{
   const b=e.target.closest('button[data-b]');if(!b)return;const id=b.closest('.brow').dataset.bid,r=B.find(x=>x.id===id);if(!r)return;
   const act=b.dataset.b,st=$('#bst');
   if(act==='see'){bOpen=bOpen===id?null:id;renderBase();return}
+  if(act==='cart'){toggleCourses(id);return}
   if(act==='edit'){openEditor(r);return}
   try{
     if(act==='ok'){b.disabled=true;await store.setStatut(U.id,B,id,r.statut==='valide'?'a_valider':'valide')}
@@ -413,7 +459,7 @@ $('#blist').addEventListener('click',async e=>{
 
 // ---------- Exporter (JSON) ----------
 $('#bexport').addEventListener('click',async()=>{
-  const out=$('#bexst');if(!B.length){out.textContent='La base est vide.';return}
+  const out=$('#sexst');if(!B.length){out.textContent='La base est vide.';return}
   const blob=new Blob([store.exportJSON(B)],{type:'application/json'});
   try{const r=await saveFile(blob,`recettes-${new Date().toISOString().slice(0,10)}.json`);
     out.textContent=r==='annule'?'Export annulé.':`${B.length} recettes exportées ✓`}
@@ -422,10 +468,14 @@ $('#bexport').addEventListener('click',async()=>{
 
 // ---------- Importer (JSON), avec confirmation ----------
 let pending=null;   // recettes lues dans le fichier, en attente de confirmation
-$('#bimport').addEventListener('click',()=>{$('#bfile').value='';$('#bfile').click()});
+// le bouton est dans les Réglages (et dans l'encadré « base vide ») ; la confirmation s'affiche dans Ma base
+const pickFile=()=>{$('#bfile').value='';$('#bfile').click()};
+$('#bimport').addEventListener('click',pickFile);
+$('#bseed').addEventListener('click',e=>{if(e.target.closest('[data-pick]'))pickFile()});
 $('#bfile').addEventListener('change',async()=>{
   const file=$('#bfile').files[0];if(!file)return;
   const box=$('#bconfirm');
+  closeSheet('#ssheet');show('base');
   try{
     const list=store.parseExport(await file.text());
     const have=new Set(B.map(r=>r.id)),slugs=list.map(r=>store.clean(r).id);

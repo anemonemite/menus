@@ -138,22 +138,58 @@ textarea{resize:vertical;line-height:1.4}
 /* ---------- ★ Ma base ---------- */
 .bbtns .btn{min-height:44px;padding:8px 14px;font-size:14px}
 @media(max-width:600px){.bbtns{width:100%}.bbtns .btn{flex:1 1 40%}.bbtns #badd{flex-basis:100%}}
-.bfil{display:grid;grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
-.bfil input,.bfil select{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-@media(max-width:800px){.bfil{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bfil input,.bfil #bliv{grid-column:1/-1}}
-.blist{display:flex;flex-direction:column;gap:10px}
-.brow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.brow.ok{border-left:5px solid var(--bas)}
-.btop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.btop h3{font-size:19px;flex:1 1 220px}
+/* barre de progression de la validation, sous le compteur */
+.bhd{flex:1 1 260px}
+.bprog{height:6px;border-radius:99px;background:light-dark(#fff1cc,#3a3112);margin-top:8px;max-width:360px;overflow:hidden}
+.bprog i{display:block;height:100%;background:var(--bas);border-radius:99px;transition:width .3s ease}
+/* recherche + rangée de puces qui défile à l'horizontale */
+.bfil{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.bfil input{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.bpills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin:0 -2px;-webkit-overflow-scrolling:touch}
+.bpills::-webkit-scrollbar{display:none}
+.bgrp{display:flex;gap:6px;flex:none}
+.bgrp+.bgrp{border-left:1px solid var(--line);padding-left:6px}
+.pill{flex:none;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.pill[aria-pressed=true]{background:var(--tom);border-color:var(--tom);color:#fff}
+/* liste : une ligne par recette, toute la ligne ouvre la fiche */
+.blist{display:flex;flex-direction:column;gap:22px}
+/* une section par catégorie, avec son intertitre */
+.bsec{display:flex;flex-direction:column;gap:8px}
+.bsech{font-size:22px;display:flex;align-items:baseline;gap:8px;margin:0 2px 2px}
+.bsech small{font-family:Figtree,system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--tom);background:light-dark(#f6e6df,#3a2620);border-radius:99px;padding:1px 9px}
+.brow{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.brow.open{box-shadow:0 6px 20px light-dark(rgba(60,30,20,.08),rgba(0,0,0,.35))}
+/* en-tête de ligne : la zone qui ouvre la fiche, et le bouton panier à droite */
+.bhead{display:flex;align-items:center}
+.brow.inc{border-color:var(--bas)}
+.bline{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;gap:12px;padding:12px 6px 12px 14px;cursor:pointer;min-height:64px}
+.bcart{flex:none;width:54px;height:54px;margin-right:8px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--tom);font:inherit;font-size:20px;font-weight:700;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.bcart span{font-size:15px}
+.bcart[aria-pressed=true]{background:var(--bas);border-color:var(--bas);color:light-dark(#fff,#0d1f15)}
+.bline:focus-visible{outline:3px solid var(--lem);outline-offset:-3px;border-radius:16px}
+@media(hover:hover){.bline:hover{background:var(--soft)}}
+.bico{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:light-dark(#f6e6df,#3a2620)}
+.bmain{flex:1;display:flex;flex-direction:column;gap:2px}
+.btit{font-family:"Young Serif",Georgia,serif;font-size:18px;line-height:1.2;color:var(--ink)}
+.bmeta{font-size:13px;color:var(--mute)}
+.btags{margin-top:2px}
+/* pastille de statut, posée sur le coin de la vignette */
+.bdot{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid var(--card)}
+.bdot.ok{background:var(--bas);color:light-dark(#fff,#0d1f15)}
+.bdot.wait{background:var(--card);box-shadow:0 0 0 1.5px var(--lem)}
+.bdot.wait::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lem)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--mute);margin:2px 4px 0 0}
 .tag.l{background:light-dark(#f6e6df,#3a2620);color:var(--tom)}
 .tag.v{background:light-dark(#e3f1e8,#1d3528);color:var(--bas)}.tag.w{background:light-dark(#fff1cc,#3a3112);color:light-dark(#7a5a00,#f4c542)}
-.bacts{display:flex;gap:6px;flex-wrap:wrap}
-.bacts button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+/* fiche ouverte et actions, sous la ligne */
+.brow .fiche{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 16px 0;margin:0}
+.bacts{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 16px}
+.bacts button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .bacts button[aria-pressed=true]{background:var(--bas);border-color:var(--bas);color:light-dark(#fff,#0d1f15)}
-.bacts button.danger{color:var(--tom);min-width:44px}
-.brow .fiche{border:0;padding:12px 0 0;margin:0}
+.bacts button.danger{color:var(--tom);margin-left:auto}
+/* lignes de statut vides : ne prennent pas de place */
+#bexst:empty,#bst:empty{min-height:0;margin:0}
 .seed,.confirm{background:light-dark(#fff6d8,#2b2512);border-radius:14px;padding:16px;margin-bottom:16px}
 .confirm .row{margin-top:10px}
 

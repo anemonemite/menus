@@ -118,26 +118,22 @@
 <!-- ---------- ★ Ma base ---------- -->
 <section class="band panel" data-panel="base" hidden>
 <div class="wrap">
-<div class="head"><div><h2>Ma base de recettes</h2><p class="small" id="bcount" style="margin:6px 0 0">Chargement…</p></div>
+<div class="head"><div class="bhd"><h2>Ma base de recettes</h2><p class="small" id="bcount" style="margin:6px 0 0">Chargement…</p>
+<div class="bprog" id="bprog" hidden><i></i></div></div>
 <div class="row bbtns">
 <button class="btn bas" id="badd" type="button">+ Ajouter une recette</button>
-<button class="btn ghost" id="bimport" type="button">Importer (JSON)</button>
-<button class="btn ghost" id="bexport" type="button">Exporter (JSON)</button>
-<input type="file" id="bfile" accept=".json,application/json" hidden>
 </div></div>
 <p class="status" id="bexst" role="status"></p>
 <div class="confirm" id="bconfirm" hidden></div>
 <div class="seed" id="bseed" hidden>
 <p style="margin:0 0 10px"><b>Ta base est vide.</b> Tu peux partir des recettes livrées avec l'appli : elles seront ajoutées « à valider », et tu pourras ensuite les modifier ou les supprimer.</p>
-<button class="btn lem" type="button" data-seed>Charger les recettes de départ</button>
+<div class="row"><button class="btn lem" type="button" data-seed>Charger les recettes de départ</button>
+<button class="btn ghost" type="button" data-pick>Importer un fichier JSON</button></div>
 </div>
 <div class="bfil">
-<input id="bq" type="search" placeholder="Rechercher un plat, un ingrédient…" aria-label="Rechercher">
-<select id="bcat" aria-label="Catégorie"><option value="">Toutes catégories</option></select>
-<select id="bcuis" aria-label="Cuisine"><option value="">Toutes cuisines</option></select>
-<select id="btps" aria-label="Temps"><option value="">Tous temps</option><option value="30">30 min max</option><option value="45">45 min max</option><option value="60">Plus de 45 min</option></select>
-<select id="bstat" aria-label="Statut"><option value="">Tous statuts</option><option value="a_valider">À valider</option><option value="valide">Validées</option></select>
-<select id="bliv" aria-label="Livre de cuisine" hidden><option value="">Tous les livres</option></select>
+<input id="bq" type="search" placeholder="Rechercher un plat, un ingrédient, un livre…" aria-label="Rechercher">
+<!-- puces de filtre (une seule par famille), remplies par renderBase() ; la rangée défile à l'horizontale -->
+<div class="bpills" id="bpills" role="group" aria-label="Filtres"></div>
 </div>
 <p class="status" id="bst" role="status"></p>
 <div id="blist" class="blist"></div>
@@ -201,6 +197,11 @@
 <p class="small" style="margin:0 0 10px">Le projet Supabase gratuit se met en pause après 7 jours sans activité. Une tâche automatique la garde active ; ce bouton est une sécurité en plus.</p>
 <div class="row"><button class="btn bas" id="sping" type="button">Garder la base active</button></div>
 <p class="status" id="spst" role="status" style="margin:10px 0 0"></p></div>
+<div class="sblock"><h4>Mes recettes</h4>
+<p class="small" style="margin:0 0 10px">Exporter garde une copie de toutes tes recettes dans un fichier JSON. Importer ajoute celles d'un fichier (les recettes déjà présentes sont ignorées).</p>
+<div class="row"><button class="btn ghost" id="bimport" type="button">Importer (JSON)</button><button class="btn ghost" id="bexport" type="button">Exporter (JSON)</button></div>
+<input type="file" id="bfile" accept=".json,application/json" hidden>
+<p class="status" id="sexst" role="status" style="margin:10px 0 0"></p></div>
 <div class="sblock"><h4>Apparence</h4>
 <div class="chips" id="stheme">
 <label class="chip"><input type="radio" name="theme" value="auto">Automatique</label>
