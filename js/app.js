@@ -213,13 +213,16 @@ function swipeOut(keep){
 }
 // glisser la carte au doigt ou à la souris
 // - le geste n'est pris en compte que s'il part à l'horizontale : un geste vertical fait défiler la page ou la carte ;
-// - la carte part si elle a été glissée d'un quart de sa largeur, ou si le geste est rapide (« flick ») ;
+// - la carte part si elle a été glissée de SWIPE.distance (part de la largeur de la carte),
+//   ou si le geste est rapide (« flick ») et fait au moins SWIPE.flickMin pixels ;
 // - sur iPhone, une fois le geste horizontal reconnu, on empêche Safari de le transformer en défilement.
+// Réglages du swipe : augmenter ces valeurs rend le geste plus long / moins sensible.
+const SWIPE={distance:0.4,flickVitesse:0.6,flickMin:80};  // 40 % de la carte ; 0,6 px/ms ; 80 px
 function bindDrag(){
   const c=document.querySelector('.card.front');if(!c)return;
   let x0=null,y0=0,dx=0,id=null,horiz=false,vert=false,lastX=0,lastT=0,vx=0;
   const sy=c.querySelector('.stamp.y'),sn=c.querySelector('.stamp.n');
-  const seuil=()=>Math.min(90,c.offsetWidth*0.25);
+  const seuil=()=>c.offsetWidth*SWIPE.distance;
   c.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=lastX=e.clientX;y0=e.clientY;lastT=e.timeStamp;dx=0;vx=0;horiz=vert=false;id=e.pointerId;c.classList.remove('anim')});
   c.addEventListener('pointermove',e=>{
     if(x0===null||e.pointerId!==id||vert)return;dx=e.clientX-x0;const dy=e.clientY-y0;
@@ -235,7 +238,7 @@ function bindDrag(){
   // iPhone : bloque le défilement pendant un glissement horizontal
   c.addEventListener('touchmove',e=>{if(horiz&&e.cancelable)e.preventDefault()},{passive:false});
   const end=()=>{if(x0===null)return;x0=null;
-    const flick=Math.abs(vx)>0.3&&Math.abs(dx)>30&&Math.sign(vx)===Math.sign(dx);
+    const flick=Math.abs(vx)>SWIPE.flickVitesse&&Math.abs(dx)>SWIPE.flickMin&&Math.sign(vx)===Math.sign(dx);
     if(horiz&&(Math.abs(dx)>seuil()||flick))swipeOut(dx>0);
     else{c.classList.add('anim');c.style.transform='';sy.style.opacity=0;sn.style.opacity=0}};
   c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
