@@ -6,7 +6,7 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
 import { RAYONS, UNITES } from "./courses.js";
 import { slugify } from "./fichier.js";
 
-export const CATEGORIES=['plat','salade','soupe','quiche','bowl','brunch'];
+export const CATEGORIES=['plat','salade','soupe','quiche','bowl','brunch','dessert'];
 export const CUISINES=['francaise','mediterraneenne','italienne','espagnole','orientale','asiatique','indienne','mexicaine','antillaise','autre'];
 export const DIFFS=['facile','moyen','debr'];
 export const SAISONS=['printemps','ete','automne','hiver'];

@@ -152,7 +152,8 @@ $('#reset').addEventListener('click',()=>{
 // recettes qui passent les filtres
 function basePool(){
   const fd=S.fd.length?S.fd:['facile','moyen','debr'],sea=saison();
-  return B.filter(r=>fd.includes(r.difficulte)&&(!S.tmax||Number(r.temps_min)<=S.tmax)&&(!S.light||r.leger)&&(!S.onlyOk||r.statut==='valide')
+  // les desserts ne sont jamais proposés en cartes à swiper (on les ajoute aux courses depuis Ma base)
+  return B.filter(r=>r.categorie!=='dessert'&&fd.includes(r.difficulte)&&(!S.tmax||Number(r.temps_min)<=S.tmax)&&(!S.light||r.leger)&&(!S.onlyOk||r.statut==='valide')
     &&(!S.noBeef||!r.boeuf)&&(!S.seasonal||(r.saisons||[]).includes(sea))&&(!S.cuisines.length||S.cuisines.includes(r.cuisine))&&(!S.livres.length||S.livres.includes(r.livre)));
 }
 // tire une recette au hasard, en évitant celles déjà présentes, les variantes d'un même plat (groupe) et les 15 dernières vues
@@ -373,8 +374,8 @@ $('#fiches').addEventListener('click',async e=>{
 let bOpen=null,bDel=null,bDelT=null;
 // filtres de Ma base : une valeur par famille ('' = pas de filtre)
 const BF={st:'',tp:'',liv:'',cat:'',cu:''};
-const CATICO={plat:'🍲',salade:'🥗',soupe:'🥣',quiche:'🥧',bowl:'🥙',brunch:'🍳'};
-const CATPL={plat:'Plats',salade:'Salades',soupe:'Soupes',quiche:'Quiches',bowl:'Bowls',brunch:'Brunchs'};
+const CATICO={plat:'🍲',salade:'🥗',soupe:'🥣',quiche:'🥧',bowl:'🥙',brunch:'🍳',dessert:'🍰'};
+const CATPL={plat:'Plats',salade:'Salades',soupe:'Soupes',quiche:'Quiches',bowl:'Bowls',brunch:'Brunchs',dessert:'Desserts'};
 const TPL={'30':'≤ 30 min','45':'≤ 45 min','60':'+ de 45 min'};
 // rangée de puces : statut, temps, livres, catégories, cuisines
 function renderPills(){

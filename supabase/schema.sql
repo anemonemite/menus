@@ -12,7 +12,7 @@ create table if not exists public.recettes (
   titre           text not null,
   description     text not null default '',
   categorie       text not null default 'plat'
-                  check (categorie in ('plat','salade','soupe','quiche','bowl','brunch')),
+                  check (categorie in ('plat','salade','soupe','quiche','bowl','brunch','dessert')),
   cuisine         text not null default 'francaise'
                   check (cuisine in ('francaise','mediterraneenne','italienne','espagnole','orientale',
                                      'asiatique','indienne','mexicaine','antillaise','autre')),
@@ -94,3 +94,9 @@ grant execute on function public.ping() to anon, authenticated;
 -- (sans effet si les colonnes existent déjà)
 alter table public.recettes add column if not exists livre text;
 alter table public.recettes add column if not exists page int check (page > 0);
+
+-- ---------- Mise à jour du 2026-12 : catégorie « dessert » ----------
+-- (les desserts ne sont pas proposés en cartes à swiper ; on les ajoute aux courses depuis Ma base)
+alter table public.recettes drop constraint if exists recettes_categorie_check;
+alter table public.recettes add constraint recettes_categorie_check
+  check (categorie in ('plat','salade','soupe','quiche','bowl','brunch','dessert'));
