@@ -10,7 +10,7 @@ export const CATEGORIES=['plat','salade','soupe','quiche','bowl','brunch','desse
 export const CUISINES=['francaise','mediterraneenne','italienne','espagnole','orientale','asiatique','indienne','mexicaine','antillaise','autre'];
 export const DIFFS=['facile','moyen','debr'];
 export const SAISONS=['printemps','ete','automne','hiver'];
-const COLS='slug,titre,description,categorie,cuisine,difficulte,preparation_min,cuisson_min,temps_min,portions,leger,vegetarien,boeuf,saisons,ingredients,etapes,astuce,groupe,source,statut,livre,page';
+const COLS='slug,titre,description,categorie,cuisine,difficulte,preparation_min,cuisson_min,temps_min,portions,leger,vegetarien,boeuf,saisons,ingredients,etapes,astuce,groupe,source,statut,livre,page,photo';
 
 // tranche de temps (15, 30, 45 ou 60 = plus de 45 min), recalculée à partir du temps total
 export const tranche=t=>{t=Number(t)||0;return t<=15?15:t<=30?30:t<=45?45:60};
@@ -44,6 +44,8 @@ export function clean(r){
     astuce: txt(r.astuce), groupe: txt(r.groupe)||null, source: txt(r.source),
     // livre de cuisine d'où vient la recette, et page (facultatifs)
     livre: txt(r.livre)||null, page: r.page==null||r.page===''?null:int(r.page,1,9999,null),
+    // adresse de la photo (Stockage Supabase), seulement si c'est une adresse https
+    photo: /^https:\/\/\S+$/.test(txt(r.photo))?txt(r.photo):null,
     statut: r.statut==='valide'?'valide':'a_valider'
   };
 }
@@ -82,6 +84,7 @@ export async function setStatut(uid,B,slug,statut){
 }
 export async function removeRecette(uid,B,slug){
   online();
+  const old=B.find(x=>x.id===slug);if(old&&old.photo)dropPhotoFile(uid,old.photo);
   const {error}=await sb.from('recettes').delete().eq('slug',slug);if(error)throw error;
   const i=B.findIndex(x=>x.id===slug);if(i>=0)B.splice(i,1);saveCache(uid,B);
 }
@@ -158,4 +161,28 @@ export async function ping(){
     if(res.ok){try{localStorage.setItem(PKEY,new Date().toISOString())}catch(e){}return 'ok'}
     return 'pause';
   }catch(e){return navigator.onLine?'pause':'hors-ligne'}
+}
+
+// ---------- photos (Stockage Supabase, dossier « photos/<identifiant du compte>/ ») ----------
+const PH='/storage/v1/object/public/photos/';
+// chemin du fichier dans le dossier, si la photo est l'une des nôtres
+const photoPath=(uid,url)=>{const i=String(url||'').indexOf(PH);if(i<0)return null;const p=decodeURIComponent(url.slice(i+PH.length));return p.startsWith(uid+'/')?p:null};
+function dropPhotoFile(uid,url){const p=photoPath(uid,url);if(p)sb.storage.from('photos').remove([p]).catch(()=>{})}
+// envoie la photo (déjà réduite) et l'attache à la recette ; remplace l'ancienne
+export async function setPhoto(uid,B,slug,blob){
+  online();
+  const ext=blob.type==='image/webp'?'webp':'jpg',rnd=Math.random().toString(36).slice(2,10);
+  const path=`${uid}/${slug.slice(0,60)}-${Date.now().toString(36)}${rnd}.${ext}`;
+  const up=await sb.storage.from('photos').upload(path,blob,{contentType:blob.type,cacheControl:'31536000',upsert:false});
+  if(up.error)throw up.error;
+  const url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl;
+  const {error}=await sb.from('recettes').update({photo:url}).eq('slug',slug);
+  if(error){sb.storage.from('photos').remove([path]).catch(()=>{});throw error}
+  const r=B.find(x=>x.id===slug);if(r){if(r.photo)dropPhotoFile(uid,r.photo);r.photo=url}saveCache(uid,B);
+  return url;
+}
+export async function removePhoto(uid,B,slug){
+  online();
+  const {error}=await sb.from('recettes').update({photo:null}).eq('slug',slug);if(error)throw error;
+  const r=B.find(x=>x.id===slug);if(r){if(r.photo)dropPhotoFile(uid,r.photo);r.photo=null}saveCache(uid,B);
 }

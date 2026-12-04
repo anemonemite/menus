@@ -128,6 +128,10 @@ Les tables `listes` et `liste_membres` et leurs fonctions sont à la fin de `sup
 
 Dans l'onglet **Courses**, le champ **Ajouter un article** accepte tout ce qui n'est pas dans une recette (papier toilette, lessive…). Le rayon est deviné pendant la frappe à partir d'un dictionnaire de mots-clés (`DEVINE` dans `js/courses.js`, à enrichir librement) ; on peut le changer avant d'appuyer sur **Ajouter**. **↺ Recommencer** vide aussi ces articles.
 
+## Photos des recettes
+
+Dans **Ma base**, ouvre une recette puis **📷 Ajouter une photo**, ou passe par le formulaire (**Modifier**, champ **Photo**). Sur iPhone, on peut prendre la photo ou la choisir dans la galerie. Le téléphone la recadre en carré et la réduit à 320 px (environ 20 Ko) avant l'envoi. Elle est rangée dans le Stockage Supabase (dossier `photos`), et la base ne garde que son adresse. 200 photos font environ 4 Mo, très loin du 1 Go gratuit. Une photo déjà vue reste dans le cache du téléphone et s'affiche hors ligne.
+
 ## Plus tard (idées)
 
 - Synchroniser les filtres et le nombre de personnes entre plusieurs appareils : la table `etat` est déjà créée dans `schema.sql`.

@@ -3,7 +3,9 @@
 // mise à jour en arrière-plan » : l'appli démarre tout de suite, et une nouvelle version mise en ligne
 // s'affiche à l'ouverture suivante. Après une grosse modification, changer VERSION force le renouvellement du cache.
 // (La sélection, la liste de courses et les fiches sont gardées à part, dans le localStorage du téléphone.)
-const VERSION = "menus-v8";
+const VERSION = "menus-v10";
+// photos des recettes : cache à part, gardé d'une version à l'autre (chaque photo a une adresse unique)
+const PHOTOS = "menus-photos";
 const FILES = [
   "./", "manifest.webmanifest", "css/style.css",
   "js/app.js", "js/auth.js", "js/config.js", "js/courses.js", "js/fichier.js", "js/liste.js", "js/store.js", "js/vendor/supabase.js",
@@ -19,13 +21,24 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+    .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== PHOTOS).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== "GET") return;
+  // photo d'une recette (Stockage Supabase) : servie depuis le cache si on l'a déjà, visible hors ligne
+  if (url.pathname.includes("/storage/v1/object/public/photos/")) {
+    e.respondWith(caches.open(PHOTOS).then(async cache => {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    }));
+    return;
+  }
   // polices Google : gardées en cache pour l'affichage hors ligne
   const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
   // tout le reste hors du site (Supabase notamment) passe directement par le réseau

@@ -183,16 +183,15 @@ textarea{resize:vertical;line-height:1.4}
 .bcart[aria-pressed=true]{background:var(--bas);border-color:var(--bas);color:light-dark(#fff,#0d1f15)}
 .bline:focus-visible{outline:3px solid var(--lem);outline-offset:-3px;border-radius:16px}
 @media(hover:hover){.bline:hover{background:var(--soft)}}
-.bico{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:light-dark(#f6e6df,#3a2620)}
 .bmain{flex:1;display:flex;flex-direction:column;gap:2px}
 .btit{font-family:"Young Serif",Georgia,serif;font-size:18px;line-height:1.2;color:var(--ink)}
 .bmeta{font-size:13px;color:var(--mute)}
 .btags{margin-top:2px}
-/* pastille de statut, posée sur le coin de la vignette */
-.bdot{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid var(--card)}
+/* pastille de statut, en tête de la ligne « 30 min · Facile · … » */
+.bdot{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;font-size:10px;font-weight:700;vertical-align:-3px;margin-right:6px}
 .bdot.ok{background:var(--bas);color:light-dark(#fff,#0d1f15)}
-.bdot.wait{background:var(--card);box-shadow:0 0 0 1.5px var(--lem)}
-.bdot.wait::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lem)}
+.bdot.wait{box-shadow:inset 0 0 0 1.5px var(--lem)}
+.bdot.wait::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--lem)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--mute);margin:2px 4px 0 0}
 .tag.l{background:light-dark(#f6e6df,#3a2620);color:var(--tom)}
@@ -257,3 +256,10 @@ textarea{resize:vertical;line-height:1.4}
 #ov img{max-width:min(100%,560px);max-height:75vh;border-radius:12px;background:#fff;-webkit-touch-callout:default}
 #ov p{color:#fff;margin:0;text-align:center;font-size:15px}
 @media(max-width:600px){.head .row{width:100%}.head .btn{flex:1}}
+
+/* ---------- photos des recettes ---------- */
+.bph{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--soft);box-shadow:0 0 0 1px var(--line)}
+.ephoto{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ephoto .btn{min-height:44px;padding:8px 14px;font-size:14px}
+.eph{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:26px;background:var(--soft);box-shadow:0 0 0 1px var(--line);flex:none}
+.eph img{width:100%;height:100%;object-fit:cover}

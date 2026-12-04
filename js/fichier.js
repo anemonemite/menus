@@ -82,3 +82,23 @@ export async function saveFile(blob,filename){
   setTimeout(()=>URL.revokeObjectURL(a.href),10000);
   return "telechargement";
 }
+
+// ---------- Photo d'une recette : carré recadré au centre, réduit à 320 px (~20 Ko) ----------
+// Sur iPhone, une photo HEIC est convertie en JPEG par Safari au moment du choix.
+export async function photoCarree(file,size=320){
+  let src,w,h,fin=()=>{};
+  try{src=await createImageBitmap(file);w=src.width;h=src.height;fin=()=>src.close&&src.close()}
+  catch(e){
+    const url=URL.createObjectURL(file);fin=()=>URL.revokeObjectURL(url);
+    src=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ko(new Error("Cette image n'a pas pu être lue."));i.src=url});
+    w=src.naturalWidth;h=src.naturalHeight;
+  }
+  const c=Math.min(w,h),cv=document.createElement('canvas');cv.width=cv.height=size;
+  const ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high';
+  ctx.drawImage(src,(w-c)/2,(h-c)/2,c,c,0,0,size,size);fin();
+  const toB=(t,q)=>new Promise(ok=>cv.toBlob(ok,t,q));
+  let b=await toB('image/webp',0.8);
+  if(!b||b.type!=='image/webp')b=await toB('image/jpeg',0.82);   // Safari ne sait pas toujours produire du WebP
+  if(!b)throw new Error("L'image n'a pas pu être préparée.");
+  return b;
+}

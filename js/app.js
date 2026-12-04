@@ -6,7 +6,7 @@
 import { initAuth, showAuth, hideAuth, signOut, cachedUser, forgetUser } from "./auth.js";
 import { RAYONS, UNITES, merged, fmtQ, listText, scaleQ, devineRayon } from "./courses.js";
 import * as liste from "./liste.js";
-import { fichePng, saveFile, slugify } from "./fichier.js";
+import { fichePng, saveFile, slugify, photoCarree } from "./fichier.js";
 import * as store from "./store.js";
 
 const $=s=>document.querySelector(s);
@@ -451,8 +451,8 @@ function rowHTML(r){const ok=r.statut==='valide',open=bOpen===r.id,inc=S.props.s
   <article class="brow${open?' open':''}${inc?' inc':''}" data-bid="${esc(r.id)}">
     <div class="bhead">
     <button type="button" class="bline" data-b="see" aria-expanded="${open}">
-      <span class="bico" aria-hidden="true">${CATICO[r.categorie]||'🍽️'}<span class="bdot ${ok?'ok':'wait'}">${ok?'✓':''}</span></span>
-      <span class="bmain"><span class="btit">${esc(r.titre)}</span><span class="bmeta"><span class="sr">${ok?'Validée. ':'À valider. '}</span>${meta}</span>${tags?`<span class="btags">${tags}</span>`:''}</span>
+      ${r.photo?`<img class="bph" src="${esc(r.photo)}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">`:''}
+      <span class="bmain"><span class="btit">${esc(r.titre)}</span><span class="bmeta"><span class="bdot ${ok?'ok':'wait'}" aria-hidden="true">${ok?'✓':''}</span><span class="sr">${ok?'Validée. ':'À valider. '}</span>${meta}</span>${tags?`<span class="btags">${tags}</span>`:''}</span>
     </button>
     <button type="button" class="bcart" data-b="cart" aria-pressed="${inc}" aria-label="${inc?'Retirer des courses':'Ajouter aux courses'} : ${esc(r.titre)}">${inc?'✓':'＋'}<span aria-hidden="true">🛒</span></button>
     </div>
@@ -461,6 +461,8 @@ function rowHTML(r){const ok=r.statut==='valide',open=bOpen===r.id,inc=S.props.s
       <button type="button" data-b="cart" aria-pressed="${inc}">${inc?'✓ Dans les courses':'🛒 Ajouter aux courses'}</button>
       <button type="button" data-b="ok" aria-pressed="${ok}">${ok?'✓ Validée':'Valider'}</button>
       <button type="button" data-b="edit">Modifier</button>
+      <button type="button" data-b="photo">📷 ${r.photo?'Changer la photo':'Ajouter une photo'}</button>
+      ${r.photo?'<button type="button" data-b="nophoto">Retirer la photo</button>':''}
       <button type="button" data-b="del" class="danger">${bDel===r.id?'Confirmer la suppression ?':'Supprimer'}</button></div>`:''}
   </article>`;
 }
@@ -477,9 +479,11 @@ $('#blist').addEventListener('click',async e=>{
   const act=b.dataset.b,st=$('#bst');
   if(act==='see'){bOpen=bOpen===id?null:id;renderBase();return}
   if(act==='cart'){toggleCourses(id);return}
+  if(act==='photo'){pickPhoto(id);return}
   if(act==='edit'){openEditor(r);return}
   try{
     if(act==='ok'){b.disabled=true;await store.setStatut(U.id,B,id,r.statut==='valide'?'a_valider':'valide')}
+    if(act==='nophoto'){b.disabled=true;await store.removePhoto(U.id,B,id)}
     if(act==='del'){
       if(bDel!==id){bDel=id;clearTimeout(bDelT);bDelT=setTimeout(()=>{bDel=null;renderBase()},4000);renderBase();return}
       bDel=null;clearTimeout(bDelT);await store.removeRecette(U.id,B,id);
@@ -569,6 +573,7 @@ $('#eadds').addEventListener('click',()=>{const r=stepRow();$('#esteps').appendC
 ed.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d)d.closest('.ei,li').remove()});
 function openEditor(r){
   edId=r?r.id:null;
+  edPh={cur:r&&r.photo||null,blob:null,remove:false};renderEdPh();
   $('#etitle').textContent=r?'Modifier la recette':'Nouvelle recette';
   r=r||{titre:'',description:'',categorie:'plat',cuisine:'francaise',difficulte:'facile',portions:4,preparation_min:10,cuisson_min:20,
     leger:false,vegetarien:false,boeuf:false,saisons:[],ingredients:[],etapes:[],astuce:'',groupe:'',source:'Ajout perso',livre:'',page:''};
@@ -585,6 +590,33 @@ function openEditor(r){
 $('#badd').addEventListener('click',()=>openEditor(null));
 $('#eclose').addEventListener('click',()=>closeSheet('#esheet'));
 $('#ecancel').addEventListener('click',()=>closeSheet('#esheet'));
+// ---------- Photos ----------
+// photo choisie dans le formulaire : envoyée seulement à l'enregistrement
+let edPh={cur:null,blob:null,remove:false},edPhUrl=null,phFor=null;
+function renderEdPh(){
+  if(edPhUrl){URL.revokeObjectURL(edPhUrl);edPhUrl=null}
+  if(edPh.blob)edPhUrl=URL.createObjectURL(edPh.blob);
+  const src=edPhUrl||(!edPh.remove&&edPh.cur);
+  $('#eph').innerHTML=src?`<img src="${esc(src)}" alt="" crossorigin="anonymous">`:'📷';
+  $('#ephb').textContent=src?'Changer la photo':'Choisir une photo';$('#ephx').hidden=!src;
+}
+$('#ephb').addEventListener('click',()=>pickPhoto('ed'));
+$('#ephx').addEventListener('click',()=>{edPh.blob=null;edPh.remove=true;renderEdPh()});
+function pickPhoto(target){phFor=target;$('#phfile').value='';$('#phfile').click()}
+$('#phfile').addEventListener('change',async()=>{
+  const file=$('#phfile').files[0];if(!file||!phFor)return;
+  const target=phFor;phFor=null;const st=target==='ed'?$('#est'):$('#bst');
+  st.className='status';st.textContent='Préparation de la photo…';
+  let blob;
+  try{blob=await photoCarree(file)}catch(err){st.textContent=err.message;st.className='status err';return}
+  if(target==='ed'){edPh.blob=blob;edPh.remove=false;renderEdPh();st.textContent='';return}
+  try{
+    st.textContent='Envoi de la photo…';
+    await store.setPhoto(U.id,B,target,blob);
+    st.textContent='Photo enregistrée ✓';renderBase();
+  }catch(err){st.textContent=store.errText(err);st.className='status err'}
+});
+
 ed.addEventListener('submit',async e=>{
   e.preventDefault();const st=$('#est');
   const titre=ed.titre.value.trim();
@@ -599,13 +631,19 @@ ed.addEventListener('submit',async e=>{
       unite:d.querySelector('[data-i=unite]').value,rayon:d.querySelector('[data-i=rayon]').value,placard:d.querySelector('[data-i=placard]').checked})),
     etapes:$$('#esteps textarea').map(t=>t.value),
     astuce:ed.astuce.value,groupe:ed.groupe.value,source:ed.source.value,livre:ed.livre.value,page:ed.page.value,
-    statut:old?old.statut:'valide'   // une recette ajoutée à la main est la tienne : validée d'office
+    statut:old?old.statut:'valide',   // une recette ajoutée à la main est la tienne : validée d'office
+    photo:old?old.photo:null           // la photo change à part (setPhoto / removePhoto), après l'enregistrement
   };
   $('#esave').disabled=true;st.textContent='Enregistrement…';st.className='status';
   try{
     const saved=await store.saveRecette(U.id,B,r,!edId);
+    let msg=edId?'Recette modifiée ✓':'Recette ajoutée ✓';
+    try{
+      if(edPh.blob){st.textContent='Envoi de la photo…';await store.setPhoto(U.id,B,saved.id,edPh.blob)}
+      else if(edPh.remove&&old&&old.photo)await store.removePhoto(U.id,B,saved.id);
+    }catch(err){msg+=" La photo n'a pas pu être envoyée : réessaie depuis la fiche."}
     closeSheet('#esheet');bOpen=saved.id;baseLoaded=true;
-    $('#bst').textContent=edId?'Recette modifiée ✓':'Recette ajoutée ✓';$('#bst').className='status';
+    $('#bst').textContent=msg;$('#bst').className='status';
     baseChanged();if(!Q.length)fillQ();
     const el=document.querySelector(`[data-bid="${CSS.escape(saved.id)}"]`);if(el)el.scrollIntoView({block:'center'});
   }catch(err){st.textContent=store.errText(err);st.className='status err'}

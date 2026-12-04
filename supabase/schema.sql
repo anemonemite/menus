@@ -222,3 +222,26 @@ do $$ begin
     alter publication supabase_realtime add table public.listes;
   end if;
 end $$;
+
+-- =====================================================================
+-- Mise à jour du 2026-12 : photo de chaque recette
+-- La photo est réduite sur le téléphone (carré de 320 px, ~20 Ko) puis rangée dans le Stockage
+-- Supabase (dossier « photos »), pas dans la base : la table ne garde que son adresse.
+-- Dossier public, mais chaque fichier a un nom impossible à deviner, et chacun ne peut
+-- ajouter ou supprimer que les fichiers de son propre sous-dossier (son identifiant).
+-- =====================================================================
+alter table public.recettes add column if not exists photo text;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('photos', 'photos', true, 300000, array['image/webp', 'image/jpeg'])
+on conflict (id) do update set public = true, file_size_limit = 300000, allowed_mime_types = array['image/webp', 'image/jpeg'];
+
+drop policy if exists "photos_ajout_perso" on storage.objects;
+drop policy if exists "photos_modif_perso" on storage.objects;
+drop policy if exists "photos_suppr_perso" on storage.objects;
+create policy "photos_ajout_perso" on storage.objects for insert to authenticated
+  with check (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "photos_modif_perso" on storage.objects for update to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "photos_suppr_perso" on storage.objects for delete to authenticated
+  using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
