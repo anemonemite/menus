@@ -10,7 +10,7 @@ export const CATEGORIES=['plat','salade','soupe','quiche','bowl','brunch'];
 export const CUISINES=['francaise','mediterraneenne','italienne','espagnole','orientale','asiatique','indienne','mexicaine','antillaise','autre'];
 export const DIFFS=['facile','moyen','debr'];
 export const SAISONS=['printemps','ete','automne','hiver'];
-const COLS='slug,titre,description,categorie,cuisine,difficulte,preparation_min,cuisson_min,temps_min,portions,leger,vegetarien,boeuf,saisons,ingredients,etapes,astuce,groupe,source,statut';
+const COLS='slug,titre,description,categorie,cuisine,difficulte,preparation_min,cuisson_min,temps_min,portions,leger,vegetarien,boeuf,saisons,ingredients,etapes,astuce,groupe,source,statut,livre,page';
 
 // tranche de temps (15, 30, 45 ou 60 = plus de 45 min), recalculée à partir du temps total
 export const tranche=t=>{t=Number(t)||0;return t<=15?15:t<=30?30:t<=45?45:60};
@@ -42,6 +42,8 @@ export function clean(r){
     })).filter(g=>g.nom),
     etapes: (Array.isArray(r.etapes)?r.etapes:[]).map(txt).filter(Boolean),
     astuce: txt(r.astuce), groupe: txt(r.groupe)||null, source: txt(r.source),
+    // livre de cuisine d'où vient la recette, et page (facultatifs)
+    livre: txt(r.livre)||null, page: r.page==null||r.page===''?null:int(r.page,1,9999,null),
     statut: r.statut==='valide'?'valide':'a_valider'
   };
 }

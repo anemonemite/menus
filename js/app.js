@@ -13,6 +13,8 @@ const $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const cap=v=>v?v.charAt(0).toUpperCase()+v.slice(1):'';
+// « Ottolenghi Simple, p. 112 »
+const livreTxt=r=>r&&r.livre?r.livre+(r.page?`, p. ${r.page}`:''):'';
 
 // libellés
 const DL={facile:'Facile',moyen:'Moyen',debr:'Je me débrouille'};
@@ -160,10 +162,10 @@ function cardHTML(r,cls){
   if(d.categorie)tags.push(`<span>${esc(cap(d.categorie))}</span>`);
   if(d.leger)tags.push('<span class="k">Léger</span>');
   return `<article class="card ${cls}" data-id="${esc(r.id)}">
-    <div class="cband"><h3>${esc(d.titre||r.titre)}</h3></div>
+    <div class="cband"><div><h3>${esc(d.titre||r.titre)}</h3>${d.livre?`<p class="clivre">📖 ${esc(livreTxt(d))}</p>`:''}</div></div>
     <div class="cbody"><div class="chipsm">${tags.join('')}</div>${d.description?`<p>${esc(d.description)}</p>`:''}
     ${ings.length?`<div><h4 style="margin:0 0 4px;font-size:13px;color:var(--tom)">Ingrédients</h4><p class="ingr">${ings.map(esc).join(' · ')}</p></div>`:''}
-    <p class="ingr">Préparation ${esc(d.preparation_min)} min · cuisson ${esc(d.cuisson_min)} min · ${esc((d.etapes||[]).length)} étapes</p>
+    <p class="ingr">Préparation ${esc(d.preparation_min)} min · cuisson ${esc(d.cuisson_min)} min · ${(d.etapes||[]).length} étape${(d.etapes||[]).length>1?'s':''}</p>
     ${d.astuce?`<div class="tip" style="margin:0">${esc(d.astuce)}</div>`:''}</div>
     <div class="stamp y">GARDÉE</div><div class="stamp n">PASSÉE</div></article>`;
 }
@@ -276,7 +278,7 @@ $('#restart').addEventListener('click',()=>{
 function ficheFromBase(baseId,id){
   const d=B.find(x=>x.id===baseId);if(!d)return null;const k=S.p/(Number(d.portions)||4);
   return {id,baseId,titre:d.titre,description:d.description,portions:S.p,preparation_min:d.preparation_min,cuisson_min:d.cuisson_min,
-    ingredients:(d.ingredients||[]).map(g=>({...g,quantite:scaleQ(g.quantite,g.unite,k)})),etapes:d.etapes||[],astuce:d.astuce||''};
+    ingredients:(d.ingredients||[]).map(g=>({...g,quantite:scaleQ(g.quantite,g.unite,k)})),etapes:d.etapes||[],astuce:d.astuce||'',livre:d.livre||null,page:d.page||null};
 }
 $('#build').addEventListener('click',()=>{
   if(!S.props.length)return;
@@ -302,7 +304,7 @@ function renderOut(){
 // HTML d'une fiche (onglet Fiches, et « Voir » dans Ma base)
 function ficheHTML(f,id,pngAttr,inBase){
   const body=`${inBase&&f.description?`<p style="margin:0 0 8px">${esc(f.description)}</p>`:''}
-    <div class="meta" style="margin-top:8px"><span><b>${esc(f.portions||4)}</b> pers.</span><span>Préparation <b>${esc(f.preparation_min)}</b> min</span><span>Cuisson <b>${esc(f.cuisson_min)}</b> min</span></div>
+    <div class="meta" style="margin-top:8px"><span><b>${esc(f.portions||4)}</b> pers.</span><span>Préparation <b>${esc(f.preparation_min)}</b> min</span><span>Cuisson <b>${esc(f.cuisson_min)}</b> min</span>${f.livre?`<span>📖 ${esc(livreTxt(f))}</span>`:''}</div>
     <div class="cols">
       <div><h4>Ingrédients</h4><ul>${(f.ingredients||[]).map(g=>`<li>${esc(fmtQ(Number(g.quantite)||0,g.unite))} ${esc(g.nom)}</li>`).join('')}</ul></div>
       <div><h4>Étapes</h4><ol>${(f.etapes||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
@@ -350,10 +352,14 @@ function fillSelect(sel,vals,lab){const cur=sel.value;sel.innerHTML=sel.options[
 function renderBase(){
   fillSelect($('#bcat'),[...new Set(B.map(r=>r.categorie).filter(Boolean))].sort(),cap);
   fillSelect($('#bcuis'),[...new Set(B.map(r=>r.cuisine).filter(Boolean))].sort(),v=>CZ[v]||v);
+  const livres=[...new Set(B.map(r=>r.livre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  fillSelect($('#bliv'),livres);$('#bliv').hidden=!livres.length;
+  const lv=$('#bliv').value;
   const q=norm($('#bq').value),cat=$('#bcat').value,cu=$('#bcuis').value,tp=$('#btps').value,st=$('#bstat').value;
   const list=B.filter(r=>(!cat||r.categorie===cat)&&(!cu||r.cuisine===cu)&&(!st||r.statut===st)&&
     (!tp||(tp==='60'?Number(r.temps_min)>45:Number(r.temps_min)<=Number(tp)))&&
-    (!q||norm(r.titre+' '+(r.ingredients||[]).map(g=>g.nom).join(' ')).includes(q)))
+    (!lv||r.livre===lv)&&
+    (!q||norm(r.titre+' '+(r.livre||'')+' '+(r.ingredients||[]).map(g=>g.nom).join(' ')).includes(q)))
     .sort((a,b)=>(a.groupe||'').localeCompare(b.groupe||'','fr')||a.titre.localeCompare(b.titre,'fr'));
   const nv=B.filter(r=>r.statut==='valide').length;
   $('#bcount').textContent=!B.length?(baseLoaded?'La base est vide.':'Chargement…'):
@@ -367,11 +373,11 @@ function renderBase(){
       <button type="button" data-b="edit">Modifier</button>
       <button type="button" data-b="ok" aria-pressed="${ok}">${ok?'✓ Validée':'Valider'}</button>
       <button type="button" data-b="del" class="danger" aria-label="Supprimer ${esc(r.titre)}">${bDel===r.id?'Confirmer ?':'✕'}</button></div></div>
-    <div><span class="tag ${ok?'v':'w'}">${ok?'Validée':'À valider'}</span>${r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:''}<span class="tag">${esc(r.temps_min)} min</span><span class="tag">${esc(DL[r.difficulte]||r.difficulte)}</span><span class="tag">${esc(CZ[r.cuisine]||r.cuisine)}</span><span class="tag">${esc(cap(r.categorie))}</span>${r.leger?'<span class="tag">Léger</span>':''}${r.vegetarien?'<span class="tag">Végétarien</span>':''}</div>
+    <div><span class="tag ${ok?'v':'w'}">${ok?'Validée':'À valider'}</span>${r.livre?`<span class="tag l">📖 ${esc(livreTxt(r))}</span>`:''}${r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:''}<span class="tag">${esc(r.temps_min)} min</span><span class="tag">${esc(DL[r.difficulte]||r.difficulte)}</span><span class="tag">${esc(CZ[r.cuisine]||r.cuisine)}</span><span class="tag">${esc(cap(r.categorie))}</span>${r.leger?'<span class="tag">Léger</span>':''}${r.vegetarien?'<span class="tag">Végétarien</span>':''}</div>
     ${open?ficheHTML(r,r.id,'data-bpng',true):''}
   </article>`}).join(''):(B.length?'<div class="empty">Aucune recette ne correspond à ces filtres.</div>':'');
 }
-['#bq','#bcat','#bcuis','#btps','#bstat'].forEach(s=>$(s).addEventListener('input',renderBase));
+['#bq','#bcat','#bcuis','#btps','#bstat','#bliv'].forEach(s=>$(s).addEventListener('input',renderBase));
 // après une modification de la base : tout redessiner, et repiocher si une carte affichée n'existe plus
 function baseChanged(){
   renderBase();
@@ -473,8 +479,10 @@ function openEditor(r){
   edId=r?r.id:null;
   $('#etitle').textContent=r?'Modifier la recette':'Nouvelle recette';
   r=r||{titre:'',description:'',categorie:'plat',cuisine:'francaise',difficulte:'facile',portions:4,preparation_min:10,cuisson_min:20,
-    leger:false,vegetarien:false,boeuf:false,saisons:[],ingredients:[],etapes:[],astuce:'',groupe:'',source:'Ajout perso'};
-  for(const k of ['titre','description','categorie','cuisine','difficulte','portions','preparation_min','cuisson_min','astuce','groupe','source'])ed[k].value=r[k]??'';
+    leger:false,vegetarien:false,boeuf:false,saisons:[],ingredients:[],etapes:[],astuce:'',groupe:'',source:'Ajout perso',livre:'',page:''};
+  for(const k of ['titre','description','categorie','cuisine','difficulte','portions','preparation_min','cuisson_min','astuce','groupe','source','livre','page'])ed[k].value=r[k]??'';
+  // propose les livres déjà saisis (évite « Ottolenghi » et « ottolenghi simple » en double)
+  $('#livres').innerHTML=[...new Set(B.map(x=>x.livre).filter(Boolean))].sort().map(l=>`<option value="${esc(l)}">`).join('');
   for(const k of ['leger','vegetarien','boeuf'])ed[k].checked=!!r[k];
   $$('#ed [name=saison]').forEach(i=>i.checked=(r.saisons||[]).includes(i.value));
   $('#eings').replaceChildren(...(r.ingredients.length?r.ingredients:[null]).map(ingRow));
@@ -498,7 +506,7 @@ ed.addEventListener('submit',async e=>{
     ingredients:$$('#eings .ei').map(d=>({nom:d.querySelector('[data-i=nom]').value,quantite:d.querySelector('[data-i=quantite]').value,
       unite:d.querySelector('[data-i=unite]').value,rayon:d.querySelector('[data-i=rayon]').value,placard:d.querySelector('[data-i=placard]').checked})),
     etapes:$$('#esteps textarea').map(t=>t.value),
-    astuce:ed.astuce.value,groupe:ed.groupe.value,source:ed.source.value,
+    astuce:ed.astuce.value,groupe:ed.groupe.value,source:ed.source.value,livre:ed.livre.value,page:ed.page.value,
     statut:old?old.statut:'valide'   // une recette ajoutée à la main est la tienne : validée d'office
   };
   $('#esave').disabled=true;st.textContent='Enregistrement…';st.className='status';

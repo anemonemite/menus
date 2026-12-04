@@ -90,6 +90,8 @@ textarea{resize:vertical;line-height:1.4}
 .card.anim{transition:transform .32s ease,opacity .32s ease}
 .cband{background:var(--tom);color:#fff;padding:18px 20px 16px;display:flex;gap:12px;align-items:flex-start}
 .cband h3{font-size:clamp(22px,5.4vw,27px);color:#fff}
+/* tag du livre de cuisine, sous le titre de la carte */
+.clivre{display:inline-block;margin:8px 0 0;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.2);font-size:13px;font-weight:600}
 .cbody{padding:16px 20px;display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow:auto}
 .cbody p{margin:0}
 .chipsm{display:flex;flex-wrap:wrap;gap:6px}
@@ -136,15 +138,16 @@ textarea{resize:vertical;line-height:1.4}
 /* ---------- ★ Ma base ---------- */
 .bbtns .btn{min-height:44px;padding:8px 14px;font-size:14px}
 @media(max-width:600px){.bbtns{width:100%}.bbtns .btn{flex:1 1 40%}.bbtns #badd{flex-basis:100%}}
-.bfil{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.bfil{display:grid;grid-template-columns:minmax(0,2fr) repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
 .bfil input,.bfil select{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-@media(max-width:800px){.bfil{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bfil input{grid-column:1/-1}}
+@media(max-width:800px){.bfil{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bfil input,.bfil #bliv{grid-column:1/-1}}
 .blist{display:flex;flex-direction:column;gap:10px}
 .brow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .brow.ok{border-left:5px solid var(--bas)}
 .btop{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .btop h3{font-size:19px;flex:1 1 220px}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--mute);margin:2px 4px 0 0}
+.tag.l{background:light-dark(#f6e6df,#3a2620);color:var(--tom)}
 .tag.v{background:light-dark(#e3f1e8,#1d3528);color:var(--bas)}.tag.w{background:light-dark(#fff1cc,#3a3112);color:light-dark(#7a5a00,#f4c542)}
 .bacts{display:flex;gap:6px;flex-wrap:wrap}
 .bacts button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}

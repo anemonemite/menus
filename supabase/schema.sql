@@ -30,6 +30,8 @@ create table if not exists public.recettes (
   astuce          text    not null default '',
   groupe          text,                                -- ex. « Risotto » : évite 2 variantes la même semaine
   source          text    not null default '',
+  livre           text,                                -- livre de cuisine (facultatif)
+  page            int check (page > 0),                -- page dans ce livre (facultatif)
   statut          text    not null default 'a_valider' check (statut in ('a_valider','valide')),
   created_at      timestamptz not null default now(),
   updated_at      timestamptz not null default now(),
@@ -87,3 +89,8 @@ language sql stable security invoker as $$ select now() $$;
 
 revoke all on function public.ping() from public;
 grant execute on function public.ping() to anon, authenticated;
+
+-- ---------- Mise à jour du 2026-12 : livre de cuisine et page ----------
+-- (sans effet si les colonnes existent déjà)
+alter table public.recettes add column if not exists livre text;
+alter table public.recettes add column if not exists page int check (page > 0);

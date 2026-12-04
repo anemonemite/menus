@@ -47,7 +47,7 @@ function drawFiche(ctx,f){
   if(f.astuce){y+=10;ctx.font=`27px ${BODY_FONT}`;const al=wrap(ctx,'Astuce : '+f.astuce,IW-56);const bh=al.length*40+48;
     ctx.fillStyle='#fff6d8';ctx.beginPath();ctx.roundRect?ctx.roundRect(P,y,IW,bh,18):ctx.rect(P,y,IW,bh);ctx.fill();
     ctx.fillStyle=ink;let yy=y+24;for(const l of al){ctx.fillText(l,P+28,yy);yy+=40}y+=bh}
-  y+=50;ctx.fillStyle=mute;ctx.font=`22px ${BODY_FONT}`;ctx.fillText('Menus de la semaine',P,y);y+=22+P*0.8;
+  y+=50;ctx.fillStyle=mute;ctx.font=`22px ${BODY_FONT}`;ctx.fillText((f.livre?`${f.livre}${f.page?', p. '+f.page:''}  ·  `:'')+'Menus de la semaine',P,y);y+=22+P*0.8;
   return y;
 }
 

@@ -137,6 +137,7 @@
 <select id="bcuis" aria-label="Cuisine"><option value="">Toutes cuisines</option></select>
 <select id="btps" aria-label="Temps"><option value="">Tous temps</option><option value="30">30 min max</option><option value="45">45 min max</option><option value="60">Plus de 45 min</option></select>
 <select id="bstat" aria-label="Statut"><option value="">Tous statuts</option><option value="a_valider">À valider</option><option value="valide">Validées</option></select>
+<select id="bliv" aria-label="Livre de cuisine" hidden><option value="">Tous les livres</option></select>
 </div>
 <p class="status" id="bst" role="status"></p>
 <div id="blist" class="blist"></div>
@@ -237,6 +238,8 @@
 <ol id="esteps" class="esteps"></ol>
 <button class="btn ghost addl" type="button" id="eadds">+ Étape</button></div>
 <label class="f wide">Astuce<textarea name="astuce" rows="2"></textarea></label>
+<label class="f">Livre de cuisine <span class="hint" style="margin:0;font-weight:500">(facultatif)</span><input name="livre" maxlength="80" list="livres" autocomplete="off"><datalist id="livres"></datalist></label>
+<label class="f">Page<input name="page" type="number" inputmode="numeric" min="1" max="9999"></label>
 <label class="f">Groupe <span class="hint" style="margin:0;font-weight:500">(facultatif, ex. « Risotto »)</span><input name="groupe" maxlength="60"></label>
 <label class="f">Source<input name="source" maxlength="80"></label>
 <div class="wide row edact"><button class="btn lem" type="submit" id="esave">Enregistrer</button><button class="btn ghost" type="button" id="ecancel">Annuler</button><span class="status" id="est" role="status"></span></div>
