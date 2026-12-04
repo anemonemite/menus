@@ -29,13 +29,13 @@ let Q=[],passed=[],hist2=[];  // pile de cartes, recettes passées, historique p
 let uid=Date.now();
 let pingState=null;    // dernier résultat du ping : ok / pause / hors-ligne
 
-const defaultS=()=>({p:4,onlyOk:false,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],props:[],fiches:[],checked:{}});
+const defaultS=()=>({p:4,onlyOk:false,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],livres:[],props:[],fiches:[],checked:{}});
 const KEY=()=>'menus-semaine:'+U.id;       // une sauvegarde par compte
 const HKEY=()=>'menus-historique:'+U.id;
 function loadS(){
   S=defaultS();
   try{const o=JSON.parse(localStorage.getItem(KEY())||'null');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
-  for(const k of ['fd','cuisines','props','fiches'])if(!Array.isArray(S[k]))S[k]=defaultS()[k];
+  for(const k of ['fd','cuisines','livres','props','fiches'])if(!Array.isArray(S[k]))S[k]=defaultS()[k];
   if(!S.checked||typeof S.checked!=='object')S.checked={};
   S.p=Math.min(12,Math.max(1,Number(S.p)||4));
 }
@@ -99,6 +99,7 @@ function readF(){
   const t=document.querySelector('#ftime input:checked');S.tmax=t?+t.value:0;
   S.light=$('#onlyLight').checked;S.noBeef=$('#noBeef').checked;S.seasonal=$('#seasonal').checked;
   S.cuisines=$$('#cuis input:checked').map(i=>i.value);
+  S.livres=$$('#fliv input:checked').map(i=>i.value);
 }
 // S -> panneau
 function writeF(){
@@ -107,6 +108,14 @@ function writeF(){
   $$('#ftime input').forEach(i=>i.checked=+i.value===(S.tmax||0));
   $('#onlyLight').checked=!!S.light;$('#noBeef').checked=!!S.noBeef;$('#seasonal').checked=!!S.seasonal;
   $$('#cuis input').forEach(i=>i.checked=S.cuisines.includes(i.value));
+  livreChips();
+}
+// Puces « Livres de cuisine » du panneau Filtres : une par livre présent dans la base
+function livreChips(){
+  const livres=[...new Set(B.map(r=>r.livre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  if(B.length)S.livres=S.livres.filter(l=>livres.includes(l));   // oublie un livre qui n a plus de recette
+  $('#flivw').hidden=!livres.length;
+  $('#fliv').innerHTML=livres.map(l=>`<label class="chip"><input type="checkbox" value="${esc(l)}"${S.livres.includes(l)?' checked':''}>${esc(l)}</label>`).join('');
 }
 let fDirty=false;
 $('#cfg').addEventListener('change',()=>{readF();save();fDirty=true;$('#fsum').textContent=fsum()});
@@ -116,6 +125,7 @@ function fsum(){
   if(S.fd.length&&S.fd.length<3)parts.push(S.fd.map(k=>DL[k].toLowerCase()).join('/'));
   if(S.tmax)parts.push(`≤ ${S.tmax} min`);if(S.light)parts.push('léger');
   if(S.noBeef)parts.push('sans bœuf');if(S.seasonal)parts.push('de saison');if(cz)parts.push(`${cz} cuisine${cz>1?'s':''}`);
+  const nl=S.livres.length;if(nl)parts.push(nl===1?'📖 '+S.livres[0]:`${nl} livres`);
   return parts.join(' · ');
 }
 function openF(){fDirty=false;openSheet('#fsheet','#fclose')}
@@ -143,7 +153,7 @@ $('#reset').addEventListener('click',()=>{
 function basePool(){
   const fd=S.fd.length?S.fd:['facile','moyen','debr'],sea=saison();
   return B.filter(r=>fd.includes(r.difficulte)&&(!S.tmax||Number(r.temps_min)<=S.tmax)&&(!S.light||r.leger)&&(!S.onlyOk||r.statut==='valide')
-    &&(!S.noBeef||!r.boeuf)&&(!S.seasonal||(r.saisons||[]).includes(sea))&&(!S.cuisines.length||S.cuisines.includes(r.cuisine)));
+    &&(!S.noBeef||!r.boeuf)&&(!S.seasonal||(r.saisons||[]).includes(sea))&&(!S.cuisines.length||S.cuisines.includes(r.cuisine))&&(!S.livres.length||S.livres.includes(r.livre)));
 }
 // tire une recette au hasard, en évitant celles déjà présentes, les variantes d'un même plat (groupe) et les 15 dernières vues
 function pickFromBase(current){
@@ -350,6 +360,7 @@ $('#fiches').addEventListener('click',async e=>{
 let bOpen=null,bDel=null,bDelT=null;
 function fillSelect(sel,vals,lab){const cur=sel.value;sel.innerHTML=sel.options[0].outerHTML+vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab(v):v)}</option>`).join('');sel.value=vals.includes(cur)?cur:''}
 function renderBase(){
+  livreChips();
   fillSelect($('#bcat'),[...new Set(B.map(r=>r.categorie).filter(Boolean))].sort(),cap);
   fillSelect($('#bcuis'),[...new Set(B.map(r=>r.cuisine).filter(Boolean))].sort(),v=>CZ[v]||v);
   const livres=[...new Set(B.map(r=>r.livre).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
