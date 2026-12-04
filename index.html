@@ -99,7 +99,16 @@
 <div class="wrap">
 <div class="list" aria-labelledby="lt">
 <div class="head" style="margin-bottom:6px"><h2 id="lt">Liste de courses</h2><div class="row"><button class="btn bas" id="copyList" type="button">Copier la liste</button><span class="small" id="cpl" role="status"></span></div></div>
+<!-- liste commune : avec qui, et état de l'envoi -->
+<div class="lshare" id="lshare"></div>
 <p class="status st-build" role="status"></p>
+<!-- article ajouté à la main : le rayon est deviné pendant la frappe -->
+<form class="xadd" id="xadd" autocomplete="off">
+<input id="xnom" maxlength="60" placeholder="Ajouter un article : papier toilette, lessive…" aria-label="Article à ajouter" enterkeyhint="done">
+<select id="xray" aria-label="Rayon"></select>
+<button class="btn lem" type="submit">Ajouter</button>
+</form>
+<p class="small" id="xst" role="status" style="margin:6px 0 0;min-height:1.4em"></p>
 <div id="list"></div>
 </div>
 </div>
@@ -197,6 +206,8 @@
 <p class="small" style="margin:0 0 10px">Le projet Supabase gratuit se met en pause après 7 jours sans activité. Une tâche automatique la garde active ; ce bouton est une sécurité en plus.</p>
 <div class="row"><button class="btn bas" id="sping" type="button">Garder la base active</button></div>
 <p class="status" id="spst" role="status" style="margin:10px 0 0"></p></div>
+<div class="sblock" id="sliste"><h4>Liste de courses commune</h4><div id="slbody"></div>
+<p class="status" id="slst" role="status" style="margin:10px 0 0"></p></div>
 <div class="sblock"><h4>Mes recettes</h4>
 <p class="small" style="margin:0 0 10px">Exporter garde une copie de toutes tes recettes dans un fichier JSON. Importer ajoute celles d'un fichier (les recettes déjà présentes sont ignorées).</p>
 <div class="row"><button class="btn ghost" id="bimport" type="button">Importer (JSON)</button><button class="btn ghost" id="bexport" type="button">Exporter (JSON)</button></div>

@@ -4,7 +4,8 @@
 // l'état de la semaine (sélection, liste, fiches, filtres) reste sur le téléphone (localStorage).
 // =====================================================================
 import { initAuth, showAuth, hideAuth, signOut, cachedUser, forgetUser } from "./auth.js";
-import { RAYONS, UNITES, merged, fmtQ, listText, scaleQ } from "./courses.js";
+import { RAYONS, UNITES, merged, fmtQ, listText, scaleQ, devineRayon } from "./courses.js";
+import * as liste from "./liste.js";
 import { fichePng, saveFile, slugify } from "./fichier.js";
 import * as store from "./store.js";
 
@@ -29,17 +30,23 @@ let Q=[],passed=[],hist2=[];  // pile de cartes, recettes passées, historique p
 let uid=Date.now();
 let pingState=null;    // dernier résultat du ping : ok / pause / hors-ligne
 
-const defaultS=()=>({p:4,onlyOk:false,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],livres:[],props:[],fiches:[],checked:{}});
+const defaultS=()=>({p:4,onlyOk:false,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],livres:[],props:[],fiches:[],checked:{},extras:[]});
 const KEY=()=>'menus-semaine:'+U.id;       // une sauvegarde par compte
 const HKEY=()=>'menus-historique:'+U.id;
 function loadS(){
   S=defaultS();
   try{const o=JSON.parse(localStorage.getItem(KEY())||'null');if(o&&typeof o==='object')S=Object.assign(S,o)}catch(e){}
-  for(const k of ['fd','cuisines','livres','props','fiches'])if(!Array.isArray(S[k]))S[k]=defaultS()[k];
+  for(const k of ['fd','cuisines','livres','props','fiches','extras'])if(!Array.isArray(S[k]))S[k]=defaultS()[k];
   if(!S.checked||typeof S.checked!=='object')S.checked={};
   S.p=Math.min(12,Math.max(1,Number(S.p)||4));
 }
-const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}};
+// enregistre l'état sur le téléphone ; avec une liste commune, envoie aussi la semaine si elle a changé
+let lastSem='';
+const semSig=()=>JSON.stringify([S.props,S.fiches]);
+const save=()=>{
+  try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}
+  if(liste.liste()&&semSig()!==lastSem){lastSem=semSig();liste.envoyer({t:'semaine',semaine:{props:S.props,fiches:S.fiches}});renderShare()}
+};
 
 // Historique des titres proposés (variété : on évite les 15 derniers)
 const hist=()=>{try{return JSON.parse(localStorage.getItem(HKEY())||'[]')}catch(e){return[]}};
@@ -279,7 +286,7 @@ $('#restart').addEventListener('click',()=>{
   const b=$('#restart');
   if(!rsArm){b.textContent='Sûr ?';rsArm=setTimeout(()=>{rsArm=null;b.textContent='↺ Recommencer'},4000);return}
   clearTimeout(rsArm);rsArm=null;b.textContent='↺ Recommencer';
-  S.props=[];S.fiches=[];S.checked={};bmsg('');renderOut();show('propositions');restartDeck();
+  S.props=[];S.fiches=[];S.checked={};S.extras=[];liste.envoyer({t:'vider'});bmsg('');renderOut();show('propositions');restartDeck();
 });
 
 // =====================================================================
@@ -293,7 +300,8 @@ function ficheFromBase(baseId,id){
 }
 $('#build').addEventListener('click',()=>{
   if(!S.props.length)return;
-  S.fiches=S.props.map((r,k)=>ficheFromBase(r.baseId,'f'+k)).filter(Boolean);S.checked={};
+  S.fiches=S.props.map((r,k)=>ficheFromBase(r.baseId,'f'+k)).filter(Boolean);
+  if(!liste.liste())S.checked={};   // liste commune : on garde ce que l'autre a déjà coché
   bmsg(S.fiches.length===S.props.length?'':`${S.fiches.length} fiche(s) sur ${S.props.length} prêtes : une recette a peut-être été supprimée de ta base.`);
   save();renderOut();show('courses');
 });
@@ -313,17 +321,19 @@ function toggleCourses(baseId){
 function renderOut(){
   const items=merged(S.fiches);
   const shop=items.filter(i=>!i.placard),pl=items.filter(i=>i.placard);
-  const grp=RAYONS.map(r=>[r,shop.filter(i=>i.rayon===r).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'))]).filter(x=>x[1].length);
   const line=i=>{const k=i.nom+'|'+i.u;return `<label class="it" title="${esc([...i.src].join(', '))}"><input type="checkbox" data-k="${esc(k)}" ${S.checked[k]?'checked':''}><span>${esc(i.nom)}</span><em>${esc(i.disp||fmtQ(i.q,i.u))}</em></label>`};
-  const vide='<div class="empty" style="margin-top:12px">Garde des recettes dans « Choisir » puis appuie sur « Courses ».</div>';
-  $('#list').innerHTML=S.fiches.length?(grp.map(([r,l])=>`<div class="aisle">${esc(r)}</div>${l.map(line).join('')}`).join('')+
+  const xline=x=>{const k='x:'+x.id;return `<label class="it x"><input type="checkbox" data-k="${esc(k)}" ${S.checked[k]?'checked':''}><span>${esc(x.nom)}</span><button type="button" class="xdel" data-xdel="${esc(x.id)}" aria-label="Retirer ${esc(x.nom)}">✕</button></label>`};
+  const grpx=RAYONS.map(r=>[r,shop.filter(i=>i.rayon===r).sort((a,b)=>a.nom.localeCompare(b.nom,'fr')),S.extras.filter(x=>x.rayon===r)]).filter(x=>x[1].length||x[2].length);
+  const vide='<div class="empty" style="margin-top:12px">Garde des recettes dans « Choisir » puis appuie sur « Courses », ou ajoute un article ci-dessus.</div>';
+  $('#list').innerHTML=S.fiches.length||S.extras.length?(grpx.map(([r,l,x])=>`<div class="aisle">${esc(r)}</div>${l.map(line).join('')}${x.map(xline).join('')}`).join('')+
     (pl.length?`<div class="aisle">À vérifier dans le placard</div>${pl.map(line).join('')}`:'')+
-    `<p class="small" style="margin-top:12px">Quantités pour ${S.fiches[0].portions} personne${S.fiches[0].portions>1?'s':''}, additionnées entre recettes. Coche au fil des rayons.</p>`):vide;
-  $('#copyList').hidden=!S.fiches.length;
+    (S.fiches.length?`<p class="small" style="margin-top:12px">Quantités pour ${S.fiches[0].portions} personne${S.fiches[0].portions>1?'s':''}, additionnées entre recettes. Coche au fil des rayons.</p>`:'')):vide;
+  $('#copyList').hidden=!S.fiches.length&&!S.extras.length;
   $('#toc').innerHTML=S.fiches.map(f=>`<a href="#${esc(f.id)}" data-toc="${esc(f.id)}">${esc(f.titre)}</a>`).join('');
-  $('#b-cour').textContent=shop.length||'';$('#b-fich').textContent=S.fiches.length||'';
+  $('#b-cour').textContent=(shop.length+S.extras.length)||'';$('#b-fich').textContent=S.fiches.length||'';
   $('#fiches').innerHTML=S.fiches.length?S.fiches.map(f=>ficheHTML(f,f.id,'data-png')).join(''):'<div class="empty">Les fiches apparaîtront ici.</div>';
-  $('#restart').hidden=!S.props.length&&!S.fiches.length;
+  $('#restart').hidden=!S.props.length&&!S.fiches.length&&!S.extras.length;
+  renderShare();
 }
 // HTML d'une fiche (onglet Fiches, et « Voir » dans Ma base)
 function ficheHTML(f,id,pngAttr,inBase){
@@ -339,10 +349,30 @@ function ficheHTML(f,id,pngAttr,inBase){
 }
 $('#toc').addEventListener('click',e=>{const a=e.target.closest('[data-toc]');if(!a)return;e.preventDefault();
   const el=document.getElementById(a.dataset.toc);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
-$('#list').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){S.checked[k]=e.target.checked;save()}});
+$('#list').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;
+  if(e.target.checked)S.checked[k]=true;else delete S.checked[k];
+  save();liste.envoyer({t:'coche',k,v:e.target.checked});renderShare()});
+// ✕ d'un article ajouté à la main
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-xdel]');if(!b)return;e.preventDefault();
+  const id=b.dataset.xdel;S.extras=S.extras.filter(x=>x.id!==id);delete S.checked['x:'+id];
+  save();liste.envoyer({t:'extra-',id});renderOut()});
+
+// ---------- Ajouter un article à la main (papier toilette, lessive…) ----------
+// Le rayon est deviné pendant la frappe (dictionnaire de courses.js) ; on peut le changer avant d'ajouter.
+$('#xray').innerHTML=RAYONS.map(r=>`<option>${esc(r)}</option>`).join('');$('#xray').value='Autre';
+let xrayManuel=false;
+$('#xnom').addEventListener('input',()=>{if(!xrayManuel)$('#xray').value=devineRayon($('#xnom').value)});
+$('#xray').addEventListener('change',()=>{xrayManuel=true});
+$('#xadd').addEventListener('submit',e=>{
+  e.preventDefault();const nom=$('#xnom').value.trim().slice(0,60);if(!nom)return;
+  const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom,rayon:$('#xray').value};
+  S.extras.push(item);save();liste.envoyer({t:'extra+',item});renderOut();
+  $('#xnom').value='';$('#xray').value='Autre';xrayManuel=false;$('#xnom').focus();
+  $('#xst').textContent=`« ${nom} » ajouté au rayon ${item.rayon}.`;
+});
 $('#copyList').addEventListener('click',async()=>{
   const out=$('#cpl');
-  try{await navigator.clipboard.writeText(listText(S.fiches,S.fiches[0]?S.fiches[0].portions:S.p));out.textContent='Copié ✓'}
+  try{await navigator.clipboard.writeText(listText(S.fiches,S.fiches[0]?S.fiches[0].portions:S.p,S.extras));out.textContent='Copié ✓'}
   catch(e){out.textContent='Copie refusée par le navigateur.'}
   setTimeout(()=>out.textContent='',2500);
 });
@@ -592,8 +622,81 @@ function renderPing(){
   out.textContent=pingState==='pause'?PAUSE_MSG:pingState==='hors-ligne'?`Pas de réseau. Dernier contact : ${when}.`:`Dernier contact avec la base : ${when}.`;
   banner();
 }
-$('#sopen').addEventListener('click',()=>{$('#semail').textContent=U?U.email:'';renderPing();
-  const t=localStorage.getItem('menus-theme')||'auto';$$('#stheme input').forEach(i=>i.checked=i.value===t);openSheet('#ssheet','#sclose')});
+function openReglages(versListe){$('#semail').textContent=U?U.email:'';renderPing();renderShare();$('#slst').textContent='';
+  const t=localStorage.getItem('menus-theme')||'auto';$$('#stheme input').forEach(i=>i.checked=i.value===t);openSheet('#ssheet','#sclose');
+  if(versListe)$('#sliste').scrollIntoView({block:'start'})}
+$('#sopen').addEventListener('click',()=>openReglages(false));
+
+// =====================================================================
+// Liste de courses commune (voir liste.js et la fin de schema.sql)
+// =====================================================================
+// relit la liste commune sur le serveur (après un court délai, pour regrouper les notifications)
+let syncT=null;
+function syncListe(){clearTimeout(syncT);syncT=setTimeout(doSync,250)}
+async function doSync(){
+  if(!U)return;
+  await liste.flush();
+  let row;try{row=await liste.charger()}catch(e){renderShare();return}
+  if(row)appliquer(row);
+  renderShare();
+}
+// remplace la semaine locale par celle du serveur (plus les modifications locales pas encore envoyées)
+function appliquer(row){
+  const sem=row.semaine||{},before=semSig();
+  const st=liste.rejouer({props:Array.isArray(sem.props)?sem.props:[],fiches:Array.isArray(sem.fiches)?sem.fiches:[],
+    checked:{...(row.coches||{})},extras:Array.isArray(row.extras)?row.extras:[]});
+  S.props=st.props;S.fiches=st.fiches;S.checked=st.checked;S.extras=st.extras;
+  lastSem=semSig();try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}
+  renderOut();renderBase();
+  // recettes gardées changées par l'autre : on met à jour les cartes à swiper
+  if(lastSem!==before){Q=Q.filter(q=>!S.props.some(p=>p.baseId===q.baseId));fillQ()}
+}
+addEventListener('online',()=>{if(U)syncListe()});
+document.addEventListener('visibilitychange',()=>{if(U&&document.visibilityState==='visible')syncListe()});
+
+let quitArm=null,slKey='';
+function renderShare(){
+  const L=liste.liste(),n=liste.enAttente();
+  const avec=L&&L.membres.length?L.membres.map(esc).join(', '):'';
+  const etat=!L?'':n?(navigator.onLine?' · envoi…':` · ${n} modification${n>1?'s':''} en attente du réseau`):' · à jour ✓';
+  $('#lshare').innerHTML=L
+    ?`<span>👥 Liste commune ${avec?`avec <b>${avec}</b>`:`· en attente de l'autre personne (code <b>${esc(L.code)}</b>)`}<span class="small">${etat}</span></span><button type="button" class="lnk" data-share>Gérer</button>`
+    :`<button type="button" class="lnk" data-share>👥 Partager cette liste avec quelqu'un</button>`;
+  // le bloc des Réglages n'est redessiné que s'il change (sinon un code en cours de saisie serait effacé)
+  const key=JSON.stringify([L,!!quitArm]);if(key===slKey)return;slKey=key;
+  $('#slbody').innerHTML=L
+    ?`<p style="margin:0 0 8px">Code d'invitation : <b class="lcode">${esc(L.code)}</b></p>
+      <p class="small" style="margin:0 0 10px">${avec?`Partagée avec ${avec}.`:'Personne n\'a encore rejoint la liste : envoie le code.'} Chacun peut ajouter, cocher et retirer ; tout se met à jour chez l'autre.</p>
+      <div class="row"><button class="btn bas" type="button" data-l="code">Envoyer le code</button><button class="btn ghost" type="button" data-l="quit">${quitArm?'Sûr ? Appuie encore':'Quitter la liste commune'}</button></div>`
+    :`<p class="small" style="margin:0 0 10px">Partage ta liste de courses avec une personne qui a aussi un compte : chacun peut ajouter des recettes et des articles, cocher et retirer. Tout se met à jour en direct, et ça marche aussi hors ligne au supermarché.</p>
+      <div class="row"><button class="btn bas" type="button" data-l="new">Créer une liste commune</button></div>
+      <form class="row ljoin" data-l="join" style="margin-top:12px"><input name="code" maxlength="6" placeholder="Code reçu" aria-label="Code d'invitation" autocapitalize="characters" autocomplete="off" style="max-width:150px;text-transform:uppercase"><button class="btn ghost" type="submit">Rejoindre</button></form>
+      <p class="small" style="margin:6px 0 0">En rejoignant, ta liste actuelle est remplacée par la liste commune.</p>`;
+}
+$('#lshare').addEventListener('click',e=>{if(e.target.closest('[data-share]'))openReglages(true)});
+async function slAct(btn,fn){
+  if(btn)btn.disabled=true;$('#slst').textContent='Un instant…';
+  try{const row=await fn();if(row)appliquer(row);$('#slst').textContent=''}catch(err){$('#slst').textContent=liste.errText(err)}
+  if(btn)btn.disabled=false;renderShare();
+}
+$('#slbody').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-l]');if(!b)return;const L=liste.liste();
+  if(b.dataset.l==='new')slAct(b,()=>liste.creer({props:S.props,fiches:S.fiches,checked:S.checked,extras:S.extras}));
+  if(b.dataset.l==='code'&&L){
+    const text=`Rejoins ma liste de courses dans l'appli Menus (${location.origin+location.pathname}) : Réglages, puis « Liste de courses commune », code ${L.code}`;
+    try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);$('#slst').textContent='Message copié ✓'}}catch(err){}
+  }
+  if(b.dataset.l==='quit'){
+    if(!quitArm){quitArm=setTimeout(()=>{quitArm=null;renderShare()},4000);renderShare();return}
+    clearTimeout(quitArm);quitArm=null;
+    slAct(null,async()=>{await liste.quitter();$('#slst').textContent='';return null});
+  }
+});
+$('#slbody').addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target.closest('form[data-l=join]');if(!f)return;
+  const code=f.code.value.trim().toUpperCase();if(code.length<6){$('#slst').textContent='Le code a 6 caractères.';return}
+  slAct(f.querySelector('button'),()=>liste.rejoindre(code));
+});
 $('#sclose').addEventListener('click',()=>closeSheet('#ssheet'));
 $('#ssheet').addEventListener('click',e=>{if(e.target.id==='ssheet')closeSheet('#ssheet')});
 $('#sping').addEventListener('click',async()=>{
@@ -617,6 +720,7 @@ function renderAll(){writeF();stepper();renderOut();renderBase();render()}
 
 // lit la base sur le serveur (et réveille le projet Supabase au passage)
 async function refresh(){
+  syncListe();
   store.ping().then(r=>{pingState=r;renderPing()});
   try{
     B=await store.loadBase(U.id);baseLoaded=true;
@@ -629,14 +733,14 @@ async function refresh(){
 function start(user){
   if(U&&U.id===user.id){refresh();return}   // déjà ouvert pour ce compte
   U={id:user.id,email:user.email};
-  loadS();B=store.cachedBase(U.id)||[];baseLoaded=false;Q=[];passed=[];hist2=[];bOpen=null;
+  loadS();liste.init(U.id,syncListe);lastSem=semSig();B=store.cachedBase(U.id)||[];baseLoaded=false;Q=[];passed=[];hist2=[];bOpen=null;
   hideAuth();renderAll();banner();
   show((location.hash||'').slice(1)||'propositions',true);
   if(B.length)fillQ();
   refresh();
 }
 function signedOut(){
-  U=null;B=[];Q=[];passed=[];hist2=[];forgetUser();
+  U=null;B=[];Q=[];passed=[];hist2=[];forgetUser();liste.stop();
   $$('.sheetbg').forEach(s=>s.hidden=true);document.body.style.overflow='';
   showAuth('login');
 }

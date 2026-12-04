@@ -15,6 +15,7 @@ Petite web app (PWA) pour choisir ses recettes de la semaine en swipant, obtenir
 | `js/config.js` | Adresse et clé publique du projet Supabase (**à remplir**) |
 | `js/auth.js` | Connexion, création de compte, mot de passe oublié, déconnexion |
 | `js/store.js` | Lecture et écriture des recettes dans Supabase, copie locale, import, export, ping |
+| `js/liste.js` | Liste de courses commune : lecture, file d'attente hors ligne, mises à jour en direct |
 | `js/courses.js` | Fusion des ingrédients pour la liste de courses (`merged`, `canon`, tables `PW`, `ALIAS`, `VOL`) |
 | `js/fichier.js` | Image PNG d'une fiche (`drawFiche`) et enregistrement / partage iOS |
 | `js/app.js` | Logique de l'appli : cartes à swiper, filtres, courses, fiches, Ma base, formulaire, réglages |
@@ -111,7 +112,23 @@ Si le projet est quand même en pause, l'appli affiche : « La base est en pause
 
 Après une modification des fichiers, change `VERSION` dans `sw.js` (par exemple `menus-v2`) : l'iPhone récupère la nouvelle version à l'ouverture suivante (parfois il faut fermer et rouvrir l'appli deux fois).
 
+## Liste de courses commune
+
+Deux comptes (ou plus) peuvent partager la même liste : recettes gardées, fiches, articles ajoutés à la main et cases cochées.
+
+1. L'un ouvre **Réglages** > **Liste de courses commune** > **Créer une liste commune**. Sa liste actuelle devient la liste commune et un code de 6 caractères s'affiche ; **Envoyer le code** le partage par message.
+2. L'autre ouvre le même bloc, tape le code et appuie sur **Rejoindre**. Sa liste locale est remplacée par la liste commune.
+3. Ensuite, tout ce que l'un fait apparaît chez l'autre en direct. Hors ligne, les modifications attendent sur le téléphone et partent au retour du réseau (le bandeau de l'onglet Courses l'indique).
+
+**Quitter la liste commune** garde une copie de la liste sur le téléphone. Une liste dont tout le monde est parti est supprimée. Un compte ne peut être que dans une liste commune à la fois.
+
+Les tables `listes` et `liste_membres` et leurs fonctions sont à la fin de `supabase/schema.sql`. La liste n'est visible que par ses membres (RLS).
+
+## Articles ajoutés à la main
+
+Dans l'onglet **Courses**, le champ **Ajouter un article** accepte tout ce qui n'est pas dans une recette (papier toilette, lessive…). Le rayon est deviné pendant la frappe à partir d'un dictionnaire de mots-clés (`DEVINE` dans `js/courses.js`, à enrichir librement) ; on peut le changer avant d'appuyer sur **Ajouter**. **↺ Recommencer** vide aussi ces articles.
+
 ## Plus tard (idées)
 
-- Synchroniser la semaine entre plusieurs appareils : la table `etat` est déjà créée dans `schema.sql`.
+- Synchroniser les filtres et le nombre de personnes entre plusieurs appareils : la table `etat` est déjà créée dans `schema.sql`.
 - Propositions de recettes par Claude : une Supabase Edge Function qui appelle l'API Claude, la clé restant dans les secrets Supabase et jamais dans le site.

@@ -100,3 +100,125 @@ alter table public.recettes add column if not exists page int check (page > 0);
 alter table public.recettes drop constraint if exists recettes_categorie_check;
 alter table public.recettes add constraint recettes_categorie_check
   check (categorie in ('plat','salade','soupe','quiche','bowl','brunch','dessert'));
+
+-- =====================================================================
+-- Mise à jour du 2026-12 : liste de courses commune entre comptes
+-- Une liste commune a un code d'invitation (6 caractères). Chaque compte appartient
+-- au plus à une liste commune. Tout membre peut lire et modifier la liste ;
+-- les autres comptes ne la voient pas.
+-- =====================================================================
+create table if not exists public.listes (
+  id          uuid primary key default gen_random_uuid(),
+  code        text not null unique,                    -- code d'invitation, ex. « K7MPQ2 »
+  semaine     jsonb not null default '{}',             -- {props, fiches} : recettes gardées et leurs fiches
+  coches      jsonb not null default '{}',             -- articles cochés : {"oignon|pièce": true, "x:abc": true}
+  extras      jsonb not null default '[]',             -- articles ajoutés à la main : [{id, nom, rayon}]
+  updated_at  timestamptz not null default now()
+);
+create table if not exists public.liste_membres (
+  liste_id  uuid not null references public.listes(id) on delete cascade,
+  user_id   uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  email     text,                                      -- pour afficher « partagée avec … »
+  primary key (liste_id, user_id)
+);
+create index if not exists liste_membres_user_idx on public.liste_membres(user_id);
+
+drop trigger if exists listes_touch on public.listes;
+create trigger listes_touch before update on public.listes
+  for each row execute function public.touch_updated_at();
+
+-- « suis-je membre de cette liste ? » (security definer : évite une boucle dans les règles RLS)
+create or replace function public.est_membre(p_liste uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists(select 1 from public.liste_membres where liste_id = p_liste and user_id = auth.uid())
+$$;
+
+alter table public.listes enable row level security;
+alter table public.liste_membres enable row level security;
+drop policy if exists "listes_membres_lisent" on public.listes;
+drop policy if exists "listes_membres_modifient" on public.listes;
+drop policy if exists "membres_lisent" on public.liste_membres;
+drop policy if exists "membres_quittent" on public.liste_membres;
+create policy "listes_membres_lisent" on public.listes for select to authenticated using (public.est_membre(id));
+create policy "listes_membres_modifient" on public.listes for update to authenticated
+  using (public.est_membre(id)) with check (public.est_membre(id));
+create policy "membres_lisent" on public.liste_membres for select to authenticated using (public.est_membre(liste_id));
+create policy "membres_quittent" on public.liste_membres for delete to authenticated using (user_id = auth.uid());
+-- création et ajout de membres : uniquement par les fonctions ci-dessous
+revoke all on public.listes, public.liste_membres from anon;
+
+-- quitte la liste commune actuelle (et supprime les listes devenues vides)
+create or replace function public.quitter_liste() returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then raise exception 'non connecté'; end if;
+  delete from public.liste_membres where user_id = auth.uid();
+  delete from public.listes l where not exists (select 1 from public.liste_membres m where m.liste_id = l.id);
+end $$;
+
+-- crée une liste commune à partir de la liste actuelle ; renvoie {id, code}
+create or replace function public.creer_liste(p_semaine jsonb, p_coches jsonb, p_extras jsonb) returns json
+language plpgsql security definer set search_path = public as $$
+declare v_code text; v_id uuid; abc constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+begin
+  if auth.uid() is null then raise exception 'non connecté'; end if;
+  perform public.quitter_liste();
+  loop  -- code de 6 caractères sans 0/O ni 1/I/L, pour éviter les confusions
+    v_code := '';
+    for i in 1..6 loop v_code := v_code || substr(abc, 1 + floor(random() * length(abc))::int, 1); end loop;
+    exit when not exists (select 1 from public.listes where code = v_code);
+  end loop;
+  insert into public.listes(code, semaine, coches, extras)
+    values (v_code, coalesce(p_semaine, '{}'), coalesce(p_coches, '{}'), coalesce(p_extras, '[]'))
+    returning id into v_id;
+  insert into public.liste_membres(liste_id, user_id, email) values (v_id, auth.uid(), auth.jwt() ->> 'email');
+  return json_build_object('id', v_id, 'code', v_code);
+end $$;
+
+-- rejoint la liste commune qui a ce code ; renvoie son id
+create or replace function public.rejoindre_liste(p_code text) returns uuid
+language plpgsql security definer set search_path = public as $$
+declare v_id uuid;
+begin
+  if auth.uid() is null then raise exception 'non connecté'; end if;
+  select id into v_id from public.listes where code = upper(trim(p_code));
+  if v_id is null then raise exception 'code inconnu'; end if;
+  if not public.est_membre(v_id) then
+    perform public.quitter_liste();
+    insert into public.liste_membres(liste_id, user_id, email) values (v_id, auth.uid(), auth.jwt() ->> 'email');
+  end if;
+  return v_id;
+end $$;
+
+-- petites modifications atomiques (deux personnes peuvent cocher en même temps au supermarché)
+create or replace function public.liste_cocher(p_liste uuid, p_cle text, p_val boolean) returns void
+language sql security invoker set search_path = public as $$
+  update public.listes set coches = case when p_val then coches || jsonb_build_object(p_cle, true) else coches - p_cle end
+  where id = p_liste
+$$;
+create or replace function public.liste_extra_ajout(p_liste uuid, p_item jsonb) returns void
+language sql security invoker set search_path = public as $$
+  update public.listes set extras = coalesce((select jsonb_agg(e) from jsonb_array_elements(extras) e
+    where e ->> 'id' <> p_item ->> 'id'), '[]'::jsonb) || jsonb_build_array(p_item)
+  where id = p_liste
+$$;
+create or replace function public.liste_extra_retrait(p_liste uuid, p_id text) returns void
+language sql security invoker set search_path = public as $$
+  update public.listes set extras = coalesce((select jsonb_agg(e) from jsonb_array_elements(extras) e
+    where e ->> 'id' <> p_id), '[]'::jsonb), coches = coches - ('x:' || p_id)
+  where id = p_liste
+$$;
+
+revoke all on function public.est_membre(uuid), public.quitter_liste(), public.creer_liste(jsonb, jsonb, jsonb),
+  public.rejoindre_liste(text), public.liste_cocher(uuid, text, boolean), public.liste_extra_ajout(uuid, jsonb),
+  public.liste_extra_retrait(uuid, text) from public, anon;
+grant execute on function public.est_membre(uuid), public.quitter_liste(), public.creer_liste(jsonb, jsonb, jsonb),
+  public.rejoindre_liste(text), public.liste_cocher(uuid, text, boolean), public.liste_extra_ajout(uuid, jsonb),
+  public.liste_extra_retrait(uuid, text) to authenticated;
+
+-- mises à jour en direct (Realtime) : l'autre téléphone est prévenu de chaque modification
+do $$ begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and tablename = 'listes') then
+    alter publication supabase_realtime add table public.listes;
+  end if;
+end $$;

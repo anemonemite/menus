@@ -122,6 +122,21 @@ textarea{resize:vertical;line-height:1.4}
 .it input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--bas);flex:none}
 .it span{flex:1}.it em{font-style:normal;white-space:nowrap;font-weight:600}
 .it:has(input:checked) span,.it:has(input:checked) em{text-decoration:line-through;color:var(--mute)}
+/* article ajouté à la main : ✕ pour le retirer */
+.xdel{flex:none;width:44px;height:44px;margin:-6px -10px -6px 0;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;border-radius:10px}
+.xdel:hover{color:var(--tom)}
+/* formulaire « Ajouter un article » */
+.xadd{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:10px}
+.xadd input,.xadd select{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.xadd select{width:auto;max-width:170px}
+.xadd .btn{min-height:44px;padding:8px 16px}
+@media(max-width:560px){.xadd{grid-template-columns:minmax(0,1fr) auto}.xadd input{grid-column:1/-1}.xadd select{max-width:none;width:100%}}
+/* bandeau « liste commune » */
+.lshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;font-size:14px;margin:4px 0 2px}
+.lshare .small{margin-left:2px}
+.lnk{font:inherit;font-size:14px;font-weight:600;background:none;border:0;padding:10px 0;min-height:44px;color:var(--tom);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lcode{font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:.12em;color:var(--tom)}
+.ljoin input{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 
 /* ---------- 3. Fiches ---------- */
 .fiche{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:20px;scroll-margin-top:calc(var(--sat) + 60px)}
@@ -189,7 +204,7 @@ textarea{resize:vertical;line-height:1.4}
 .bacts button[aria-pressed=true]{background:var(--bas);border-color:var(--bas);color:light-dark(#fff,#0d1f15)}
 .bacts button.danger{color:var(--tom);margin-left:auto}
 /* lignes de statut vides : ne prennent pas de place */
-#bexst:empty,#bst:empty{min-height:0;margin:0}
+#bexst:empty,#bst:empty,.list .st-build:empty{min-height:0;margin:0}
 .seed,.confirm{background:light-dark(#fff6d8,#2b2512);border-radius:14px;padding:16px;margin-bottom:16px}
 .confirm .row{margin-top:10px}
 
