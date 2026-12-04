@@ -4,7 +4,7 @@ Petite web app (PWA) pour choisir ses recettes de la semaine en swipant, obtenir
 
 - **Front** : HTML, CSS et JavaScript sans framework, hébergé sur GitHub Pages.
 - **Backend** : Supabase (base Postgres et comptes), offre gratuite.
-- **Hors ligne** : un service worker garde l'appli en cache. La sélection, la liste de courses, les cases cochées et les fiches sont enregistrées sur le téléphone : elles restent consultables au supermarché sans réseau. Les modifications de la base (ajout, validation, suppression) demandent du réseau.
+- **Hors ligne** : un service worker garde l'appli en cache. La sélection, la liste de courses, les cases cochées et les fiches sont enregistrées sur le téléphone : elles restent consultables au supermarché sans réseau. Les modifications de la base (ajout, modification, suppression) demandent du réseau.
 
 ## Fichiers
 
@@ -85,9 +85,9 @@ Ensuite la tâche tourne seule tous les 3 jours. Si elle échoue (projet en paus
 
 1. Ouvre <https://anemonemite.github.io/menus/>, appuie sur **Créer un compte**, indique ton e-mail et un mot de passe (8 caractères minimum).
 2. Clique sur le lien reçu par e-mail (regarde dans les spams), puis connecte-toi.
-3. Roue dentée (Réglages), bloc **Sauvegarde des recettes**, bouton **Importer (JSON)**, choisis ton fichier `recettes-AAAA-MM-JJ.json`. L'appli affiche ce qu'elle va faire (« 61 nouvelles, 0 déjà présentes ») : confirme avec **Importer**. Tes recettes gardent leur statut « validée ».
+3. Roue dentée (Réglages), bloc **Sauvegarde des recettes**, bouton **Importer (JSON)**, choisis ton fichier `recettes-AAAA-MM-JJ.json`. L'appli affiche ce qu'elle va faire (« 61 nouvelles, 0 déjà présentes ») : confirme avec **Importer**.
 
-Pour un ami : il crée son compte de la même façon. Sa base est vide, l'appli lui propose **Charger les recettes de départ** : il reçoit une copie des recettes de `data/recettes-depart.json`, au statut « à valider ». Ce qu'il modifie ou supprime ne touche pas tes recettes.
+Pour un ami : il crée son compte de la même façon. Sa base est vide, l'appli lui propose **Charger les recettes de départ** : il reçoit une copie des recettes de `data/recettes-depart.json`. Ce qu'il modifie ou supprime ne touche pas tes recettes.
 
 ### 6. Installer l'appli sur l'iPhone
 

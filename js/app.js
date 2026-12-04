@@ -30,7 +30,7 @@ let Q=[],passed=[],hist2=[];  // pile de cartes, recettes passées, historique p
 let uid=Date.now();
 let pingState=null;    // dernier résultat du ping : ok / pause / hors-ligne
 
-const defaultS=()=>({p:4,onlyOk:false,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],livres:[],props:[],fiches:[],checked:{},extras:[]});
+const defaultS=()=>({p:4,fd:['facile','moyen','debr'],tmax:0,light:false,noBeef:false,seasonal:false,cuisines:[],livres:[],props:[],fiches:[],checked:{},extras:[]});
 const KEY=()=>'menus-semaine:'+U.id;       // une sauvegarde par compte
 const HKEY=()=>'menus-historique:'+U.id;
 function loadS(){
@@ -101,7 +101,6 @@ function stepper(){
 $$('.stepper [data-d]').forEach(b=>b.addEventListener('click',()=>{S.p=Math.min(12,Math.max(1,S.p+(+b.dataset.d)));stepper();save();render()}));
 // lit le panneau -> S
 function readF(){
-  S.onlyOk=$('#onlyOk').checked;
   S.fd=$$('#fdiff input:checked').map(i=>i.value);
   const t=document.querySelector('#ftime input:checked');S.tmax=t?+t.value:0;
   S.light=$('#onlyLight').checked;S.noBeef=$('#noBeef').checked;S.seasonal=$('#seasonal').checked;
@@ -110,7 +109,6 @@ function readF(){
 }
 // S -> panneau
 function writeF(){
-  $('#onlyOk').checked=!!S.onlyOk;
   $$('#fdiff input').forEach(i=>i.checked=S.fd.includes(i.value));
   $$('#ftime input').forEach(i=>i.checked=+i.value===(S.tmax||0));
   $('#onlyLight').checked=!!S.light;$('#noBeef').checked=!!S.noBeef;$('#seasonal').checked=!!S.seasonal;
@@ -128,7 +126,7 @@ let fDirty=false;
 $('#cfg').addEventListener('change',()=>{readF();save();fDirty=true;$('#fsum').textContent=fsum()});
 // résumé en une ligne sous le bouton « Filtres »
 function fsum(){
-  const cz=S.cuisines.length,parts=[`${S.p} pers.`];if(S.onlyOk)parts.push('validées');
+  const cz=S.cuisines.length,parts=[`${S.p} pers.`];
   if(S.fd.length&&S.fd.length<3)parts.push(S.fd.map(k=>DL[k].toLowerCase()).join('/'));
   if(S.tmax)parts.push(`≤ ${S.tmax} min`);if(S.light)parts.push('léger');
   if(S.noBeef)parts.push('sans bœuf');if(S.seasonal)parts.push('de saison');if(cz)parts.push(`${cz} cuisine${cz>1?'s':''}`);
@@ -160,7 +158,7 @@ $('#reset').addEventListener('click',()=>{
 function basePool(){
   const fd=S.fd.length?S.fd:['facile','moyen','debr'],sea=saison();
   // les desserts ne sont jamais proposés en cartes à swiper (on les ajoute aux courses depuis Ma base)
-  return B.filter(r=>r.categorie!=='dessert'&&fd.includes(r.difficulte)&&(!S.tmax||Number(r.temps_min)<=S.tmax)&&(!S.light||r.leger)&&(!S.onlyOk||r.statut==='valide')
+  return B.filter(r=>r.categorie!=='dessert'&&fd.includes(r.difficulte)&&(!S.tmax||Number(r.temps_min)<=S.tmax)&&(!S.light||r.leger)
     &&(!S.noBeef||!r.boeuf)&&(!S.seasonal||(r.saisons||[]).includes(sea))&&(!S.cuisines.length||S.cuisines.includes(r.cuisine))&&(!S.livres.length||S.livres.includes(r.livre)));
 }
 // tire une recette au hasard, en évitant celles déjà présentes, les variantes d'un même plat (groupe) et les 15 dernières vues
@@ -403,17 +401,16 @@ $('#fiches').addEventListener('click',async e=>{
 // =====================================================================
 let bOpen=null,bDel=null,bDelT=null;
 // filtres de Ma base : une valeur par famille ('' = pas de filtre)
-const BF={st:'',tp:'',liv:'',cat:'',cu:''};
+const BF={liv:'',tp:'',cat:'',cu:''};
 const CATICO={plat:'🍲',salade:'🥗',soupe:'🥣',quiche:'🥧',bowl:'🥙',brunch:'🍳',dessert:'🍰'};
 const CATPL={plat:'Plats',salade:'Salades',soupe:'Soupes',quiche:'Quiches',bowl:'Bowls',brunch:'Brunchs',dessert:'Desserts'};
 const TPL={'30':'≤ 30 min','45':'≤ 45 min','60':'+ de 45 min'};
-// rangée de puces : statut, temps, livres, catégories, cuisines
+// rangée de puces : livres, temps, catégories, cuisines
 function renderPills(){
   const uniq=k=>[...new Set(B.map(r=>r[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
-  // ordre des puces : livres, temps, catégories, cuisines, puis statut à la fin
-  const fam={liv:uniq('livre'),tp:['30','45','60'],cat:uniq('categorie'),cu:uniq('cuisine'),st:['a_valider','valide']};
+  const fam={liv:uniq('livre'),tp:['30','45','60'],cat:uniq('categorie'),cu:uniq('cuisine')};
   for(const k in BF)if(BF[k]&&!fam[k].includes(BF[k]))BF[k]='';   // valeur disparue de la base : on l'oublie
-  const lab={st:v=>v==='valide'?'✓ Validées':'● À valider',tp:v=>TPL[v],liv:v=>'📖 '+v,cat:v=>(CATICO[v]||'')+' '+cap(v),cu:v=>CZ[v]||v};
+  const lab={tp:v=>TPL[v],liv:v=>'📖 '+v,cat:v=>(CATICO[v]||'')+' '+cap(v),cu:v=>CZ[v]||v};
   const box=$('#bpills'),x=box.scrollLeft;
   box.innerHTML=Object.keys(fam).filter(k=>fam[k].length).map(k=>`<span class="bgrp">${fam[k].map(v=>
     `<button type="button" class="pill" data-f="${k}" data-v="${esc(v)}" aria-pressed="${BF[k]===v}">${esc(lab[k](v))}</button>`).join('')}</span>`).join('');
@@ -423,17 +420,15 @@ $('#bpills').addEventListener('click',e=>{const p=e.target.closest('.pill');if(!
   const k=p.dataset.f;BF[k]=BF[k]===p.dataset.v?'':p.dataset.v;renderBase()});
 function renderBase(){
   livreChips();renderPills();
-  const q=norm($('#bq').value),{st,tp,liv,cat,cu}=BF;
-  const list=B.filter(r=>(!cat||r.categorie===cat)&&(!cu||r.cuisine===cu)&&(!st||r.statut===st)&&
+  const q=norm($('#bq').value),{tp,liv,cat,cu}=BF;
+  const list=B.filter(r=>(!cat||r.categorie===cat)&&(!cu||r.cuisine===cu)&&
     (!tp||(tp==='60'?Number(r.temps_min)>45:Number(r.temps_min)<=Number(tp)))&&
     (!liv||r.livre===liv)&&
     (!q||norm(r.titre+' '+(r.livre||'')+' '+(r.ingredients||[]).map(g=>g.nom).join(' ')).includes(q)))
     .sort((a,b)=>(a.groupe||'').localeCompare(b.groupe||'','fr')||a.titre.localeCompare(b.titre,'fr'));
-  const nv=B.filter(r=>r.statut==='valide').length;
   $('#bcount').textContent=!B.length?(baseLoaded?'La base est vide.':'Chargement…'):
-    `${B.length} recette${B.length>1?'s':''} · ${nv} validée${nv>1?'s':''} · ${B.length-nv} à valider${list.length!==B.length?` · ${list.length} affichée${list.length>1?'s':''}`:''}`;
+    `${B.length} recette${B.length>1?'s':''}${list.length!==B.length?` · ${list.length} affichée${list.length>1?'s':''}`:''}`;
   // barre de progression de la validation
-  $('#bprog').hidden=!B.length;$('#bprog i').style.width=B.length?(100*nv/B.length)+'%':'0';
   // (pas de compteur sur l'onglet « Mes recettes » : le nombre est sous le titre, et l'onglet doit tenir sur un petit iPhone)
   $('#bseed').hidden=!(baseLoaded&&!B.length);
   // une section par catégorie, dans l'ordre de store.CATEGORIES (les catégories inconnues à la fin)
@@ -444,7 +439,7 @@ function renderBase(){
     ${rs.map(rowHTML).join('')}</section>`}).join(''):(B.length?'<div class="empty">Aucune recette ne correspond à ces filtres.</div>':'');
 }
 // une ligne de recette (et sa fiche si elle est ouverte)
-function rowHTML(r){const ok=r.statut==='valide',open=bOpen===r.id,inc=S.props.some(p=>p.baseId===r.id);
+function rowHTML(r){const open=bOpen===r.id,inc=S.props.some(p=>p.baseId===r.id);
     const meta=[`${esc(r.temps_min)} min`,esc(DL[r.difficulte]||r.difficulte),esc(CZ[r.cuisine]||r.cuisine)].join(' · ');
     const tags=(r.livre?`<span class="tag l">📖 ${esc(livreTxt(r))}</span>`:'')+(r.leger?'<span class="tag v">Léger</span>':'')+
       (r.vegetarien?'<span class="tag v">Végétarien</span>':'')+(r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:'');
@@ -453,14 +448,13 @@ function rowHTML(r){const ok=r.statut==='valide',open=bOpen===r.id,inc=S.props.s
     <div class="bhead">
     <button type="button" class="bline" data-b="see" aria-expanded="${open}">
       ${r.photo?`<img class="bph" src="${esc(r.photo)}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">`:''}
-      <span class="bmain"><span class="btit">${esc(r.titre)}</span><span class="bmeta"><span class="bdot ${ok?'ok':'wait'}" aria-hidden="true">${ok?'✓':''}</span><span class="sr">${ok?'Validée. ':'À valider. '}</span>${meta}</span>${tags?`<span class="btags">${tags}</span>`:''}</span>
+      <span class="bmain"><span class="btit">${esc(r.titre)}</span><span class="bmeta">${meta}</span>${tags?`<span class="btags">${tags}</span>`:''}</span>
     </button>
     <button type="button" class="bcart" data-b="cart" aria-pressed="${inc}" aria-label="${inc?'Retirer des courses':'Ajouter aux courses'} : ${esc(r.titre)}">${inc?'✓':'＋'}<span aria-hidden="true">🛒</span></button>
     </div>
     ${open?`${ficheHTML(r,r.id,'data-bpng',true)}
     <div class="bacts">
       <button type="button" data-b="cart" aria-pressed="${inc}">${inc?'✓ Dans les courses':'🛒 Ajouter aux courses'}</button>
-      <button type="button" data-b="ok" aria-pressed="${ok}">${ok?'✓ Validée':'Valider'}</button>
       <button type="button" data-b="edit">Modifier</button>
       <button type="button" data-b="photo">📷 ${r.photo?'Changer la photo':'Ajouter une photo'}</button>
       ${r.photo?'<button type="button" data-b="nophoto">Retirer la photo</button>':''}
@@ -483,7 +477,6 @@ $('#blist').addEventListener('click',async e=>{
   if(act==='photo'){pickPhoto(id);return}
   if(act==='edit'){openEditor(r);return}
   try{
-    if(act==='ok'){b.disabled=true;await store.setStatut(U.id,B,id,r.statut==='valide'?'a_valider':'valide')}
     if(act==='nophoto'){b.disabled=true;await store.removePhoto(U.id,B,id)}
     if(act==='del'){
       if(bDel!==id){bDel=id;clearTimeout(bDelT);bDelT=setTimeout(()=>{bDel=null;renderBase()},4000);renderBase();return}
@@ -540,7 +533,7 @@ document.addEventListener('click',async e=>{
   b.disabled=true;const old=b.textContent;b.textContent='Chargement…';
   try{
     const r=await store.importRecettes(U.id,B,await store.recettesDepart(),'a_valider');
-    $('#bexst').textContent=`${r.importees} recettes de départ ajoutées, à valider.`;
+    $('#bexst').textContent=`${r.importees} recettes de départ ajoutées.`;
     baseLoaded=true;baseChanged();restartDeck();
   }catch(err){b.disabled=false;b.textContent=old;$('#bexst').textContent=store.errText(err);$('#st2').textContent=store.errText(err)}
 });
