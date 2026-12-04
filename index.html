@@ -133,6 +133,8 @@
 <button class="btn bas" id="badd" type="button">+ Ajouter une recette</button>
 </div></div>
 <p class="status" id="bexst" role="status"></p>
+<!-- recettes envoyées par d'autres comptes (remplie par renderRecus) -->
+<div class="binbox" id="binbox" hidden></div>
 <div class="confirm" id="bconfirm" hidden></div>
 <div class="seed" id="bseed" hidden>
 <p style="margin:0 0 10px"><b>Ta base est vide.</b> Tu peux partir des recettes livrées avec l'appli : tu pourras ensuite les modifier ou les supprimer.</p>
@@ -194,6 +196,19 @@
 <div class="wide row"><button class="btn lem" id="go" type="submit">Appliquer</button><button class="btn ghost" id="reset" type="button">Tout réinitialiser</button></div>
 </form>
 </div></div>
+
+<!-- ===================== Envoyer une recette à un autre compte ===================== -->
+<div class="sheetbg" id="nsheet" hidden role="dialog" aria-modal="true" aria-labelledby="ntitle">
+<div class="sheet plain">
+<div class="shead"><h2 id="ntitle" style="font-size:26px">Envoyer une recette</h2><button class="sx dark" id="nclose" type="button" aria-label="Fermer">✕</button></div>
+<form id="nform" autocomplete="off" novalidate>
+<p id="nwhat" style="margin:0 0 14px"></p>
+<label class="f">Adresse e-mail du compte qui la recevra<input id="nemail" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+<div id="nsugg" class="nsugg"></div>
+<label class="chip" id="nlivw" hidden style="margin-top:12px"><input type="checkbox" id="nliv"><span id="nlivt"></span></label>
+<div class="row" style="margin-top:16px"><button class="btn bas" type="submit" id="nsend">Envoyer</button><button class="btn ghost" type="button" id="ncancel">Annuler</button></div>
+<p class="status" id="nst" role="status" style="margin-top:10px"></p>
+</form></div></div>
 
 <!-- ===================== Réglages ===================== -->
 <div class="sheetbg" id="ssheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle">

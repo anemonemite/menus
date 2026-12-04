@@ -245,3 +245,42 @@ create policy "photos_modif_perso" on storage.objects for update to authenticate
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
 create policy "photos_suppr_perso" on storage.objects for delete to authenticated
   using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- =====================================================================
+-- Mise à jour du 2026-12 : envoi de recettes entre comptes
+-- Une ligne = une recette envoyée à une adresse e-mail. Le destinataire la voit dans
+-- « Mes recettes », l'ajoute (ou l'ignore), puis la ligne est supprimée.
+-- L'expéditeur ne peut pas savoir si l'adresse a un compte. Les envois de plus de
+-- 30 jours sont effacés automatiquement.
+-- =====================================================================
+create table if not exists public.envois (
+  id          uuid primary key default gen_random_uuid(),
+  de_user     uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  de_email    text not null default lower(auth.jwt() ->> 'email'),
+  a_email     text not null check (a_email = lower(a_email) and position('@' in a_email) > 1),
+  recette     jsonb not null check (pg_column_size(recette) < 200000),
+  created_at  timestamptz not null default now()
+);
+create index if not exists envois_a_email_idx on public.envois(a_email);
+
+alter table public.envois enable row level security;
+drop policy if exists "envois_envoyer" on public.envois;
+drop policy if exists "envois_voir" on public.envois;
+drop policy if exists "envois_supprimer" on public.envois;
+-- on n'envoie qu'en son propre nom, et pas à soi-même
+create policy "envois_envoyer" on public.envois for insert to authenticated
+  with check (de_user = auth.uid() and de_email = lower(auth.jwt() ->> 'email') and a_email <> de_email);
+-- seuls l'expéditeur et le destinataire voient (et peuvent supprimer) un envoi
+create policy "envois_voir" on public.envois for select to authenticated
+  using (a_email = lower(auth.jwt() ->> 'email') or de_user = auth.uid());
+create policy "envois_supprimer" on public.envois for delete to authenticated
+  using (a_email = lower(auth.jwt() ->> 'email') or de_user = auth.uid());
+revoke all on public.envois from anon;
+
+-- ménage : à chaque nouvel envoi, on efface ceux de plus de 30 jours
+create or replace function public.purger_envois() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin delete from public.envois where created_at < now() - interval '30 days'; return null; end $$;
+drop trigger if exists envois_purge on public.envois;
+create trigger envois_purge after insert on public.envois
+  for each statement execute function public.purger_envois();

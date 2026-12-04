@@ -3,12 +3,12 @@
 // mise à jour en arrière-plan » : l'appli démarre tout de suite, et une nouvelle version mise en ligne
 // s'affiche à l'ouverture suivante. Après une grosse modification, changer VERSION force le renouvellement du cache.
 // (La sélection, la liste de courses et les fiches sont gardées à part, dans le localStorage du téléphone.)
-const VERSION = "menus-v12";
+const VERSION = "menus-v13";
 // photos des recettes : cache à part, gardé d'une version à l'autre (chaque photo a une adresse unique)
 const PHOTOS = "menus-photos";
 const FILES = [
   "./", "manifest.webmanifest", "css/style.css",
-  "js/app.js", "js/auth.js", "js/config.js", "js/courses.js", "js/fichier.js", "js/liste.js", "js/store.js", "js/vendor/supabase.js",
+  "js/app.js", "js/auth.js", "js/config.js", "js/courses.js", "js/envois.js", "js/fichier.js", "js/liste.js", "js/store.js", "js/vendor/supabase.js",
   "data/recettes-depart.json",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"
 ];

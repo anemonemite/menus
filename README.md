@@ -132,6 +132,17 @@ Dans l'onglet **Courses**, le champ **Ajouter un article** accepte tout ce qui n
 
 Dans l'onglet **★ Mes recettes**, ouvre une recette puis **📷 Ajouter une photo**, ou passe par le formulaire (**Modifier**, champ **Photo**). Sur iPhone, on peut prendre la photo ou la choisir dans la galerie. Le téléphone la recadre en carré et la réduit à 320 px (environ 20 Ko) avant l'envoi. Elle est rangée dans le Stockage Supabase (dossier `photos`), et la base ne garde que son adresse. 200 photos font environ 4 Mo, très loin du 1 Go gratuit. Une photo déjà vue reste dans le cache du téléphone et s'affiche hors ligne.
 
+## Envoyer des recettes à un autre compte
+
+Dans **★ Mes recettes**, ouvre une recette puis **📤 Envoyer** et indique l'adresse e-mail du compte qui la recevra. Les membres de ta liste commune et tes derniers destinataires sont proposés. Si la recette vient d'un livre, une case permet d'envoyer d'un coup toutes les recettes de ce livre.
+
+Chez l'autre, un encadré « 📥 recettes reçues » apparaît en haut de Mes recettes (et un point citron sur l'onglet) :
+- **Ajouter** copie la recette dans sa base, photo comprise (la photo est recopiée dans son dossier) ;
+- si une recette avec le même identifiant ou le même titre existe déjà, elle est marquée « Déjà dans tes recettes » et le choix est **Remplacer** ou **Ignorer** : jamais de doublon ;
+- **Tout ajouter** n'ajoute que les nouvelles.
+
+L'expéditeur ne sait pas si l'adresse a un compte. Un envoi n'est visible que par l'expéditeur et le destinataire, et il est effacé au bout de 30 jours s'il n'a pas été traité (table `envois`, à la fin de `supabase/schema.sql`).
+
 ## Plus tard (idées)
 
 - Synchroniser les filtres et le nombre de personnes entre plusieurs appareils : la table `etat` est déjà créée dans `schema.sql`.

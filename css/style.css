@@ -255,3 +255,19 @@ textarea{resize:vertical;line-height:1.4}
 .ephoto .btn{min-height:44px;padding:8px 14px;font-size:14px}
 .eph{width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:26px;background:var(--soft);box-shadow:0 0 0 1px var(--line);flex:none}
 .eph img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- envoi de recettes entre comptes ---------- */
+.nsugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.binbox{background:light-dark(#fff6d8,#2b2512);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.ihead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:6px}
+.ihead .btn{min-height:44px;padding:8px 14px;font-size:14px}
+.irow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))}
+.imain{flex:1;display:flex;flex-direction:column;gap:2px}
+.imain b{font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:17px;line-height:1.2}
+.idup{color:var(--tom);font-weight:600}
+.iacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.iacts button{font:inherit;font-size:14px;font-weight:600;border-radius:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.iacts button.ok{background:var(--bas);border-color:var(--bas);color:light-dark(#fff,#0d1f15)}
+@media(max-width:480px){.irow{flex-wrap:wrap}.iacts{width:100%;justify-content:flex-start}}
+/* point citron sur l'onglet « Mes recettes » quand des recettes ont été reçues */
+a[data-tab].dot::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lem);margin-left:6px;vertical-align:middle}

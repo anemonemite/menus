@@ -6,6 +6,7 @@
 import { initAuth, showAuth, hideAuth, signOut, cachedUser, forgetUser } from "./auth.js";
 import { RAYONS, UNITES, merged, fmtQ, listText, scaleQ, devineRayon } from "./courses.js";
 import * as liste from "./liste.js";
+import * as envois from "./envois.js";
 import { fichePng, saveFile, slugify, photoCarree } from "./fichier.js";
 import * as store from "./store.js";
 
@@ -88,6 +89,7 @@ addEventListener('keydown',e=>{
   if(!$('#ov').hidden){closeOv();return}
   if(!$('#esheet').hidden){closeSheet('#esheet');return}
   if(!$('#ssheet').hidden){closeSheet('#ssheet');return}
+  if(!$('#nsheet').hidden){closeSheet('#nsheet');return}
   closeF();
 });
 
@@ -419,7 +421,7 @@ function renderPills(){
 $('#bpills').addEventListener('click',e=>{const p=e.target.closest('.pill');if(!p)return;
   const k=p.dataset.f;BF[k]=BF[k]===p.dataset.v?'':p.dataset.v;renderBase()});
 function renderBase(){
-  livreChips();renderPills();
+  livreChips();renderPills();renderRecus();
   const q=norm($('#bq').value),{tp,liv,cat,cu}=BF;
   const list=B.filter(r=>(!cat||r.categorie===cat)&&(!cu||r.cuisine===cu)&&
     (!tp||(tp==='60'?Number(r.temps_min)>45:Number(r.temps_min)<=Number(tp)))&&
@@ -456,6 +458,7 @@ function rowHTML(r){const open=bOpen===r.id,inc=S.props.some(p=>p.baseId===r.id)
     <div class="bacts">
       <button type="button" data-b="cart" aria-pressed="${inc}">${inc?'✓ Dans les courses':'🛒 Ajouter aux courses'}</button>
       <button type="button" data-b="edit">Modifier</button>
+      <button type="button" data-b="send">📤 Envoyer</button>
       <button type="button" data-b="photo">📷 ${r.photo?'Changer la photo':'Ajouter une photo'}</button>
       ${r.photo?'<button type="button" data-b="nophoto">Retirer la photo</button>':''}
       <button type="button" data-b="del" class="danger">${bDel===r.id?'Confirmer la suppression ?':'Supprimer'}</button></div>`:''}
@@ -475,6 +478,7 @@ $('#blist').addEventListener('click',async e=>{
   if(act==='see'){bOpen=bOpen===id?null:id;renderBase();return}
   if(act==='cart'){toggleCourses(id);return}
   if(act==='photo'){pickPhoto(id);return}
+  if(act==='send'){openSend(r);return}
   if(act==='edit'){openEditor(r);return}
   try{
     if(act==='nophoto'){b.disabled=true;await store.removePhoto(U.id,B,id)}
@@ -485,6 +489,76 @@ $('#blist').addEventListener('click',async e=>{
     st.textContent='';st.className='status';baseChanged();
   }catch(err){b.disabled=false;st.textContent=store.errText(err);st.className='status err'}
 });
+
+// ---------- Envoyer une recette à un autre compte ----------
+let nRec=null;
+function openSend(r){
+  nRec=r;$('#nwhat').innerHTML=`« <b>${esc(r.titre)}</b> »`;
+  // adresses proposées : les membres de la liste commune, puis les derniers destinataires
+  const L=liste.liste(),sugg=[...new Set([...(L?L.membres:[]),...envois.destinataires(U.id)])].filter(envois.emailOk);
+  $('#nsugg').innerHTML=sugg.map(e=>`<button type="button" class="pill" data-em="${esc(e)}">${esc(e)}</button>`).join('');
+  const nb=r.livre?B.filter(x=>x.livre===r.livre).length:0;
+  $('#nlivw').hidden=nb<2;$('#nliv').checked=false;
+  $('#nlivt').textContent=`Envoyer aussi les ${nb-1} autre${nb>2?'s':''} recette${nb>2?'s':''} de « ${r.livre} »`;
+  $('#nemail').value=sugg.length===1?sugg[0]:'';
+  $('#nst').textContent='';$('#nst').className='status';$('#nsend').disabled=false;$('#ncancel').textContent='Annuler';
+  openSheet('#nsheet','#nemail');
+}
+$('#nsugg').addEventListener('click',e=>{const b=e.target.closest('[data-em]');if(b)$('#nemail').value=b.dataset.em});
+$('#nclose').addEventListener('click',()=>closeSheet('#nsheet'));
+$('#ncancel').addEventListener('click',()=>closeSheet('#nsheet'));
+$('#nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet')closeSheet('#nsheet')});
+$('#nform').addEventListener('submit',async e=>{
+  e.preventDefault();if(!nRec)return;const st=$('#nst');
+  const em=$('#nemail').value.trim().toLowerCase();
+  if(!envois.emailOk(em)){st.textContent='Indique une adresse e-mail valide.';st.className='status err';return}
+  if(em===String(U.email||'').toLowerCase()){st.textContent="C'est ton adresse : indique celle de l'autre compte.";st.className='status err';return}
+  const list=$('#nliv').checked&&nRec.livre?B.filter(x=>x.livre===nRec.livre):[nRec];
+  $('#nsend').disabled=true;st.className='status';st.textContent='Envoi…';
+  try{
+    await envois.envoyer(U.id,list,em);
+    const n=list.length;
+    st.textContent=`${n>1?n+' recettes envoyées':'Recette envoyée'} ✓ Si ce compte existe, il ${n>1?'les':'la'} verra dans « Mes recettes » à sa prochaine ouverture.`;
+    $('#ncancel').textContent='Fermer';
+  }catch(err){st.textContent=store.errText(err);st.className='status err';$('#nsend').disabled=false}
+});
+
+// ---------- Recettes reçues d'autres comptes ----------
+let recusL=[];
+async function chargerRecus(){
+  if(!U)return;
+  try{const d=await envois.recus(U.email);if(d)recusL=d}catch(e){/* hors ligne, ou table pas encore créée */}
+  renderRecus();
+}
+function renderRecus(){
+  const box=$('#binbox'),n=recusL.length;
+  box.hidden=!n;$('[data-tab=base]').classList.toggle('dot',n>0);
+  if(!n){box.innerHTML='';return}
+  const froms=[...new Set(recusL.map(x=>x.de_email))],nNew=recusL.filter(x=>!envois.doublon(B,x.recette)).length;
+  box.innerHTML=`<div class="ihead"><div><b>📥 ${n} recette${n>1?'s':''} reçue${n>1?'s':''}</b><span class="small"> de ${froms.map(esc).join(', ')}</span></div>
+    ${n>1&&nNew?`<button class="btn bas" type="button" data-i="all">Tout ajouter${nNew<n?` (${nNew} nouvelle${nNew>1?'s':''})`:''}</button>`:''}</div>`+
+    recusL.map(x=>{const r=x.recette||{},d=envois.doublon(B,r);
+      const info=[r.temps_min?r.temps_min+' min':'',r.livre?'📖 '+r.livre+(r.page?', p. '+r.page:''):''].filter(Boolean).join(' · ');
+      return `<div class="irow" data-iid="${esc(x.id)}">
+      ${r.photo?`<img class="bph" src="${esc(r.photo)}" alt="" loading="lazy" crossorigin="anonymous">`:''}
+      <div class="imain"><b>${esc(r.titre)}</b><span class="small">${esc(info)}${d?`${info?' · ':''}<span class="idup">Déjà dans tes recettes</span>`:''}</span></div>
+      <div class="iacts">${d?'<button type="button" data-i="add">Remplacer</button>':'<button type="button" class="ok" data-i="add">Ajouter</button>'}<button type="button" data-i="skip">Ignorer</button></div></div>`}).join('');
+}
+$('#binbox').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;const act=b.dataset.i,row=b.closest('[data-iid]');
+  // « Tout ajouter » : seulement les nouvelles (les doublons attendent un choix Remplacer / Ignorer)
+  const todo=act==='all'?recusL.filter(x=>!envois.doublon(B,x.recette)):recusL.filter(x=>row&&x.id===row.dataset.iid);
+  $$('#binbox button').forEach(x=>x.disabled=true);const st=$('#bst');st.className='status';st.textContent='Un instant…';
+  let ok=0,err=null;
+  for(const x of todo){
+    try{if(act==='skip')await envois.supprimer(x.id);else{await envois.accepter(U.id,B,x);ok++}recusL=recusL.filter(y=>y.id!==x.id)}
+    catch(er){err=er;break}
+  }
+  st.textContent=err?store.errText(err):ok?`${ok} recette${ok>1?'s':''} ajoutée${ok>1?'s':''} ✓`:'';if(err)st.className='status err';
+  if(ok){baseLoaded=true;baseChanged();if(!Q.length)fillQ()}
+  renderRecus();
+});
+document.addEventListener('visibilitychange',()=>{if(U&&document.visibilityState==='visible')chargerRecus()});
 
 // ---------- Exporter (JSON) ----------
 $('#bexport').addEventListener('click',async()=>{
@@ -752,7 +826,7 @@ function renderAll(){writeF();stepper();renderOut();renderBase();render()}
 
 // lit la base sur le serveur (et réveille le projet Supabase au passage)
 async function refresh(){
-  syncListe();
+  syncListe();chargerRecus();
   store.ping().then(r=>{pingState=r;renderPing()});
   try{
     B=await store.loadBase(U.id);baseLoaded=true;
@@ -772,7 +846,7 @@ function start(user){
   refresh();
 }
 function signedOut(){
-  U=null;B=[];Q=[];passed=[];hist2=[];forgetUser();liste.stop();
+  U=null;B=[];Q=[];passed=[];hist2=[];forgetUser();liste.stop();recusL=[];renderRecus();
   $$('.sheetbg').forEach(s=>s.hidden=true);document.body.style.overflow='';
   showAuth('login');
 }
