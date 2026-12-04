@@ -84,7 +84,9 @@ textarea{resize:vertical;line-height:1.4}
 .deck{position:relative;height:clamp(320px,calc(100vh - 380px),480px);height:clamp(320px,calc(100svh - 380px),480px);margin:4px 0 16px;touch-action:pan-y}
 .card{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;will-change:transform}
 .card.under{transform:scale(.95) translateY(14px);opacity:.75}
-.card.front{cursor:grab;touch-action:pan-y}.card.front:active{cursor:grabbing}
+.card.front{cursor:grab;touch-action:pan-y}
+/* aussi sur tout le contenu de la carte (la zone de texte défile : sans cela, Safari y capte le geste horizontal) */
+.card.front *{touch-action:pan-y}.card.front:active{cursor:grabbing}
 .card.anim{transition:transform .32s ease,opacity .32s ease}
 .cband{background:var(--tom);color:#fff;padding:18px 20px 16px;display:flex;gap:12px;align-items:flex-start}
 .cband h3{font-size:clamp(22px,5.4vw,27px);color:#fff}
