@@ -131,6 +131,7 @@
 </div>
 <div class="row bbtns">
 <button class="btn bas" id="badd" type="button">+ Ajouter une recette</button>
+<button class="btn ghost" id="bsel" type="button" aria-pressed="false">Sélectionner</button>
 </div></div>
 <p class="status" id="bexst" role="status"></p>
 <!-- recettes envoyées par d'autres comptes (remplie par renderRecus) -->
@@ -149,6 +150,12 @@
 <p class="status" id="bst" role="status"></p>
 <div id="blist" class="blist"></div>
 </div>
+<!-- barre de sélection multiple (fixée en bas de l'écran, visible seulement en mode sélection) -->
+<div class="bselbar" id="bselbar" hidden role="toolbar" aria-label="Recettes sélectionnées">
+<div class="bselin">
+<span class="bselc"><b id="bseln" aria-live="polite">0 sélectionnée</b><button type="button" class="lnk" id="bselall">Tout sélectionner</button></span>
+<span class="bselbt"><button class="btn lem" type="button" id="bselcart">🛒 Aux courses</button><button class="btn bas" type="button" id="bselsend">📤 Envoyer</button></span>
+</div></div>
 </section>
 </main>
 </div>
@@ -205,7 +212,6 @@
 <p id="nwhat" style="margin:0 0 14px"></p>
 <label class="f">Adresse e-mail du compte qui la recevra<input id="nemail" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
 <div id="nsugg" class="nsugg"></div>
-<label class="chip" id="nlivw" hidden style="margin-top:12px"><input type="checkbox" id="nliv"><span id="nlivt"></span></label>
 <div class="row" style="margin-top:16px"><button class="btn bas" type="submit" id="nsend">Envoyer</button><button class="btn ghost" type="button" id="ncancel">Annuler</button></div>
 <p class="status" id="nst" role="status" style="margin-top:10px"></p>
 </form></div></div>

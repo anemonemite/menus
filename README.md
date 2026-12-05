@@ -134,7 +134,9 @@ Dans l'onglet **★ Mes recettes**, ouvre une recette puis **📷 Ajouter une ph
 
 ## Envoyer des recettes à un autre compte
 
-Dans **★ Mes recettes**, ouvre une recette puis **📤 Envoyer** et indique l'adresse e-mail du compte qui la recevra. Les membres de ta liste commune et tes derniers destinataires sont proposés. Si la recette vient d'un livre, une case permet d'envoyer d'un coup toutes les recettes de ce livre.
+Dans **★ Mes recettes**, ouvre une recette puis **📤 Envoyer** et indique l'adresse e-mail du compte qui la recevra. Les membres de ta liste commune et tes derniers destinataires sont proposés. 
+
+Pour en envoyer plusieurs d'un coup, appuie sur **Sélectionner** (ou fais un appui long sur une recette), coche les recettes voulues, puis **📤 Envoyer** dans la barre du bas. Les cochées le restent quand on change de filtre ou de recherche. **Tout sélectionner** coche les recettes affichées : avec le filtre 📖 d'un livre, ça envoie tout le livre. La même barre permet aussi de mettre toutes les recettes cochées **🛒 Aux courses**.
 
 Chez l'autre, un encadré « 📥 recettes reçues » apparaît en haut de Mes recettes (et un point citron sur l'onglet) :
 - **Ajouter** copie la recette dans sa base, photo comprise (la photo est recopiée dans son dossier) ;

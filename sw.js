@@ -3,7 +3,7 @@
 // mise à jour en arrière-plan » : l'appli démarre tout de suite, et une nouvelle version mise en ligne
 // s'affiche à l'ouverture suivante. Après une grosse modification, changer VERSION force le renouvellement du cache.
 // (La sélection, la liste de courses et les fiches sont gardées à part, dans le localStorage du téléphone.)
-const VERSION = "menus-v13";
+const VERSION = "menus-v14";
 // photos des recettes : cache à part, gardé d'une version à l'autre (chaque photo a une adresse unique)
 const PHOTOS = "menus-photos";
 const FILES = [

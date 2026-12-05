@@ -152,7 +152,8 @@ textarea{resize:vertical;line-height:1.4}
 
 /* ---------- ★ Ma base ---------- */
 .bbtns .btn{min-height:44px;padding:8px 14px;font-size:14px}
-@media(max-width:600px){.bbtns{width:100%}.bbtns .btn{flex:1 1 40%}.bbtns #badd{flex-basis:100%}}
+@media(max-width:600px){.bbtns{width:100%}.bbtns .btn{flex:1 1 40%}.bbtns #badd{flex:1 1 auto}.bbtns #bsel{flex:none}}
+#bsel[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 .bhd{flex:1 1 260px}
 /* recherche + rangée de puces qui défile à l'horizontale */
 .bfil{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
@@ -181,6 +182,21 @@ textarea{resize:vertical;line-height:1.4}
 .bline:focus-visible{outline:3px solid var(--lem);outline-offset:-3px;border-radius:16px}
 @media(hover:hover){.bline:hover{background:var(--soft)}}
 .bmain{flex:1;display:flex;flex-direction:column;gap:2px}
+/* ---------- sélection multiple ---------- */
+/* appui long sur une ligne : pas de menu iOS ni de sélection de texte */
+.bline{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.bchk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;font-weight:800;color:transparent;background:var(--card)}
+.brow.sel{border-color:var(--tom);box-shadow:inset 0 0 0 1px var(--tom)}
+.brow.sel .bchk{background:var(--tom);border-color:var(--tom);color:#fff}
+.blist.picking .bline{padding-right:14px}
+.blist.picking{padding-bottom:calc(120px + var(--sab))}
+.bselbar{position:fixed;left:0;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px light-dark(rgba(60,30,20,.10),rgba(0,0,0,.4));padding:10px var(--pad) calc(10px + var(--sab))}
+.bselin{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.bselc{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bselc .lnk{padding:6px 0;min-height:36px}
+.bselbt{display:flex;gap:8px}
+.bselbt .btn{min-height:44px;padding:8px 14px;font-size:14px}
+@media(max-width:600px){.bselin{flex-direction:column;align-items:stretch}.bselc{justify-content:space-between}.bselbt .btn{flex:1}}
 .btit{font-family:"Young Serif",Georgia,serif;font-size:18px;line-height:1.2;color:var(--ink)}
 .bmeta{font-size:13px;color:var(--mute)}
 .btags{margin-top:2px}

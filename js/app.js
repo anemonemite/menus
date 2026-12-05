@@ -56,8 +56,11 @@ function saison(){return ['hiver','hiver','printemps','printemps','printemps','e
 
 // ---------- onglets ----------
 const PANELS=['propositions','courses','fiches','base'];
+// sélection multiple : null hors mode sélection, sinon l'ensemble des id cochés ; bShown = recettes affichées
+let sel=null,bShown=[];
 function show(name,noHash){
   if(!PANELS.includes(name))name='propositions';
+  if(name!=='base'&&sel)quitSel();
   $$('.panel').forEach(p=>p.hidden=p.dataset.panel!==name);
   $$('[data-tab]').forEach(a=>a.dataset.tab===name?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!noHash&&location.hash!=='#'+name){try{history.replaceState(null,'','#'+name)}catch(e){location.hash=name}}
@@ -90,6 +93,7 @@ addEventListener('keydown',e=>{
   if(!$('#esheet').hidden){closeSheet('#esheet');return}
   if(!$('#ssheet').hidden){closeSheet('#ssheet');return}
   if(!$('#nsheet').hidden){closeSheet('#nsheet');return}
+  if(sel){quitSel();return}
   closeF();
 });
 
@@ -313,9 +317,19 @@ function toggleCourses(baseId){
     const gone=new Set(S.props.filter(p=>p.baseId===baseId).map(p=>p.id));
     S.props=S.props.filter(p=>!gone.has(p.id));hist2=hist2.filter(h=>!gone.has(h.r.id));
   }else S.props.push({id:'r'+(uid++),baseId,titre:r.titre,temps_min:r.temps_min});
+  coursesChanged([baseId]);
+}
+// sélection multiple : ajoute aux courses les recettes qui n'y sont pas encore ; renvoie le nombre ajouté
+function addCourses(ids){
+  const add=ids.map(id=>B.find(x=>x.id===id)).filter(r=>r&&!S.props.some(p=>p.baseId===r.id));
+  add.forEach(r=>S.props.push({id:'r'+(uid++),baseId:r.id,titre:r.titre,temps_min:r.temps_min}));
+  if(add.length)coursesChanged(add.map(r=>r.id));
+  return add.length;
+}
+function coursesChanged(ids){
   // une fiche par recette gardée : on réutilise celles déjà prêtes, on crée les autres
   S.fiches=S.props.map(p=>S.fiches.find(f=>f.baseId===p.baseId&&f.portions===S.p)||ficheFromBase(p.baseId,'f'+(uid++))).filter(Boolean);
-  Q=Q.filter(q=>q.baseId!==baseId);   // pas de carte à swiper pour une recette déjà gardée
+  Q=Q.filter(q=>!ids.includes(q.baseId));   // pas de carte à swiper pour une recette déjà gardée
   bmsg('');renderOut();renderBase();fillQ();
 }
 function renderOut(){
@@ -433,7 +447,11 @@ function renderBase(){
   // barre de progression de la validation
   // (pas de compteur sur l'onglet « Mes recettes » : le nombre est sous le titre, et l'onglet doit tenir sur un petit iPhone)
   $('#bseed').hidden=!(baseLoaded&&!B.length);
+  $('#bsel').hidden=!B.length&&!sel;
   // une section par catégorie, dans l'ordre de store.CATEGORIES (les catégories inconnues à la fin)
+  bShown=list;
+  if(sel)for(const id of sel)if(!B.find(r=>r.id===id))sel.delete(id);   // recette supprimée entre-temps
+  $('#blist').classList.toggle('picking',!!sel);renderSelBar();
   const ord=c=>{const i=store.CATEGORIES.indexOf(c);return i<0?99:i};
   const secs=[...new Set(list.map(r=>r.categorie||''))].sort((a,b)=>ord(a)-ord(b)||a.localeCompare(b,'fr'));
   $('#blist').innerHTML=list.length?secs.map(c=>{const rs=list.filter(r=>(r.categorie||'')===c);
@@ -441,18 +459,19 @@ function renderBase(){
     ${rs.map(rowHTML).join('')}</section>`}).join(''):(B.length?'<div class="empty">Aucune recette ne correspond à ces filtres.</div>':'');
 }
 // une ligne de recette (et sa fiche si elle est ouverte)
-function rowHTML(r){const open=bOpen===r.id,inc=S.props.some(p=>p.baseId===r.id);
+function rowHTML(r){const inc=S.props.some(p=>p.baseId===r.id),picked=!!sel&&sel.has(r.id),open=!sel&&bOpen===r.id;
     const meta=[`${esc(r.temps_min)} min`,esc(DL[r.difficulte]||r.difficulte),esc(CZ[r.cuisine]||r.cuisine)].join(' · ');
     const tags=(r.livre?`<span class="tag l">📖 ${esc(livreTxt(r))}</span>`:'')+(r.leger?'<span class="tag v">Léger</span>':'')+
       (r.vegetarien?'<span class="tag v">Végétarien</span>':'')+(r.groupe?`<span class="tag">${esc(r.groupe)}</span>`:'');
     return `
-  <article class="brow${open?' open':''}${inc?' inc':''}" data-bid="${esc(r.id)}">
+  <article class="brow${open?' open':''}${inc?' inc':''}${picked?' sel':''}" data-bid="${esc(r.id)}">
     <div class="bhead">
-    <button type="button" class="bline" data-b="see" aria-expanded="${open}">
+    ${sel?`<button type="button" class="bline" data-b="pick" aria-pressed="${picked}"><span class="bchk" aria-hidden="true">✓</span>`
+    :`<button type="button" class="bline" data-b="see" aria-expanded="${open}">`}
       ${r.photo?`<img class="bph" src="${esc(r.photo)}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">`:''}
       <span class="bmain"><span class="btit">${esc(r.titre)}</span><span class="bmeta">${meta}</span>${tags?`<span class="btags">${tags}</span>`:''}</span>
     </button>
-    <button type="button" class="bcart" data-b="cart" aria-pressed="${inc}" aria-label="${inc?'Retirer des courses':'Ajouter aux courses'} : ${esc(r.titre)}">${inc?'✓':'＋'}<span aria-hidden="true">🛒</span></button>
+    ${sel?'':`<button type="button" class="bcart" data-b="cart" aria-pressed="${inc}" aria-label="${inc?'Retirer des courses':'Ajouter aux courses'} : ${esc(r.titre)}">${inc?'✓':'＋'}<span aria-hidden="true">🛒</span></button>`}
     </div>
     ${open?`${ficheHTML(r,r.id,'data-bpng',true)}
     <div class="bacts">
@@ -475,10 +494,12 @@ $('#blist').addEventListener('click',async e=>{
   if(pb){const r=B.find(x=>x.id===pb.dataset.bpng);if(!r)return;await pngFor(r,pb,document.querySelector(`#blist [data-out="${CSS.escape(r.id)}"]`));return}
   const b=e.target.closest('button[data-b]');if(!b)return;const id=b.closest('.brow').dataset.bid,r=B.find(x=>x.id===id);if(!r)return;
   const act=b.dataset.b,st=$('#bst');
+  if(lpFired){lpFired=false;return}   // clic qui suit un appui long : déjà traité
+  if(act==='pick'){sel.has(id)?sel.delete(id):sel.add(id);renderBase();return}
   if(act==='see'){bOpen=bOpen===id?null:id;renderBase();return}
   if(act==='cart'){toggleCourses(id);return}
   if(act==='photo'){pickPhoto(id);return}
-  if(act==='send'){openSend(r);return}
+  if(act==='send'){openSend([r]);return}
   if(act==='edit'){openEditor(r);return}
   try{
     if(act==='nophoto'){b.disabled=true;await store.removePhoto(U.id,B,id)}
@@ -490,16 +511,59 @@ $('#blist').addEventListener('click',async e=>{
   }catch(err){b.disabled=false;st.textContent=store.errText(err);st.className='status err'}
 });
 
-// ---------- Envoyer une recette à un autre compte ----------
-let nRec=null;
-function openSend(r){
-  nRec=r;$('#nwhat').innerHTML=`« <b>${esc(r.titre)}</b> »`;
+// ---------- Sélection multiple (Mes recettes) ----------
+function enterSel(id){
+  sel=new Set(id?[id]:[]);bOpen=null;bDel=null;
+  $('#bsel').textContent='Annuler';$('#bsel').setAttribute('aria-pressed','true');$('#bst').textContent='';
+  renderBase();
+}
+function quitSel(){
+  sel=null;$('#bsel').textContent='Sélectionner';$('#bsel').setAttribute('aria-pressed','false');
+  renderBase();
+}
+function renderSelBar(){
+  const bar=$('#bselbar');bar.hidden=!sel;if(!sel)return;
+  const n=sel.size,all=bShown.length>0&&bShown.every(r=>sel.has(r.id));
+  $('#bseln').textContent=n?`${n} sélectionnée${n>1?'s':''}`:'Touche les recettes à choisir';
+  $('#bselall').textContent=all?'Tout désélectionner':`Tout sélectionner${bShown.length!==B.length?` (${bShown.length})`:''}`;
+  $('#bselall').hidden=!bShown.length;
+  const todo=[...sel].filter(id=>!S.props.some(p=>p.baseId===id)).length;
+  $('#bselcart').disabled=!todo;$('#bselcart').textContent=n&&!todo?'✓ Déjà aux courses':'🛒 Aux courses';
+  $('#bselsend').disabled=!n;
+}
+$('#bsel').addEventListener('click',()=>sel?quitSel():enterSel());
+$('#bselall').addEventListener('click',()=>{
+  const all=bShown.every(r=>sel.has(r.id));
+  bShown.forEach(r=>all?sel.delete(r.id):sel.add(r.id));renderBase();
+});
+$('#bselcart').addEventListener('click',()=>{
+  const n=addCourses([...sel]),st=$('#bst');quitSel();
+  st.className='status';st.textContent=n?`${n} recette${n>1?'s':''} ajoutée${n>1?'s':''} aux courses ✓`:'';
+});
+$('#bselsend').addEventListener('click',()=>{
+  const list=B.filter(r=>sel.has(r.id));if(list.length)openSend(list);
+});
+// appui long sur une ligne : entre en mode sélection avec cette recette cochée
+let lpT=null,lpFired=false,lpXY=null;
+$('#blist').addEventListener('pointerdown',e=>{
+  const l=e.target.closest('.bline');lpFired=false;if(!l||sel||e.button>0)return;
+  lpXY=[e.clientX,e.clientY];clearTimeout(lpT);
+  lpT=setTimeout(()=>{lpT=null;lpFired=true;enterSel(l.closest('.brow').dataset.bid);if(navigator.vibrate)navigator.vibrate(15)},500);
+});
+$('#blist').addEventListener('pointermove',e=>{if(lpT&&lpXY&&Math.hypot(e.clientX-lpXY[0],e.clientY-lpXY[1])>10){clearTimeout(lpT);lpT=null}});
+['pointerup','pointercancel'].forEach(t=>$('#blist').addEventListener(t,()=>{clearTimeout(lpT);lpT=null}));
+$('#blist').addEventListener('contextmenu',e=>{if(e.target.closest('.bline'))e.preventDefault()});
+
+// ---------- Envoyer des recettes à un autre compte ----------
+let nList=null;
+function openSend(list){
+  nList=list;const n=list.length,max=6;
+  $('#ntitle').textContent=n>1?`Envoyer ${n} recettes`:'Envoyer une recette';
+  $('#nwhat').innerHTML=n===1?`« <b>${esc(list[0].titre)}</b> »`
+    :list.slice(0,max).map(r=>`« <b>${esc(r.titre)}</b> »`).join(', ')+(n>max?` et ${n-max} autre${n-max>1?'s':''}`:'');
   // adresses proposées : les membres de la liste commune, puis les derniers destinataires
   const L=liste.liste(),sugg=[...new Set([...(L?L.membres:[]),...envois.destinataires(U.id)])].filter(envois.emailOk);
   $('#nsugg').innerHTML=sugg.map(e=>`<button type="button" class="pill" data-em="${esc(e)}">${esc(e)}</button>`).join('');
-  const nb=r.livre?B.filter(x=>x.livre===r.livre).length:0;
-  $('#nlivw').hidden=nb<2;$('#nliv').checked=false;
-  $('#nlivt').textContent=`Envoyer aussi les ${nb-1} autre${nb>2?'s':''} recette${nb>2?'s':''} de « ${r.livre} »`;
   $('#nemail').value=sugg.length===1?sugg[0]:'';
   $('#nst').textContent='';$('#nst').className='status';$('#nsend').disabled=false;$('#ncancel').textContent='Annuler';
   openSheet('#nsheet','#nemail');
@@ -509,17 +573,18 @@ $('#nclose').addEventListener('click',()=>closeSheet('#nsheet'));
 $('#ncancel').addEventListener('click',()=>closeSheet('#nsheet'));
 $('#nsheet').addEventListener('click',e=>{if(e.target.id==='nsheet')closeSheet('#nsheet')});
 $('#nform').addEventListener('submit',async e=>{
-  e.preventDefault();if(!nRec)return;const st=$('#nst');
+  e.preventDefault();if(!nList)return;const st=$('#nst');
   const em=$('#nemail').value.trim().toLowerCase();
   if(!envois.emailOk(em)){st.textContent='Indique une adresse e-mail valide.';st.className='status err';return}
   if(em===String(U.email||'').toLowerCase()){st.textContent="C'est ton adresse : indique celle de l'autre compte.";st.className='status err';return}
-  const list=$('#nliv').checked&&nRec.livre?B.filter(x=>x.livre===nRec.livre):[nRec];
+  const list=nList;
   $('#nsend').disabled=true;st.className='status';st.textContent='Envoi…';
   try{
     await envois.envoyer(U.id,list,em);
     const n=list.length;
     st.textContent=`${n>1?n+' recettes envoyées':'Recette envoyée'} ✓ Si ce compte existe, il ${n>1?'les':'la'} verra dans « Mes recettes » à sa prochaine ouverture.`;
     $('#ncancel').textContent='Fermer';
+    if(sel)quitSel();
   }catch(err){st.textContent=store.errText(err);st.className='status err';$('#nsend').disabled=false}
 });
 
