@@ -276,6 +276,8 @@ $('#bUndo').addEventListener('click',()=>{
 });
 $('#kept').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const id=b.closest('.kp').dataset.id;
+  const p=S.props.find(x=>x.id===id);
+  if(p&&S.fiches.some(f=>f.baseId===p.baseId)){retirerRecette(p.baseId);Q=[];fillQ();return}
   S.props=S.props.filter(x=>x.id!==id);hist2=hist2.filter(h=>h.r.id!==id);Q=[];render();fillQ();
 });
 // flèches du clavier sur ordinateur
@@ -343,12 +345,46 @@ function renderOut(){
     (pl.length?`<div class="aisle">À vérifier dans le placard</div>${pl.map(line).join('')}`:'')+
     (S.fiches.length?`<p class="small" style="margin-top:12px">Quantités pour ${S.fiches[0].portions} personne${S.fiches[0].portions>1?'s':''}, additionnées entre recettes. Coche au fil des rayons.</p>`:'')):vide;
   $('#copyList').hidden=!S.fiches.length&&!S.extras.length;
+  $('#lrecs').hidden=!S.fiches.length;
+  $('#lrecs').innerHTML=S.fiches.length?'<span>Pour :</span>'+S.fiches.map(f=>{const a=unArm===f.baseId;
+    return `<span class="lrec${a?' arm':''}"><b>${esc(f.titre)}</b><button type="button" data-unfiche="${esc(f.baseId||'')}" aria-label="Retirer ${esc(f.titre)} de la liste">${a?'Retirer ?':'✕'}</button></span>`}).join(''):'';
   $('#toc').innerHTML=S.fiches.map(f=>`<a href="#${esc(f.id)}" data-toc="${esc(f.id)}">${esc(f.titre)}</a>`).join('');
   $('#b-cour').textContent=(shop.length+S.extras.length)||'';$('#b-fich').textContent=S.fiches.length||'';
   $('#fiches').innerHTML=S.fiches.length?S.fiches.map(f=>ficheHTML(f,f.id,'data-png')).join(''):'<div class="empty">Les fiches apparaîtront ici.</div>';
   $('#restart').hidden=!S.props.length&&!S.fiches.length&&!S.extras.length;
   renderShare();
 }
+// ---------- Retirer une recette de la liste ----------
+// Retire la recette des « Gardées », sa fiche, et ses ingrédients de la liste de courses : un ingrédient partagé
+// avec une autre recette reste, avec la quantité recalculée. Avec une liste commune, les autres membres
+// reçoivent la mise à jour (save() envoie la nouvelle semaine).
+function retirerRecette(baseId){
+  const f=S.fiches.find(x=>x.baseId===baseId),titre=f?f.titre:((S.props.find(p=>p.baseId===baseId)||{}).titre||'');
+  const avant=new Set(merged(S.fiches).map(i=>i.nom+'|'+i.u));
+  const gone=new Set(S.props.filter(p=>p.baseId===baseId).map(p=>p.id));
+  S.props=S.props.filter(p=>!gone.has(p.id));hist2=hist2.filter(h=>!gone.has(h.r.id));
+  S.fiches=S.fiches.filter(x=>x.baseId!==baseId);
+  // cases cochées des articles qui ont disparu de la liste : on les oublie (sinon ils reviendraient déjà cochés)
+  const apres=new Set(merged(S.fiches).map(i=>i.nom+'|'+i.u));
+  for(const k of avant)if(!apres.has(k)&&S.checked[k]){delete S.checked[k];liste.envoyer({t:'coche',k,v:false})}
+  save();renderOut();renderBase();render();
+  bmsg(titre?`« ${titre} » retirée : sa fiche et ses ingrédients ne sont plus dans la liste.`:'');
+}
+// double appui : 1er appui « Retirer ? », 2e appui (dans les 4 s) retire
+let unArm=null,unArmT=null;
+function unficheClick(e){
+  const b=e.target.closest('[data-unfiche]');if(!b)return false;e.preventDefault();
+  const id=b.dataset.unfiche;if(!id)return true;
+  if(unArm!==id){
+    unArm=id;clearTimeout(unArmT);unArmT=setTimeout(()=>{unArm=null;renderOut()},4000);
+    renderOut();
+    // l'onglet Fiches : le bouton de la fiche change de texte
+    const fb=document.querySelector(`#fiches [data-unfiche="${CSS.escape(id)}"]`);if(fb)fb.textContent='Confirmer : retirer ?';
+    return true;
+  }
+  clearTimeout(unArmT);unArm=null;retirerRecette(id);return true;
+}
+$('#lrecs').addEventListener('click',unficheClick);
 // HTML d'une fiche (onglet Fiches, et « Voir » dans Ma base)
 function ficheHTML(f,id,pngAttr,inBase){
   const body=`${inBase&&f.description?`<p style="margin:0 0 8px">${esc(f.description)}</p>`:''}
@@ -358,7 +394,7 @@ function ficheHTML(f,id,pngAttr,inBase){
       <div><h4>Étapes</h4><ol>${(f.etapes||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
     </div>
     ${f.astuce?`<div class="tip"><b>Astuce :</b> ${esc(f.astuce)}</div>`:''}
-    <div class="row" style="margin-top:14px"><button class="btn ghost" ${pngAttr}="${esc(id)}" type="button" style="min-height:44px;padding:8px 14px;font-size:14px">Télécharger en image (PNG)</button><span class="small" data-out="${esc(id)}"></span></div>`;
+    <div class="row" style="margin-top:14px"><button class="btn ghost" ${pngAttr}="${esc(id)}" type="button" style="min-height:44px;padding:8px 14px;font-size:14px">Télécharger en image (PNG)</button>${inBase?'':`<button class="btn ghost" data-unfiche="${esc(f.baseId||'')}" type="button" style="min-height:44px;padding:8px 14px;font-size:14px;color:var(--tom)">Retirer de la liste</button>`}<span class="small" data-out="${esc(id)}"></span></div>`;
   return inBase?`<div class="fiche">${body}</div>`:`<article class="fiche" id="${esc(id)}"><h3 style="font-size:26px">${esc(f.titre)}</h3>${body}</article>`;
 }
 $('#toc').addEventListener('click',e=>{const a=e.target.closest('[data-toc]');if(!a)return;e.preventDefault();
@@ -408,6 +444,7 @@ function showOv(blob,title){const o=$('#ov'),img=o.querySelector('img');img.src=
 function closeOv(){const o=$('#ov');o.hidden=true;URL.revokeObjectURL(o.querySelector('img').src)}
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('button'))closeOv()});
 $('#fiches').addEventListener('click',async e=>{
+  if(unficheClick(e))return;
   const b=e.target.closest('[data-png]');if(!b)return;const f=S.fiches.find(x=>x.id===b.dataset.png);if(!f)return;
   await pngFor(f,b,document.querySelector(`[data-out="${CSS.escape(f.id)}"]`));
 });
