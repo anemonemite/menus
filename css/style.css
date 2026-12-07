@@ -118,6 +118,10 @@ textarea{resize:vertical;line-height:1.4}
 /* ---------- 2. Courses ---------- */
 .list{background:var(--soft);border-radius:16px;padding:20px;max-width:760px}
 .aisle{margin:16px 0 6px;font-weight:700;font-size:13px;color:var(--bas);letter-spacing:.02em}
+/* « Vider les cochés » et « Réafficher » */
+.lclean{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:6px 0 4px}
+.lclean .btn{min-height:44px;padding:8px 14px;font-size:14px;color:var(--tom)}
+.lclean .lnk{min-height:44px}
 /* recettes de la liste de courses, avec ✕ pour retirer */
 .lrecs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}
 .lrecs>span{font-size:13px;color:var(--mute);margin-right:2px}

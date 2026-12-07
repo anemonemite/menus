@@ -62,12 +62,16 @@ async function send(o){
 // envoie la file d'attente, dans l'ordre ; s'arrête à la première erreur (on réessaiera plus tard)
 export function flush(){
   if(flushing)return flushing;
-  flushing=(async()=>{
+  const p=(async()=>{
     try{while(L&&ops.length&&navigator.onLine){await send(ops[0]);ops.shift();keepOps()}}
     catch(e){/* réseau ou serveur indisponible : la file reste sur le téléphone */}
-    finally{flushing=null}
   })();
-  return flushing;
+  flushing=p;
+  // Remise à zéro APRÈS l'affectation ci-dessus. (Avant, un « finally » dans la fonction s'exécutait tout de suite
+  // quand il n'y avait rien à envoyer, avant que flushing soit affecté : flushing restait bloqué sur un envoi
+  // terminé, et plus aucune modification ne partait jusqu'au redémarrage de l'appli.)
+  p.then(()=>{if(flushing===p)flushing=null});
+  return p;
 }
 
 // ---------- créer, rejoindre, quitter ----------

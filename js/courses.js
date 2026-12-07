@@ -61,8 +61,9 @@ export function merged(fiches){
 }
 
 // Texte de la liste pour « Copier la liste » (extras : articles ajoutés à la main)
-export function listText(fiches,p,extras=[]){
-  const items=merged(fiches);
+// masque(i) : vrai pour un article retiré de la liste (« Vider les cochés ») ; il n'est pas copié
+export function listText(fiches,p,extras=[],masque=()=>false){
+  const items=merged(fiches).filter(i=>!masque(i));
   const lab=i=>i.disp||fmtQ(i.q,i.u);
   const txt=RAYONS.map(r=>{const l=[...items.filter(i=>!i.placard&&i.rayon===r).map(i=>`- ${i.nom}${lab(i)?' : '+lab(i):''}`),
       ...extras.filter(x=>x.rayon===r).map(x=>'- '+x.nom)];

@@ -335,7 +335,7 @@ function coursesChanged(ids){
   bmsg('');renderOut();renderBase();fillQ();
 }
 function renderOut(){
-  const items=merged(S.fiches);
+  const tous=merged(S.fiches),items=tous.filter(i=>!S.checked[cleRetire(i)]);
   const shop=items.filter(i=>!i.placard),pl=items.filter(i=>i.placard);
   const line=i=>{const k=i.nom+'|'+i.u;return `<label class="it" title="${esc([...i.src].join(', '))}"><input type="checkbox" data-k="${esc(k)}" ${S.checked[k]?'checked':''}><span>${esc(i.nom)}</span><em>${esc(i.disp||fmtQ(i.q,i.u))}</em></label>`};
   const xline=x=>{const k='x:'+x.id;return `<label class="it x"><input type="checkbox" data-k="${esc(k)}" ${S.checked[k]?'checked':''}><span>${esc(x.nom)}</span><button type="button" class="xdel" data-xdel="${esc(x.id)}" aria-label="Retirer ${esc(x.nom)}">✕</button></label>`};
@@ -346,6 +346,12 @@ function renderOut(){
     (S.fiches.length?`<p class="small" style="margin-top:12px">Quantités pour ${S.fiches[0].portions} personne${S.fiches[0].portions>1?'s':''}, additionnées entre recettes. Coche au fil des rayons.</p>`:'')):vide;
   $('#copyList').hidden=!S.fiches.length&&!S.extras.length;
   $('#lrecs').hidden=!S.fiches.length;
+  // bouton « Vider les cochés » et lien « Réafficher »
+  const nCoche=items.filter(i=>S.checked[i.nom+'|'+i.u]).length+S.extras.filter(x=>S.checked['x:'+x.id]).length;
+  const nRet=tous.length-items.length;
+  $('#lclean').hidden=!nCoche&&!nRet;$('#vider').hidden=!nCoche;$('#reaff').hidden=!nRet;
+  $('#vider').textContent=viderArm?`Confirmer : retirer ${nCoche} article${nCoche>1?'s':''} ?`:`🧹 Vider les cochés (${nCoche})`;
+  $('#reaff').textContent=`Réafficher ${nRet} article${nRet>1?'s':''} retiré${nRet>1?'s':''}`;
   $('#lrecs').innerHTML=S.fiches.length?'<span>Pour :</span>'+S.fiches.map(f=>{const a=unArm===f.baseId;
     return `<span class="lrec${a?' arm':''}"><b>${esc(f.titre)}</b><button type="button" data-unfiche="${esc(f.baseId||'')}" aria-label="Retirer ${esc(f.titre)} de la liste">${a?'Retirer ?':'✕'}</button></span>`}).join(''):'';
   $('#toc').innerHTML=S.fiches.map(f=>`<a href="#${esc(f.id)}" data-toc="${esc(f.id)}">${esc(f.titre)}</a>`).join('');
@@ -354,6 +360,26 @@ function renderOut(){
   $('#restart').hidden=!S.props.length&&!S.fiches.length&&!S.extras.length;
   renderShare();
 }
+// ---------- « Vider les cochés » ----------
+// Les articles ajoutés à la main et cochés sont supprimés. Les ingrédients des recettes cochés sont masqués :
+// la fiche garde l'ingrédient, mais il ne figure plus dans la liste. Le masquage est rangé avec les cases cochées,
+// sous la clé « r:nom|unité|quantité » : il est donc partagé avec la liste commune, comme les coches.
+// La quantité fait partie de la clé : si une recette ajoutée plus tard en demande davantage, l'article réapparaît.
+function cleRetire(i){return 'r:'+i.nom+'|'+i.u+'|'+Math.round((Number(i.q)||0)*100)/100}
+let viderArm=null;
+function cocher(k,v){if(v)S.checked[k]=true;else delete S.checked[k];liste.envoyer({t:'coche',k,v})}
+$('#vider').addEventListener('click',()=>{
+  if(!viderArm){viderArm=setTimeout(()=>{viderArm=null;renderOut()},4000);renderOut();return}
+  clearTimeout(viderArm);viderArm=null;
+  let n=0;
+  for(const i of merged(S.fiches)){const k=i.nom+'|'+i.u;if(S.checked[k]&&!S.checked[cleRetire(i)]){cocher(cleRetire(i),true);cocher(k,false);n++}}
+  for(const x of S.extras.filter(x=>S.checked['x:'+x.id])){S.extras=S.extras.filter(y=>y.id!==x.id);delete S.checked['x:'+x.id];liste.envoyer({t:'extra-',id:x.id});n++}
+  save();renderOut();bmsg(`${n} article${n>1?'s':''} retiré${n>1?'s':''} de la liste.`);
+});
+$('#reaff').addEventListener('click',()=>{
+  for(const k of Object.keys(S.checked))if(k.startsWith('r:'))cocher(k,false);
+  save();renderOut();bmsg('');
+});
 // ---------- Retirer une recette de la liste ----------
 // Retire la recette des « Gardées », sa fiche, et ses ingrédients de la liste de courses : un ingrédient partagé
 // avec une autre recette reste, avec la quantité recalculée. Avec une liste commune, les autres membres
@@ -422,7 +448,7 @@ $('#xadd').addEventListener('submit',e=>{
 });
 $('#copyList').addEventListener('click',async()=>{
   const out=$('#cpl');
-  try{await navigator.clipboard.writeText(listText(S.fiches,S.fiches[0]?S.fiches[0].portions:S.p,S.extras));out.textContent='Copié ✓'}
+  try{await navigator.clipboard.writeText(listText(S.fiches,S.fiches[0]?S.fiches[0].portions:S.p,S.extras,i=>!!S.checked[cleRetire(i)]));out.textContent='Copié ✓'}
   catch(e){out.textContent='Copie refusée par le navigateur.'}
   setTimeout(()=>out.textContent='',2500);
 });
