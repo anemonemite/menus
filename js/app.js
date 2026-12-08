@@ -41,13 +41,18 @@ function loadS(){
   if(!S.checked||typeof S.checked!=='object')S.checked={};
   S.p=Math.min(12,Math.max(1,Number(S.p)||4));
 }
-// enregistre l'état sur le téléphone ; avec une liste commune, envoie aussi la semaine si elle a changé
+// enregistre l'état sur le téléphone. Avec une liste commune, chaque changement de recette est envoyé à part
+// (recAjout / recRetrait) : on n'envoie jamais la semaine entière, pour ne pas écraser ce que l'autre a fait.
 let lastSem='';
 const semSig=()=>JSON.stringify([S.props,S.fiches]);
 const save=()=>{
   try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}
-  if(liste.liste()&&semSig()!==lastSem){lastSem=semSig();liste.envoyer({t:'semaine',semaine:{props:S.props,fiches:S.fiches}});renderShare()}
+  if(liste.liste())renderShare();
 };
+const recAjout=(prop,fiche=null)=>liste.envoyer({t:'rec+',prop,fiche});
+const recRetrait=(baseId,fiche=true)=>liste.envoyer({t:'rec-',baseId,fiche});
+// id de fiche stable et identique sur tous les téléphones (évite deux « f0 » dans une liste commune)
+const ficheId=baseId=>'f-'+baseId;
 
 // Historique des titres proposés (variété : on évite les 15 derniers)
 const hist=()=>{try{return JSON.parse(localStorage.getItem(HKEY())||'[]')}catch(e){return[]}};
@@ -225,7 +230,7 @@ function fillQ(){
 function decide(keep){
   const r=Q.shift();if(!r)return;
   hist2.push({keep,r});
-  if(keep){S.props.push(r);Q=[]}else passed.push(r);   // après « garder », on repioche (groupes à éviter)
+  if(keep){S.props.push(r);recAjout(r);Q=[]}else passed.push(r);   // après « garder », on repioche (groupes à éviter)
   $('#st2').textContent='';
   render();fillQ();
 }
@@ -271,14 +276,14 @@ $('#bYes').addEventListener('click',()=>swipeOut(true));
 $('#bNo').addEventListener('click',()=>swipeOut(false));
 $('#bUndo').addEventListener('click',()=>{
   const last=hist2.pop();if(!last)return;
-  if(last.keep)S.props=S.props.filter(x=>x.id!==last.r.id);else passed=passed.filter(x=>x.id!==last.r.id);
+  if(last.keep){S.props=S.props.filter(x=>x.id!==last.r.id);recRetrait(last.r.baseId,false)}else passed=passed.filter(x=>x.id!==last.r.id);
   Q.unshift(last.r);Q=Q.slice(0,2);render();
 });
 $('#kept').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const id=b.closest('.kp').dataset.id;
   const p=S.props.find(x=>x.id===id);
   if(p&&S.fiches.some(f=>f.baseId===p.baseId)){retirerRecette(p.baseId);Q=[];fillQ();return}
-  S.props=S.props.filter(x=>x.id!==id);hist2=hist2.filter(h=>h.r.id!==id);Q=[];render();fillQ();
+  S.props=S.props.filter(x=>x.id!==id);if(p)recRetrait(p.baseId,false);hist2=hist2.filter(h=>h.r.id!==id);Q=[];render();fillQ();
 });
 // flèches du clavier sur ordinateur
 addEventListener('keydown',e=>{
@@ -292,7 +297,7 @@ $('#restart').addEventListener('click',()=>{
   const b=$('#restart');
   if(!rsArm){b.textContent='Sûr ?';rsArm=setTimeout(()=>{rsArm=null;b.textContent='↺ Recommencer'},4000);return}
   clearTimeout(rsArm);rsArm=null;b.textContent='↺ Recommencer';
-  S.props=[];S.fiches=[];S.checked={};S.extras=[];liste.envoyer({t:'vider'});bmsg('');renderOut();show('propositions');restartDeck();
+  S.props=[];S.fiches=[];S.checked={};S.extras=[];liste.envoyer({t:'reset'});bmsg('');renderOut();show('propositions');restartDeck();
 });
 
 // =====================================================================
@@ -306,7 +311,9 @@ function ficheFromBase(baseId,id){
 }
 $('#build').addEventListener('click',()=>{
   if(!S.props.length)return;
-  S.fiches=S.props.map((r,k)=>ficheFromBase(r.baseId,'f'+k)).filter(Boolean);
+  // une recette absente de MA base (gardée par l'autre, ou supprimée) garde la fiche déjà dans la liste
+  S.fiches=S.props.map(r=>{const f=ficheFromBase(r.baseId,ficheId(r.baseId));if(f)recAjout(r,f);
+    return f||S.fiches.find(x=>x.baseId===r.baseId)}).filter(Boolean);
   if(!liste.liste())S.checked={};   // liste commune : on garde ce que l'autre a déjà coché
   bmsg(S.fiches.length===S.props.length?'':`${S.fiches.length} fiche(s) sur ${S.props.length} prêtes : une recette a peut-être été supprimée de ta base.`);
   save();renderOut();show('courses');
@@ -318,6 +325,7 @@ function toggleCourses(baseId){
   if(S.props.some(p=>p.baseId===baseId)){
     const gone=new Set(S.props.filter(p=>p.baseId===baseId).map(p=>p.id));
     S.props=S.props.filter(p=>!gone.has(p.id));hist2=hist2.filter(h=>!gone.has(h.r.id));
+    S.fiches=S.fiches.filter(f=>f.baseId!==baseId);recRetrait(baseId);
   }else S.props.push({id:'r'+(uid++),baseId,titre:r.titre,temps_min:r.temps_min});
   coursesChanged([baseId]);
 }
@@ -330,7 +338,12 @@ function addCourses(ids){
 }
 function coursesChanged(ids){
   // une fiche par recette gardée : on réutilise celles déjà prêtes, on crée les autres
-  S.fiches=S.props.map(p=>S.fiches.find(f=>f.baseId===p.baseId&&f.portions===S.p)||ficheFromBase(p.baseId,'f'+(uid++))).filter(Boolean);
+  // les autres fiches ne bougent pas (même si l'autre a choisi un autre nombre de personnes) ; une recette
+  // qui n'est pas dans ma base garde la fiche reçue
+  S.fiches=S.props.map(p=>{const old=S.fiches.find(f=>f.baseId===p.baseId);
+    if(old&&!ids.includes(p.baseId))return old;
+    const f=ficheFromBase(p.baseId,ficheId(p.baseId));if(f)recAjout(p,f);return f||old}).filter(Boolean);
+  save();
   Q=Q.filter(q=>!ids.includes(q.baseId));   // pas de carte à swiper pour une recette déjà gardée
   bmsg('');renderOut();renderBase();fillQ();
 }
@@ -383,13 +396,13 @@ $('#reaff').addEventListener('click',()=>{
 // ---------- Retirer une recette de la liste ----------
 // Retire la recette des « Gardées », sa fiche, et ses ingrédients de la liste de courses : un ingrédient partagé
 // avec une autre recette reste, avec la quantité recalculée. Avec une liste commune, les autres membres
-// reçoivent la mise à jour (save() envoie la nouvelle semaine).
+// reçoivent la mise à jour (recRetrait).
 function retirerRecette(baseId){
   const f=S.fiches.find(x=>x.baseId===baseId),titre=f?f.titre:((S.props.find(p=>p.baseId===baseId)||{}).titre||'');
   const avant=new Set(merged(S.fiches).map(i=>i.nom+'|'+i.u));
   const gone=new Set(S.props.filter(p=>p.baseId===baseId).map(p=>p.id));
   S.props=S.props.filter(p=>!gone.has(p.id));hist2=hist2.filter(h=>!gone.has(h.r.id));
-  S.fiches=S.fiches.filter(x=>x.baseId!==baseId);
+  S.fiches=S.fiches.filter(x=>x.baseId!==baseId);recRetrait(baseId);
   // cases cochées des articles qui ont disparu de la liste : on les oublie (sinon ils reviendraient déjà cochés)
   const apres=new Set(merged(S.fiches).map(i=>i.nom+'|'+i.u));
   for(const k of avant)if(!apres.has(k)&&S.checked[k]){delete S.checked[k];liste.envoyer({t:'coche',k,v:false})}

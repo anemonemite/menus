@@ -224,6 +224,57 @@ do $$ begin
 end $$;
 
 -- =====================================================================
+-- Mise à jour du 2026-12-08 : synchro de la semaine recette par recette
+-- Avant, chaque téléphone renvoyait la semaine entière : une version périmée (téléphone resté
+-- hors ligne, appli rouverte plus tard) écrasait les recettes et fiches ajoutées par l'autre.
+-- Désormais on ajoute / retire UNE recette à la fois, côté serveur, sans toucher aux autres.
+-- La semaine ne peut plus être remplacée d'un bloc (les anciennes versions de l'appli
+-- qui essaieraient sont refusées, puis se mettent à jour).
+-- =====================================================================
+create or replace function public.liste_recette_ajout(p_liste uuid, p_prop jsonb, p_fiche jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare b text := p_prop ->> 'baseId';
+begin
+  if not public.est_membre(p_liste) then raise exception 'pas membre'; end if;
+  update public.listes set semaine = jsonb_build_object(
+    'props', coalesce((select jsonb_agg(e) from jsonb_array_elements(coalesce(semaine -> 'props', '[]')) e
+                       where e ->> 'baseId' is distinct from b), '[]'::jsonb) || jsonb_build_array(p_prop),
+    'fiches', case when p_fiche is null or jsonb_typeof(p_fiche) = 'null' then coalesce(semaine -> 'fiches', '[]')
+              else coalesce((select jsonb_agg(e) from jsonb_array_elements(coalesce(semaine -> 'fiches', '[]')) e
+                             where e ->> 'baseId' is distinct from b), '[]'::jsonb) || jsonb_build_array(p_fiche) end)
+  where id = p_liste;
+end $$;
+
+create or replace function public.liste_recette_retrait(p_liste uuid, p_base text, p_fiche boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.est_membre(p_liste) then raise exception 'pas membre'; end if;
+  update public.listes set semaine = jsonb_build_object(
+    'props', coalesce((select jsonb_agg(e) from jsonb_array_elements(coalesce(semaine -> 'props', '[]')) e
+                       where e ->> 'baseId' is distinct from p_base), '[]'::jsonb),
+    'fiches', case when not p_fiche then coalesce(semaine -> 'fiches', '[]')
+              else coalesce((select jsonb_agg(e) from jsonb_array_elements(coalesce(semaine -> 'fiches', '[]')) e
+                             where e ->> 'baseId' is distinct from p_base), '[]'::jsonb) end)
+  where id = p_liste;
+end $$;
+
+create or replace function public.liste_reset(p_liste uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.est_membre(p_liste) then raise exception 'pas membre'; end if;
+  update public.listes set semaine = '{"props":[],"fiches":[]}', coches = '{}', extras = '[]' where id = p_liste;
+end $$;
+
+revoke all on function public.liste_recette_ajout(uuid, jsonb, jsonb), public.liste_recette_retrait(uuid, text, boolean),
+  public.liste_reset(uuid) from public, anon;
+grant execute on function public.liste_recette_ajout(uuid, jsonb, jsonb), public.liste_recette_retrait(uuid, text, boolean),
+  public.liste_reset(uuid) to authenticated;
+
+-- l'appli ne modifie plus directement que les cochés et les ajouts ; la semaine passe par les fonctions ci-dessus
+revoke update on public.listes from authenticated;
+grant update (coches, extras) on public.listes to authenticated;
+
+-- =====================================================================
 -- Mise à jour du 2026-12 : photo de chaque recette
 -- La photo est réduite sur le téléphone (carré de 320 px, ~20 Ko) puis rangée dans le Stockage
 -- Supabase (dossier « photos »), pas dans la base : la table ne garde que son adresse.

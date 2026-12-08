@@ -13,7 +13,13 @@ const setL=v=>{L=v;write(LK(),v)};
 const keepOps=()=>write(FK(),ops);
 
 // à l'ouverture de l'appli pour un compte ; cb est appelé quand la liste change ailleurs
-export function init(u,cb){stop();uid=u;onChange=cb;L=read(LK());ops=read(FK())||[];if(L)subscribe()}
+export function init(u,cb){
+  stop();uid=u;onChange=cb;L=read(LK());
+  // les anciennes versions envoyaient la semaine entière (« semaine ») : une version périmée restée dans la file
+  // écrasait au réseau suivant ce que l'autre avait changé entre-temps. On ne les envoie plus.
+  ops=(read(FK())||[]).filter(o=>o.t!=='semaine');keepOps();
+  if(L)subscribe();
+}
 export function stop(){if(chan){sb.removeChannel(chan);chan=null}uid=null;L=null;ops=[]}
 // {id, code, membres:[e-mails des autres membres]} ou null
 export const liste=()=>L;
@@ -33,10 +39,13 @@ export async function charger(){
 }
 
 // ---------- modifications ----------
-// op : {t:'coche',k,v} | {t:'extra+',item} | {t:'extra-',id} | {t:'semaine',semaine} | {t:'vider'}
+// op : {t:'coche',k,v} | {t:'extra+',item} | {t:'extra-',id} | {t:'vider'} (cochés et ajouts)
+//    | {t:'rec+',prop,fiche} : ajoute ou remplace UNE recette gardée (et sa fiche si fiche n'est pas null)
+//    | {t:'rec-',baseId,fiche} : retire UNE recette gardée (et sa fiche si fiche vaut true)
+//    | {t:'reset'} : vide tout (↺ Recommencer)
+// Chaque modification ne touche que la recette concernée : ce que l'autre a changé en même temps est gardé.
 export function envoyer(op){
   if(!L)return;
-  if(op.t==='semaine')ops=ops.filter(o=>o.t!=='semaine');   // seule la dernière version compte
   ops.push(op);keepOps();flush();
 }
 // rejoue sur un état lu sur le serveur les modifications pas encore envoyées
@@ -45,8 +54,16 @@ export function rejouer(st){
     if(o.t==='coche'){if(o.v)st.checked[o.k]=true;else delete st.checked[o.k]}
     else if(o.t==='extra+'){st.extras=st.extras.filter(x=>x.id!==o.item.id).concat(o.item)}
     else if(o.t==='extra-'){st.extras=st.extras.filter(x=>x.id!==o.id);delete st.checked['x:'+o.id]}
-    else if(o.t==='semaine'){st.props=o.semaine.props;st.fiches=o.semaine.fiches}
+    else if(o.t==='rec+'){
+      st.props=st.props.filter(x=>x.baseId!==o.prop.baseId).concat(o.prop);
+      if(o.fiche)st.fiches=st.fiches.filter(x=>x.baseId!==o.prop.baseId).concat(o.fiche);
+    }
+    else if(o.t==='rec-'){
+      st.props=st.props.filter(x=>x.baseId!==o.baseId);
+      if(o.fiche)st.fiches=st.fiches.filter(x=>x.baseId!==o.baseId);
+    }
     else if(o.t==='vider'){st.checked={};st.extras=[]}
+    else if(o.t==='reset'){st.props=[];st.fiches=[];st.checked={};st.extras=[]}
   }
   return st;
 }
@@ -55,7 +72,9 @@ async function send(o){
   if(o.t==='coche')r=await sb.rpc('liste_cocher',{p_liste:id,p_cle:o.k,p_val:o.v});
   else if(o.t==='extra+')r=await sb.rpc('liste_extra_ajout',{p_liste:id,p_item:o.item});
   else if(o.t==='extra-')r=await sb.rpc('liste_extra_retrait',{p_liste:id,p_id:o.id});
-  else if(o.t==='semaine')r=await sb.from('listes').update({semaine:o.semaine}).eq('id',id);
+  else if(o.t==='rec+')r=await sb.rpc('liste_recette_ajout',{p_liste:id,p_prop:o.prop,p_fiche:o.fiche||null});
+  else if(o.t==='rec-')r=await sb.rpc('liste_recette_retrait',{p_liste:id,p_base:String(o.baseId),p_fiche:!!o.fiche});
+  else if(o.t==='reset')r=await sb.rpc('liste_reset',{p_liste:id});
   else if(o.t==='vider')r=await sb.from('listes').update({coches:{},extras:[]}).eq('id',id);
   if(r&&r.error)throw r.error;
 }
